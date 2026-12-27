@@ -1,0 +1,659 @@
+// Database schema (docs/SPECIFICATION.md, "Data model").
+//
+// Conventions:
+// - money in cents (*Cents), hours in tenths (*Tenths, multiples of 5),
+//   margin in basis points (2500 = 25 %), calendar days in @db.Date;
+// - isolation between companies: every client table has companyId and the relations
+//   between them use composite keys (companyId, id), so the database itself
+//   refuses to link a record to one from another company;
+// - nothing is deleted (onDelete: Restrict); it is deactivated, archived or anonymised;
+// - extra constraints (CHECK) are in the migration, in SQL.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AccessRole {
+  USER
+  PM
+  ADMIN
+}
+
+enum MemberStatus {
+  INVITED
+  ACTIVE
+  INACTIVE
+  ANONYMIZED
+}
+
+enum CompanyStatus {
+  SETUP
+  ACTIVE
+  SUSPENDED
+  CLOSING
+}
+
+enum ProjectStatus {
+  ACTIVE
+  CLOSED
+}
+
+enum PhaseStatus {
+  ACTIVE
+  CLOSED
+}
+
+/// Generic approval flow: hours, absences, vacation and unlocks.
+enum ApprovalStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+  /// Vacation only: withdrawn or unlocked days and withdrawn requests.
+  /// Nothing is deleted.
+  CANCELLED
+}
+
+enum CalendarDayType {
+  MUNICIPAL
+  COMPANY
+}
+
+enum NotificationType {
+  HOURS_SUBMITTED
+  HOURS_APPROVED
+  HOURS_REJECTED
+  UNLOCK_REQUESTED
+  UNLOCK_DECIDED
+  ABSENCE_REQUESTED
+  ABSENCE_DECIDED
+  VACATION_UNLOCK_REQUESTED
+  VACATION_UNLOCK_DECIDED
+  /// The admin directly unlocked the person's vacation (with the reason).
+  VACATION_UNLOCKED
+}
+
+// ─── Authentication (Better Auth 1.7) ───────────────────────────────────────
+// The same fields Better Auth expects (getAuthTables), plus our own in User.
+
+model User {
+  id                 String      @id
+  name               String
+  email              String      @unique
+  emailVerified      Boolean     @default(false)
+  image              String?
+  twoFactorEnabled   Boolean?    @default(true)
+  /// "pt" or "en"
+  locale             String      @default("pt")
+  isDeveloper        Boolean     @default(false)
+  mustChangePassword Boolean     @default(true)
+  /// When they saw or skipped the tutorial (shown once per person).
+  tutorialSeenAt     DateTime?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  sessions           Session[]
+  accounts           Account[]
+  twoFactors         TwoFactor[]
+  member             Member?
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  /// Password hash (only Better Auth touches this).
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+/// 2FA codes, password recovery links.
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model TwoFactor {
+  id                      String    @id
+  secret                  String
+  backupCodes             String
+  userId                  String
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verified                Boolean?  @default(true)
+  failedVerificationCount Int?      @default(0)
+  lockedUntil             DateTime?
+
+  @@index([userId])
+}
+
+/// Attempt limit (sign-in, 2FA code), shared between instances.
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
+
+// Counters of the app's limits (server/auth/rate-limit.ts). Its own table: Better Auth
+// deletes from RateLimit everything idle for 15 min, and ours count for up to 24 h.
+model AppRateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
+
+// ─── Company ─────────────────────────────────────────────────────────────────
+
+model Company {
+  id                  String        @id @default(cuid())
+  name                String
+  /// Key of the file in the Railway Bucket.
+  logoKey             String?
+  currency            String        @default("EUR")
+  status              CompanyStatus @default(SETUP)
+  /// A visitor's copy of the demo company (Phase 11).
+  isDemo              Boolean       @default(false)
+  /// Demo copy: deleted from this moment on (2 h after last use).
+  demoExpiresAt       DateTime?
+  deletionScheduledAt DateTime?
+  /// When it was suspended (developer panel: "Desde 28 nov 2026").
+  suspendedAt         DateTime?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  settings           CompanySettings?
+  scheduleChanges    ScheduleChange[]
+  members            Member[]
+  projects           Project[]
+  projectManagers    ProjectManager[]
+  phases             Phase[]
+  phaseMembers       PhaseMember[]
+  internalActivities InternalActivity[]
+  absenceTypes       AbsenceType[]
+  calendarDays       CalendarDay[]
+  weeks              TimesheetWeek[]
+  lines              TimesheetLine[]
+  timeEntries        TimeEntry[]
+  absenceRequests    AbsenceRequest[]
+  absences           Absence[]
+  unlockRequests     UnlockRequest[]
+  vacationUnlocks    VacationUnlockRequest[]
+  vacationBalances   VacationBalance[]
+  notifications      Notification[]
+  auditLogs          AuditLog[]
+}
+
+model CompanySettings {
+  companyId               String   @id
+  company                 Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  weekendEntryAllowed     Boolean  @default(false)
+  weekendCountsAsOvertime Boolean  @default(false)
+  overtimeAllowed         Boolean  @default(true)
+  maxDailyHoursTenths     Int      @default(100)
+  amberThresholdPct       Int      @default(75)
+  redThresholdPct         Int      @default(100)
+  updatedAt               DateTime @updatedAt
+}
+
+/// Working time with an effective date. Without memberId it is the company's; with memberId
+/// it is a team member's (part-time). Each week uses the one in force on that date.
+model ScheduleChange {
+  id                String   @id @default(cuid())
+  companyId         String
+  company           Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  memberId          String?
+  member            Member?  @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  /// Hours per week (company: hours per working day × 5). For a person, empty = follows
+  /// the company working time again from this date.
+  weeklyHoursTenths Int?
+  effectiveFrom     DateTime @db.Date
+  createdAt         DateTime @default(now())
+
+  @@index([companyId, memberId, effectiveFrom])
+}
+
+model Member {
+  id                      String       @id @default(cuid())
+  companyId               String
+  company                 Company      @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  userId                  String       @unique
+  user                    User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  jobTitle                String
+  access                  AccessRole   @default(USER)
+  /// Base hourly cost: only the suggested value when joining a phase.
+  baseRateCents           Int
+  vacationBaseDays        Int
+  notificationEmails      Boolean      @default(true)
+  status                  MemberStatus @default(INVITED)
+  anonymizedAt            DateTime?
+  /// Last sign-in to the app (the company's last activity in the developer panel).
+  lastSeenAt              DateTime?
+  /// Last notification warning email (at most one every 15 minutes).
+  lastNotificationEmailAt DateTime?
+  createdAt               DateTime     @default(now())
+  updatedAt               DateTime     @updatedAt
+
+  scheduleChanges        ScheduleChange[]
+  managedProjects        ProjectManager[]
+  phaseMemberships       PhaseMember[]
+  weeks                  TimesheetWeek[]
+  timeEntries            TimeEntry[]             @relation("EntryMember")
+  decidedEntries         TimeEntry[]             @relation("EntryDecider")
+  absenceRequests        AbsenceRequest[]        @relation("AbsenceRequestMember")
+  decidedAbsences        AbsenceRequest[]        @relation("AbsenceRequestDecider")
+  absences               Absence[]
+  unlockRequests         UnlockRequest[]         @relation("UnlockMember")
+  decidedUnlocks         UnlockRequest[]         @relation("UnlockDecider")
+  vacationUnlocks        VacationUnlockRequest[] @relation("VacationUnlockMember")
+  decidedVacationUnlocks VacationUnlockRequest[] @relation("VacationUnlockDecider")
+  vacationBalances       VacationBalance[]
+  notifications          Notification[]
+
+  @@unique([companyId, id])
+  @@index([companyId, status])
+}
+
+// ─── Projects ────────────────────────────────────────────────────────────────
+
+model Project {
+  id             String        @id @default(cuid())
+  companyId      String
+  company        Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  /// Free-form code set by the company (e.g. 2026-014).
+  code           String
+  name           String
+  client         String
+  targetMarginBp Int
+  status         ProjectStatus @default(ACTIVE)
+  startDate      DateTime?     @db.Date
+  endDate        DateTime?     @db.Date
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  managers ProjectManager[]
+  phases   Phase[]
+
+  @@unique([companyId, code])
+  @@unique([companyId, id])
+}
+
+/// PMs of a project (PM or Admin access; at least one per project).
+model ProjectManager {
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  projectId String
+  project   Project  @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  memberId  String
+  member    Member   @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+
+  @@id([projectId, memberId])
+  @@index([companyId, memberId])
+}
+
+/// Phase = commission, with its own budget.
+model Phase {
+  id          String      @id @default(cuid())
+  companyId   String
+  company     Company     @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  projectId   String
+  project     Project     @relation(fields: [companyId, projectId], references: [companyId, id], onDelete: Restrict)
+  name        String
+  budgetCents Int
+  status      PhaseStatus @default(ACTIVE)
+  createdAt   DateTime    @default(now())
+  closedAt    DateTime?
+
+  team           PhaseMember[]
+  lines          TimesheetLine[]
+  timeEntries    TimeEntry[]
+  unlockRequests UnlockRequest[]
+
+  @@unique([companyId, id])
+  @@index([companyId, projectId])
+}
+
+/// Phase team and applied hourly cost (only people here see the phase in the grid).
+model PhaseMember {
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  phaseId   String
+  phase     Phase    @relation(fields: [companyId, phaseId], references: [companyId, id], onDelete: Restrict)
+  memberId  String
+  member    Member   @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  rateCents Int
+  addedAt   DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([phaseId, memberId])
+  @@index([companyId, memberId])
+}
+
+// ─── Company catalogues ──────────────────────────────────────────────────────
+
+model InternalActivity {
+  id         String    @id @default(cuid())
+  companyId  String
+  company    Company   @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  name       String
+  /// Removed: leaves the grid, the old records stay.
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  lines TimesheetLine[]
+
+  @@unique([companyId, id])
+}
+
+/// Every absence needs the admin's approval.
+model AbsenceType {
+  id         String    @id @default(cuid())
+  companyId  String
+  company    Company   @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  name       String
+  /// "VACATION" for Férias (vacation), a system type that cannot be removed.
+  systemKey  String?
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  lines    TimesheetLine[]
+  requests AbsenceRequest[]
+  absences Absence[]
+
+  @@unique([companyId, id])
+  @@unique([companyId, systemKey])
+}
+
+/// Municipal public holidays (they repeat) and company days (that year only). National
+/// ones are calculated in lib/dates and not stored.
+model CalendarDay {
+  id         String          @id @default(cuid())
+  companyId  String
+  company    Company         @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  type       CalendarDayType
+  name       String
+  /// MUNICIPAL: month and day.
+  month      Int?
+  day        Int?
+  /// COMPANY: full date.
+  date       DateTime?       @db.Date
+  archivedAt DateTime?
+  createdAt  DateTime        @default(now())
+
+  @@index([companyId, type])
+}
+
+// ─── Hours, absences and requests ───────────────────────────────────────────
+
+/// A team member's week. The status comes from the entries; only the submission is here.
+model TimesheetWeek {
+  id            String     @id @default(cuid())
+  companyId     String
+  company       Company    @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  memberId      String
+  member        Member     @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  /// ISO Monday.
+  weekStart     DateTime   @db.Date
+  submittedAt   DateTime?
+  /// Days opened by a rejection (on every line) until submitted again.
+  reopenedDates DateTime[] @default([]) @db.Date
+  createdAt     DateTime   @default(now())
+
+  lines TimesheetLine[]
+
+  @@unique([memberId, weekStart])
+  @@unique([companyId, id])
+  @@index([companyId, submittedAt])
+}
+
+/// A grid line: phase, internal activity or absence (exactly one; CHECK in SQL).
+/// Exists even without hours (add line, copy week).
+model TimesheetLine {
+  id                 String            @id @default(cuid())
+  companyId          String
+  company            Company           @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  weekId             String
+  week               TimesheetWeek     @relation(fields: [companyId, weekId], references: [companyId, id], onDelete: Restrict)
+  phaseId            String?
+  phase              Phase?            @relation(fields: [companyId, phaseId], references: [companyId, id], onDelete: Restrict)
+  internalActivityId String?
+  internalActivity   InternalActivity? @relation(fields: [companyId, internalActivityId], references: [companyId, id], onDelete: Restrict)
+  absenceTypeId      String?
+  absenceType        AbsenceType?      @relation(fields: [companyId, absenceTypeId], references: [companyId, id], onDelete: Restrict)
+  position           Int
+  createdAt          DateTime          @default(now())
+
+  timeEntries     TimeEntry[]
+  absences        Absence[]
+  absenceRequests AbsenceRequest[]
+
+  @@unique([companyId, id])
+  @@index([companyId, weekId])
+}
+
+/// Hours in a phase or internal activity on one day. Status per day, for the unlocks.
+model TimeEntry {
+  id                String         @id @default(cuid())
+  companyId         String
+  company           Company        @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  lineId            String
+  line              TimesheetLine  @relation(fields: [companyId, lineId], references: [companyId, id], onDelete: Restrict)
+  memberId          String
+  member            Member         @relation("EntryMember", fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  /// Repeated from the line, for the cost calculations per phase.
+  phaseId           String?
+  phase             Phase?         @relation(fields: [companyId, phaseId], references: [companyId, id], onDelete: Restrict)
+  date              DateTime       @db.Date
+  hoursTenths       Int
+  isOvertime        Boolean        @default(false)
+  note              String?
+  status            ApprovalStatus @default(DRAFT)
+  submittedAt       DateTime?
+  /// Required when rejecting.
+  decisionNote      String?
+  decidedById       String?
+  decidedBy         Member?        @relation("EntryDecider", fields: [companyId, decidedById], references: [companyId, id], onDelete: Restrict)
+  decidedAt         DateTime?
+  /// Hourly cost stored at the moment of approval.
+  approvedRateCents Int?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@unique([lineId, date])
+  @@index([companyId, phaseId, status, date])
+  @@index([companyId, memberId, date])
+}
+
+/// Absence request: calendar vacation or a grid absence line. The admin approves.
+model AbsenceRequest {
+  id            String         @id @default(cuid())
+  companyId     String
+  company       Company        @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  memberId      String
+  member        Member         @relation("AbsenceRequestMember", fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  absenceTypeId String
+  absenceType   AbsenceType    @relation(fields: [companyId, absenceTypeId], references: [companyId, id], onDelete: Restrict)
+  /// Filled in when the request comes from a grid line.
+  lineId        String?
+  line          TimesheetLine? @relation(fields: [companyId, lineId], references: [companyId, id], onDelete: Restrict)
+  startDate     DateTime       @db.Date
+  endDate       DateTime       @db.Date
+  status        ApprovalStatus @default(SUBMITTED)
+  submittedAt   DateTime       @default(now())
+  decisionNote  String?
+  decidedById   String?
+  decidedBy     Member?        @relation("AbsenceRequestDecider", fields: [companyId, decidedById], references: [companyId, id], onDelete: Restrict)
+  decidedAt     DateTime?
+  createdAt     DateTime       @default(now())
+
+  absences Absence[]
+
+  @@unique([companyId, id])
+  @@index([companyId, status])
+  @@index([companyId, memberId, startDate])
+}
+
+/// One day of absence (including vacation) with the hours that count towards the week.
+/// Never enters project cost.
+model Absence {
+  id            String          @id @default(cuid())
+  companyId     String
+  company       Company         @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  memberId      String
+  member        Member          @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  absenceTypeId String
+  absenceType   AbsenceType     @relation(fields: [companyId, absenceTypeId], references: [companyId, id], onDelete: Restrict)
+  requestId     String?
+  request       AbsenceRequest? @relation(fields: [companyId, requestId], references: [companyId, id], onDelete: Restrict)
+  lineId        String?
+  line          TimesheetLine?  @relation(fields: [companyId, lineId], references: [companyId, id], onDelete: Restrict)
+  date          DateTime        @db.Date
+  hoursTenths   Int
+  status        ApprovalStatus  @default(DRAFT)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([companyId, memberId, date])
+  @@index([companyId, status])
+}
+
+/// Request to unlock whole days already submitted or approved. The phase's PM or the admin decides.
+model UnlockRequest {
+  id           String         @id @default(cuid())
+  companyId    String
+  company      Company        @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  memberId     String
+  member       Member         @relation("UnlockMember", fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  phaseId      String
+  phase        Phase          @relation(fields: [companyId, phaseId], references: [companyId, id], onDelete: Restrict)
+  startDate    DateTime       @db.Date
+  endDate      DateTime       @db.Date
+  reason       String
+  status       ApprovalStatus @default(SUBMITTED)
+  submittedAt  DateTime       @default(now())
+  decisionNote String?
+  decidedById  String?
+  decidedBy    Member?        @relation("UnlockDecider", fields: [companyId, decidedById], references: [companyId, id], onDelete: Restrict)
+  decidedAt    DateTime?
+  /// Once approved, the days stay open until the week is submitted again.
+  closedAt     DateTime?
+
+  @@index([companyId, status])
+}
+
+/// Request to unlock approved vacation days.
+/// The admin decides; the admin's direct unlock and the admin's own request are stored here
+/// already approved. Once approved, the vacation days become CANCELLED and return to the balance.
+model VacationUnlockRequest {
+  id           String         @id @default(cuid())
+  companyId    String
+  company      Company        @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  memberId     String
+  member       Member         @relation("VacationUnlockMember", fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  /// The vacation days to unlock (only working days with approved vacation).
+  dates        DateTime[]     @db.Date
+  reason       String
+  status       ApprovalStatus @default(SUBMITTED)
+  submittedAt  DateTime       @default(now())
+  decisionNote String?
+  decidedById  String?
+  decidedBy    Member?        @relation("VacationUnlockDecider", fields: [companyId, decidedById], references: [companyId, id], onDelete: Restrict)
+  decidedAt    DateTime?
+
+  @@index([companyId, status])
+  @@index([companyId, memberId])
+}
+
+/// Vacation balance per year. Taken and pending days are calculated from Absence.
+model VacationBalance {
+  companyId       String
+  company         Company  @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  memberId        String
+  member          Member   @relation(fields: [companyId, memberId], references: [companyId, id], onDelete: Restrict)
+  year            Int
+  baseDays        Int
+  /// Calculated at year close; the admin can correct them.
+  carriedOverDays Int      @default(0)
+  /// When the carried-over days came from the previous year's close (Management › Users). Empty:
+  /// the year has not been carried over yet (a record created on saving the person does not count).
+  carriedAt       DateTime?
+  updatedAt       DateTime @updatedAt
+
+  @@id([memberId, year])
+  @@index([companyId, year])
+}
+
+// ─── Shared ──────────────────────────────────────────────────────────────────
+
+model Notification {
+  id          String           @id @default(cuid())
+  companyId   String
+  company     Company          @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  recipientId String
+  recipient   Member           @relation(fields: [companyId, recipientId], references: [companyId, id], onDelete: Restrict)
+  type        NotificationType
+  /// Related record (e.g. TimesheetWeek, UnlockRequest).
+  entityType  String
+  entityId    String
+  /// Data for the text (by = id of the member who acted, week, period, note), translated in the interface.
+  data        Json
+  createdAt   DateTime         @default(now())
+  readAt      DateTime?
+  /// Pending request resolved (approved or refused).
+  resolvedAt  DateTime?
+
+  @@index([companyId, recipientId, readAt])
+}
+
+/// Audit log. No companyId = platform action (developer).
+model AuditLog {
+  id          String   @id @default(cuid())
+  companyId   String?
+  company     Company? @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  actorUserId String?
+  at          DateTime @default(now())
+  entityType  String
+  entityId    String
+  action      String
+  before      Json?
+  after       Json?
+
+  @@index([companyId, entityType, entityId])
+  @@index([companyId, at])
+}

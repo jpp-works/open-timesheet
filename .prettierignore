@@ -1,0 +1,12 @@
+.next/
+node_modules/
+pnpm-lock.yaml
+next-env.d.ts
+docs/
+README.md
+app/globals.css
+generated/
+demo/dist/
+test-results/
+playwright-report/
+.outbox/

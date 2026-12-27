@@ -1,0 +1,12 @@
+# Only Dockerfile.jobs uses this (the app uses Railway's normal build).
+node_modules
+.next
+generated
+.storage
+.outbox
+.env*
+!.env.example
+.git
+test-results
+playwright-report
+coverage

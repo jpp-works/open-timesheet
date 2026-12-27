@@ -1,0 +1,97 @@
+# Checks on every push and pull request (Phase 10 decisions): lint, typecheck, unit and
+# integration tests and end-to-end tests, with its own PostgreSQL.
+name: CI
+
+on:
+  push:
+    branches: [main, release]
+  pull_request:
+
+# CI only reads the code.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: timesheet
+          POSTGRES_PASSWORD: timesheet
+          POSTGRES_DB: timesheet
+          TZ: Europe/Lisbon
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U timesheet -d timesheet"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    # Test values only: nothing here is of use outside CI.
+    env:
+      DATABASE_URL: postgresql://timesheet:timesheet@localhost:5432/timesheet?schema=public
+      TEST_DATABASE_URL: postgresql://timesheet:timesheet@localhost:5432/timesheet_test?schema=public
+      BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+      BETTER_AUTH_URL: http://localhost:3200
+      BETTER_AUTH_TRUSTED_ORIGINS: http://localhost:3200
+      SEED_PASSWORD: Timesheet2026!
+      SEED_TEMP_PASSWORD: Temporaria2026!
+      DEVELOPER_EMAIL: developer@timesheet.local
+      APP_TODAY: "2026-12-03"
+      TZ: Europe/Lisbon
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit and integration tests
+        run: pnpm test
+
+      - name: Browsers for the end-to-end tests
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+
+      - name: End-to-end tests
+        run: pnpm test:e2e
+
+      # The demo without a server (docs/DEMO.md), also in Firefox and WebKit.
+      - name: Demo tests
+        run: pnpm test:demo
+        env:
+          DEMO_BROWSERS: all
+
+      # Also when it passes (a test that failed and passed on retry leaves the trace of the
+      # retry here) and when the job goes over the time limit.
+      - name: End-to-end test report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,98 @@
+import { Component, Suspense, useEffect, type ReactNode } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import { DashboardSkeleton } from "@/components/dashboard/dashboard-skeleton";
+import { NavigationProgress } from "@/components/shell/navigation-progress";
+import { Toaster } from "@/components/shell/toaster";
+import { TopBarSkeleton } from "@/components/shell/top-bar-skeleton";
+import { Button } from "@/components/ui/button";
+import { MESSAGES } from "@/i18n/messages";
+import { routing, type AppLocale } from "@/i18n/routing";
+import { intlLocale } from "@/lib/format/locale";
+import { installExport, prepareExport } from "./export";
+import { firstView, Router, type View } from "./router";
+import { openDemo } from "./server/demo-actions";
+import { TEXTS } from "./texts";
+
+/** The language before there is a screen: the address one or, without it, the browser one. */
+const startLocale = (): AppLocale => {
+  const asked = window.location.pathname.split("/")[1] as AppLocale;
+  if (routing.locales.includes(asked)) return asked;
+  return navigator.language.toLowerCase().startsWith("en") ? "en" : "pt";
+};
+
+function Message({ title, text, children }: { title: string; text?: string; children: ReactNode }) {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-center">
+      <h1 className="text-xl font-semibold">{title}</h1>
+      {text && <p className="text-muted-foreground">{text}</p>}
+      {children}
+    </main>
+  );
+}
+
+function Loading() {
+  const text = TEXTS[startLocale()].loading;
+  return (
+    <div className="min-h-screen bg-background">
+      <p role="status" className="border-b bg-status-tint px-4 py-3 text-sm sm:px-8">
+        {text}
+      </p>
+      <TopBarSkeleton appName="Timesheet" />
+      <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-4 py-8 sm:px-8">
+        <DashboardSkeleton />
+      </div>
+    </div>
+  );
+}
+
+class Failure extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    const { failed: opening, broken } = TEXTS[startLocale()];
+    const failed = opened ? broken : opening;
+    return (
+      <Message title={failed.title} text={failed.description}>
+        <Button onClick={() => window.location.reload()}>{failed.retry}</Button>
+      </Message>
+    );
+  }
+}
+
+function Screen({ view }: { view: View }) {
+  const { locale, tree } = view;
+  useEffect(() => {
+    document.documentElement.lang = intlLocale[locale];
+  }, [locale]);
+  return (
+    <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]} timeZone="Europe/Lisbon">
+      <NavigationProgress />
+      {tree}
+      <Toaster />
+    </NextIntlClientProvider>
+  );
+}
+
+installExport();
+/** It has already opened: an error from here on is midway, not on opening. */
+let opened = false;
+const first = openDemo()
+  .then(firstView)
+  .then((view) => {
+    opened = true;
+    return view;
+  });
+void first.then(prepareExport, () => {});
+
+export function App() {
+  return (
+    <Failure>
+      <Suspense fallback={<Loading />}>
+        <Router first={first}>{(view) => <Screen view={view} />}</Router>
+      </Suspense>
+    </Failure>
+  );
+}

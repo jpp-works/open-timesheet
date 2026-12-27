@@ -1,0 +1,1504 @@
+{
+  "App": {
+    "name": "Timesheet"
+  },
+  "Demo": {
+    "banner": {
+      "label": "Demo mode",
+      "title": "Demo mode",
+      "viewAs": "View as",
+      "roles": {
+        "USER": "User",
+        "PM": "PM",
+        "ADMIN": "Admin"
+      },
+      "tutorial": "View tutorial",
+      "signIn": "Sign in",
+      "switchFailed": "Couldn't switch role. Please try again."
+    },
+    "start": {
+      "title": "Preparing the demo",
+      "full": "The demo is full. Please try again shortly.",
+      "tooMany": "Too many demos opened from here. Please try again later.",
+      "generic": "The demo couldn't be opened.",
+      "retry": "Try again"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "pt": "PT",
+    "en": "EN"
+  },
+  "GlobalError": {
+    "title": "Something went wrong.",
+    "description": "The error has been logged. Please try again.",
+    "retry": "Try again"
+  },
+  "Holidays": {
+    "newYear": "New Year’s Day",
+    "goodFriday": "Good Friday",
+    "easter": "Easter",
+    "freedom": "Freedom Day",
+    "labour": "Workers’ Day",
+    "corpusChristi": "Corpus Christi",
+    "portugal": "Portugal Day",
+    "assumption": "Assumption Day",
+    "republic": "Republic Day",
+    "allSaints": "All Saints’ Day",
+    "independence": "Restoration of Independence",
+    "immaculateConception": "Immaculate Conception",
+    "christmas": "Christmas Day"
+  },
+  "Emails": {
+    "footer": "Timesheet · automated email, please do not reply.",
+    "linkFallback": "If the button does not work, copy this address:",
+    "actionCode": {
+      "subject": "{code} is the code to {action, select, suspend {suspend} reactivate {reactivate} other {close}} {company}",
+      "preview": "Code to confirm in the developer panel: {code}.",
+      "heading": "Confirm in the developer panel",
+      "intro": "Use this code to {action, select, suspend {suspend} reactivate {reactivate} other {close}} the company {company}:",
+      "validity": "It is valid for 10 minutes and only for this action.",
+      "ignore": "If you didn't ask for it, change the developer account password now."
+    },
+    "verificationCode": {
+      "subject": "{code} is your Timesheet code",
+      "preview": "Your verification code is {code}.",
+      "heading": "Verification code",
+      "intro": "Use this code to sign in to Timesheet:",
+      "validity": "It is valid for 10 minutes.",
+      "ignore": "If you did not try to sign in to Timesheet, ignore this email."
+    },
+    "resetPassword": {
+      "subject": "Set a new Timesheet password",
+      "preview": "Open the link to choose a new password.",
+      "heading": "Set a new password",
+      "intro": "We received a request to set a new password for your Timesheet account.",
+      "button": "Set new password",
+      "validity": "The link is valid for 1 hour and can only be used once.",
+      "ignore": "If you did not make this request, ignore this email. Your password will not change."
+    },
+    "invitation": {
+      "subject": "Timesheet invitation · {company}",
+      "preview": "Your account is ready. Sign in with the temporary password.",
+      "heading": "Welcome to Timesheet",
+      "intro": "At {company}, {inviter} created your Timesheet account.",
+      "credentials": "Sign in with your email ({email}) and this temporary password:",
+      "button": "Sign in",
+      "next": "On your first sign-in you will choose your own password and receive a verification code by email."
+    },
+    "temporaryPassword": {
+      "subject": "New temporary Timesheet password",
+      "preview": "Your password was reset. Sign in with the temporary password.",
+      "heading": "Password reset",
+      "intro": "{inviter} reset the password of your Timesheet account.",
+      "credentials": "Sign in with your email ({email}) and this temporary password:",
+      "button": "Sign in",
+      "next": "When you sign in you'll choose a new password and get a verification code by email."
+    },
+    "companyAdmin": {
+      "subject": "Your company on Timesheet · {company}",
+      "preview": "Your company account is ready. Sign in with the temporary password.",
+      "heading": "Welcome to Timesheet",
+      "intro": "{company} now has a Timesheet account and you are its first admin.",
+      "credentials": "Sign in with your email ({email}) and this temporary password:",
+      "button": "Sign in",
+      "next": "On your first sign-in you'll choose your own password. Then add your colleagues, projects and company settings."
+    },
+    "notifications": {
+      "subject": "You have new notifications on Timesheet",
+      "preview": "{count, plural, one {# unread notification} other {# unread notifications}}",
+      "heading": "New notifications",
+      "intro": "You have {count, plural, one {# unread notification} other {# unread notifications}} on Timesheet.",
+      "button": "Open Timesheet",
+      "turnOff": "You can turn these emails off in your profile menu, under “Notification emails”."
+    }
+  },
+  "Auth": {
+    "signIn": {
+      "title": "Sign in",
+      "email": "Email",
+      "emailPlaceholder": "name@company.example",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot your password?",
+      "demo": "See the demo"
+    },
+    "errors": {
+      "invalidInput": "Check the highlighted fields.",
+      "emailInvalid": "Enter a valid email.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "Incorrect email or password.",
+      "loginLocked": "Too many failed attempts. Try again in 15 minutes.",
+      "accountDisabled": "This account is deactivated. Contact your company administrator.",
+      "companySuspended": "Access to this company is suspended. Please contact support.",
+      "tooManyRequests": "Too many attempts in a row. Wait a moment and try again.",
+      "tooManyCodes": "Too many codes were requested. Please try again later.",
+      "invalidCode": "Incorrect code. Check it and try again.",
+      "codeExpired": "This code is no longer valid. Request a new one.",
+      "invalidLink": "This link is no longer valid. Request a new one.",
+      "generic": "Something went wrong. Try again.",
+      "codeFormat": "The code has 6 digits.",
+      "passwordTooShort": "The password must have at least 8 characters.",
+      "passwordTooLong": "The password can have at most 128 characters.",
+      "passwordsDontMatch": "The two passwords do not match.",
+      "demoDisabled": "Passwords cannot be changed in the demo.",
+      "currentRequired": "Enter your current password.",
+      "currentPasswordWrong": "Your current password is incorrect."
+    },
+    "code": {
+      "title": "Enter the code",
+      "description": "We sent a 6-digit code to {email}. It is valid for 10 minutes.",
+      "label": "Code",
+      "trust": "Trust this computer for 30 days",
+      "submit": "Verify",
+      "submitting": "Verifying…",
+      "back": "Back",
+      "resend": "Resend code",
+      "resending": "Resending…",
+      "resent": "Code resent"
+    },
+    "newPassword": {
+      "title": "Set your password",
+      "description": "This is your first sign-in. Choose a new password to replace the temporary one.",
+      "password": "New password",
+      "confirm": "Confirm password",
+      "ruleLength": "At least 8 characters",
+      "ruleMatch": "Both passwords match",
+      "ruleMet": "met",
+      "ruleNotMet": "not met",
+      "submit": "Save and continue",
+      "submitting": "Saving…"
+    },
+    "recover": {
+      "title": "Reset password",
+      "description": "Enter your account email. We will send you a link to set a new password.",
+      "email": "Email",
+      "emailPlaceholder": "name@company.example",
+      "submit": "Send link",
+      "submitting": "Sending…",
+      "back": "Back to sign in",
+      "sentTitle": "Check your email",
+      "sentDescription": "If an account exists for that email, you will receive a link to set a new password. The link is valid for 1 hour.",
+      "again": "Didn’t get it? Send again"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "submit": "Save password",
+      "doneTitle": "Password set",
+      "doneDescription": "You can now sign in with your new password.",
+      "doneCta": "Sign in",
+      "invalidTitle": "Invalid link",
+      "invalidDescription": "This link is no longer valid: it has expired or was already used. Request a new one.",
+      "invalidCta": "Request a new link"
+    },
+    "changePassword": {
+      "title": "Change password",
+      "description": "Enter your current password and choose a new one. Sessions open on other computers will be signed out.",
+      "current": "Current password",
+      "submit": "Save password",
+      "submitting": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "done": "Password changed",
+      "doneDescription": "Sessions on other computers were signed out."
+    }
+  },
+  "Shell": {
+    "navLabel": "Main",
+    "nav": {
+      "hours": "Hours and time off",
+      "approvals": "Approvals",
+      "dashboard": "Dashboard",
+      "management": "Management"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "bell": "Notifications{count, plural, =0 {} other {, # unread}}",
+      "markAll": "Mark all as read",
+      "empty": "No notifications.",
+      "range": {
+        "and": "and",
+        "to": "to"
+      },
+      "types": {
+        "HOURS_SUBMITTED": "{name} submitted week {week}",
+        "HOURS_APPROVED": "Week {week} approved by {name}",
+        "HOURS_REJECTED": "{name} rejected {lines, plural, one {# line} other {# lines}} in week {week}",
+        "UNLOCK_REQUESTED": "{name} requested an unlock of {period}",
+        "UNLOCK_DECIDED": "Unlock of {period} {decision, select, APPROVED {approved} other {declined}} by {name}",
+        "ABSENCE_REQUESTED": "{vacation, select, yes {{name} requested time off: {period}} other {{name} requested an absence ({type}): {period}}}",
+        "ABSENCE_DECIDED": "{vacation, select, yes {Time off on {period}} other {Absence ({type}) on {period}}} {decision, select, APPROVED {approved} other {declined}} by {name}",
+        "VACATION_UNLOCK_REQUESTED": "{name} requested to unlock time off: {period}",
+        "VACATION_UNLOCK_DECIDED": "Time off unlock for {period} {decision, select, APPROVED {approved} other {declined}} by {name}",
+        "VACATION_UNLOCKED": "Time off on {period} unlocked by {name}"
+      },
+      "someone": "Removed user"
+    },
+    "profileMenu": "Profile menu for {name}",
+    "developerBadge": "Developer",
+    "menu": {
+      "language": "Language",
+      "emails": "Notification emails",
+      "changePassword": "Change password",
+      "signOut": "Sign out",
+      "signingOut": "Signing out…",
+      "tutorial": "View tutorial"
+    },
+    "navCount": "{count, plural, one {# request to handle} other {# requests to handle}}"
+  },
+  "Toasts": {
+    "region": "Alerts",
+    "close": "Dismiss",
+    "signedIn": {
+      "title": "Signed in",
+      "description": "Hello, {name}."
+    },
+    "signedOut": "Signed out",
+    "localeChanged": "Language changed to English",
+    "emailsOn": "Notification emails turned on",
+    "emailsOff": {
+      "title": "Notification emails turned off",
+      "description": "You will still see notifications in the app."
+    },
+    "saveFailed": {
+      "title": "Couldn't save",
+      "description": "Please try again."
+    }
+  },
+  "Timesheet": {
+    "pickDay": "Day of the week",
+    "title": "Hours and time off",
+    "week": "Week {week}",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "status": {
+      "SUBMITTED": "Submitted, awaiting approval",
+      "APPROVED": "Approved",
+      "REJECTED": "Has rejected lines"
+    },
+    "submit": "Submit week",
+    "submitted": "Week submitted",
+    "approved": "Week approved",
+    "project": "Project",
+    "total": "Total",
+    "weekdays": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "cellLabel": "{line}, {day}, hours",
+    "internal": "Internal activity",
+    "absence": "Absence",
+    "holiday": "Public holiday",
+    "vacationApproved": "Approved",
+    "vacationPending": "Pending approval",
+    "blocked": {
+      "weekend": "Weekend",
+      "holiday": "Public holiday: {name}",
+      "vacation": "Approved time off",
+      "vacationPending": "Time off pending approval"
+    },
+    "weekTotal": "{total} / {expected} h",
+    "missing": "{hours} h missing",
+    "complete": "complete",
+    "lineStatus": {
+      "DRAFT": "Draft",
+      "SUBMITTED": "Submitted",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "empty": "There are no lines in this week yet.",
+    "addProject": "Add project",
+    "addEmpty": "All available lines are already in this week.",
+    "groups": {
+      "phases": "Your team’s projects",
+      "internal": "Internal activities",
+      "absences": "Absences"
+    },
+    "copyWeek": "Copy previous week",
+    "copied": {
+      "title": "Week {week} lines copied",
+      "description": "Projects were copied without hours. Fill in and submit."
+    },
+    "nothingToCopy": "No new lines to copy from week {week}",
+    "lineAdded": "Line added",
+    "lineRemoved": "Line removed",
+    "removeLine": "Remove line {name}",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "overtime": "+{hours} h overtime",
+    "errors": {
+      "format": "Enter hours like 7.5.",
+      "step": "Use multiples of 0.5 h.",
+      "range": "At most 24 h in a day.",
+      "dayLimit": "At most {hours} h on this day.",
+      "locked": "This day no longer accepts changes.",
+      "generic": "Couldn't save. Please try again."
+    },
+    "errorTitle": "Couldn't save",
+    "submitting": "Submitting…",
+    "incomplete": {
+      "title": "Week incomplete",
+      "description": "{hours} h missing to reach {expected} h. Complete the week before submitting."
+    },
+    "alreadySubmitted": {
+      "title": "This week has already been submitted",
+      "description": "The grid now shows the week's current state."
+    },
+    "submitBlocked": "Couldn't submit",
+    "phaseClosed": "{phase} no longer accepts hours (phase closed or you left the team). Set those hours to 0 and remove the line before submitting.",
+    "overLimit": "Some days are above the maximum hours. Fix them before submitting.",
+    "submittedToast": {
+      "title": "Week {week} submitted",
+      "description": "Sent for approval.",
+      "autoApproved": "It was approved automatically."
+    },
+    "range": {
+      "and": "and",
+      "to": "to"
+    },
+    "unlock": {
+      "button": "Request unlock",
+      "title": "Request unlock",
+      "description": "Choose the days and the phase involved. Once approved, those days reopen on every line so you can correct them.",
+      "days": "Days",
+      "phase": "Phase",
+      "reason": "Reason",
+      "reasonPlaceholder": "E.g. I logged the hours on the wrong phase.",
+      "submit": "Send request",
+      "submitting": "Sending…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "errors": {
+        "phaseRequired": "Choose the phase.",
+        "daysRequired": "Choose at least one day.",
+        "reasonRequired": "Enter a reason.",
+        "reasonTooLong": "At most 500 characters.",
+        "notContiguous": "Choose consecutive days.",
+        "alreadyRequested": "There is already a pending request for these days.",
+        "locked": "This week no longer accepts unlock requests.",
+        "generic": "Couldn't send. Please try again."
+      },
+      "sent": {
+        "title": "Unlock request sent",
+        "description": "{period} · you'll get a notification with the decision."
+      },
+      "approved": {
+        "title": "Days unlocked",
+        "description": "You can now correct {period}."
+      },
+      "pending": "Unlock of {period} requested · awaiting decision",
+      "open": "Open for corrections: {days}. Then submit the week again."
+    },
+    "chip": {
+      "SUBMITTED": "Pending approval",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "requestAbsence": "Request",
+    "requestAbsenceLabel": "Request the absence {name}",
+    "absenceSent": {
+      "title": "Absence request sent",
+      "description": "{name} · {period}"
+    },
+    "absenceApproved": {
+      "title": "Absence approved",
+      "description": "{name} · {period}"
+    },
+    "calendar": {
+      "title": "Time off {year}",
+      "balance": "{available, plural, one {# day available} other {# days available}} · {pending} pending approval",
+      "prevYear": "Previous year",
+      "nextYear": "Next year",
+      "showPast": "Show previous months",
+      "legend": "Legend",
+      "approved": "Approved",
+      "pending": "Pending approval",
+      "colleagues": "Team members off",
+      "dayTitle": {
+        "holiday": "Public holiday: {name}",
+        "approved": "Approved time off",
+        "pending": "Time off pending approval",
+        "selected": "Selected",
+        "colleagues": "Off: {names}",
+        "unlockRequested": "Approved time off · unlock requested",
+        "selectedUnlock": "Approved time off · selected to unlock",
+        "selectedWithdraw": "Pending time off · selected to withdraw"
+      },
+      "selection": {
+        "none": "Select the days you want to book on the calendar.",
+        "sent": "Request submitted. Awaiting approval.",
+        "count": "{count, plural, one {# day selected} other {# days selected}}",
+        "exceeds": " · exceeds your balance",
+        "manageHint": "To withdraw a pending request or unlock approved time off, click those days."
+      },
+      "overlap": "Overlaps with time off for {names}.",
+      "submit": "Submit time off",
+      "submitting": "Submitting…",
+      "sent": {
+        "title": "Time off request submitted",
+        "description": "{count, plural, one {# day sent} other {# days sent}} for approval."
+      },
+      "approvedToast": {
+        "title": "Time off approved",
+        "description": "{count, plural, one {# day booked} other {# days booked}}."
+      },
+      "errors": {
+        "exceedsBalance": "Exceeds your time off balance.",
+        "past": "You can only book days from today.",
+        "taken": "Some of the days are already booked.",
+        "hasHours": "Some of the days already have hours logged.",
+        "empty": "Choose working days.",
+        "generic": "Couldn't submit. Please try again."
+      },
+      "errorTitle": "Couldn't submit",
+      "unlockRequested": "Unlock requested",
+      "withdraw": {
+        "selection": "{count, plural, =0 {Pending request for # days} one {Pending request for # day} other {Pending request for # days}}",
+        "submit": "Withdraw request",
+        "submitting": "Withdrawing…",
+        "errorTitle": "Could not withdraw",
+        "errors": {
+          "notFound": "This request has already been decided.",
+          "generic": "Could not withdraw. Please try again."
+        },
+        "toast": {
+          "title": "Request withdrawn",
+          "description": "{count, plural, =0 {# days are back in your balance.} one {# day is back in your balance.} other {# days are back in your balance.}}"
+        }
+      },
+      "unlock": {
+        "selection": "{count, plural, =0 {# days of time off to unlock} one {# day of time off to unlock} other {# days of time off to unlock}}",
+        "reasonLabel": "Reason for unlocking",
+        "reasonHint": "(required, sent to the admin)",
+        "reasonHintAdmin": "(required, kept in the history)",
+        "submit": "Request unlock",
+        "submitAdmin": "Unlock",
+        "submitting": "Sending…",
+        "errorTitle": "Could not unlock",
+        "errors": {
+          "reasonRequired": "Write the reason.",
+          "notApproved": "Some of the days are no longer approved.",
+          "notContiguous": "Choose consecutive days.",
+          "closedYear": "Only time off from the current year onwards can be unlocked.",
+          "alreadyRequested": "Some of the days already have an unlock request.",
+          "generic": "Could not send. Please try again."
+        },
+        "sentToast": {
+          "title": "Unlock request sent",
+          "description": "{count, plural, =0 {# days await the admin's decision.} one {# day awaits the admin's decision.} other {# days await the admin's decision.}}"
+        },
+        "unlockedToast": {
+          "title": "Time off unlocked",
+          "description": "{count, plural, =0 {# days are back in your balance.} one {# day is back in your balance.} other {# days are back in your balance.}}"
+        }
+      }
+    },
+    "vacation": "Time off"
+  },
+  "Approvals": {
+    "title": "Approvals",
+    "subtitle": "{count, plural, one {# request to handle} other {# requests to handle}}, oldest first.",
+    "allDone": "You're all caught up.",
+    "tabsLabel": "Request type",
+    "tabs": {
+      "hours": "Hours",
+      "unlocks": "Unlocks",
+      "absences": "Time off and absences"
+    },
+    "scope": {
+      "admin": "As an admin, you see the lines of every project and the PMs' hours."
+    },
+    "week": "Week {week} · {range}",
+    "pmHours": "PM hours",
+    "age": {
+      "today": "Submitted today",
+      "days": "Submitted {days, plural, one {# day} other {# days}} ago"
+    },
+    "projectAndPhase": "Project and phase",
+    "total": "Total",
+    "actions": "Actions",
+    "internal": "Internal activity",
+    "weekdays": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "rejected": "Rejected",
+    "footnote": {
+      "pm": "Only the lines of your projects are shown.",
+      "admin": "Lines of every project.",
+      "pmHours": "The PM's own hours, approved by the admin."
+    },
+    "empty": {
+      "hours": "No hours to approve. Nice work.",
+      "unlocks": "No unlock requests.",
+      "absences": "No time off or absence requests."
+    },
+    "unlock": {
+      "title": "{name} requests an unlock of {period}",
+      "detail": "Week {week} · {project} · {when}"
+    },
+    "absence": {
+      "title": "{name} · {type}",
+      "vacation": "Time off",
+      "vacationDetail": "{period} · {days, plural, one {# working day} other {# working days}} · balance after the request: {balance, plural, one {# day} other {# days}}",
+      "detail": "{period} · {days, plural, one {# day} other {# days}}",
+      "overlap": "Overlaps with time off for {names}."
+    },
+    "range": {
+      "and": "and",
+      "to": "to"
+    },
+    "decide": {
+      "reject": "Reject",
+      "rejectLabel": "Reject the line {line}",
+      "reasonLabel": "Reason for rejection",
+      "reasonHint": "(required, sent to {name})",
+      "reasonPlaceholder": "E.g. these hours belong to the Preliminary design phase.",
+      "cancel": "Cancel",
+      "confirmReject": "Reject line",
+      "rejecting": "Rejecting…",
+      "approveWeek": "Approve week",
+      "approveRest": "Approve remaining ({count})",
+      "approving": "Approving…",
+      "footnoteRejected": "{count, plural, one {# line rejected} other {# lines rejected}}. The remaining ones can be approved.",
+      "weekApproved": "Week approved",
+      "linesApproved": "Lines approved",
+      "approvedDesc": "Week {week} for {name}.",
+      "lineRejected": "1 line rejected",
+      "lineRejectedDesc": "{name} gets a notification with the note and can correct it.",
+      "errorTitle": "Couldn't complete",
+      "errorGeneric": "Please try again.",
+      "errorNotFound": "This request has already been handled.",
+      "refuse": "Decline",
+      "refuseReasonLabel": "Reason for declining",
+      "confirmRefuse": "Decline request",
+      "refusing": "Declining…",
+      "unlockApprove": "Unlock",
+      "unlocking": "Unlocking…",
+      "unlocked": {
+        "title": "Days unlocked",
+        "description": "{name} can now correct {period}."
+      },
+      "refused": {
+        "title": "Request declined",
+        "description": "{name} gets a notification."
+      },
+      "absenceApprove": "Approve",
+      "absenceApproved": {
+        "title": "Request approved",
+        "description": "{title}, {period}."
+      },
+      "vacationUnlocked": {
+        "title": "Time off unlocked",
+        "description": "{name}: {period} back in the balance."
+      }
+    },
+    "vacationUnlock": {
+      "title": "{name} · Time off unlock",
+      "detail": "{period} · {days, plural, =0 {# days} one {# day} other {# days}} · {when}"
+    }
+  },
+  "Management": {
+    "title": "Management",
+    "subtitle": {
+      "admin": "People, projects and company rules. Only the admin sees this screen.",
+      "pm": "Team, hourly cost and phases of the projects you manage."
+    },
+    "tabsLabel": "Management area",
+    "tabs": {
+      "utilizadores": "Users",
+      "projetos": "Projects and phases",
+      "calendario": "Calendar and absences",
+      "definicoes": "Settings"
+    },
+    "users": {
+      "search": "Search",
+      "searchPlaceholder": "Search by name or email",
+      "access": "Access",
+      "allAccess": "All access levels",
+      "accessLabels": {
+        "USER": "User",
+        "PM": "PM",
+        "ADMIN": "Admin"
+      },
+      "state": "Status",
+      "states": {
+        "active": "Active and invited",
+        "inactive": "Inactive",
+        "all": "All"
+      },
+      "count": "{total, plural, one {# person} other {# people}} · {active} active · {invites, plural, one {# pending invitation} other {# pending invitations}}",
+      "columns": {
+        "name": "Name",
+        "access": "Access",
+        "base": "Base hourly cost",
+        "week": "Hours per week",
+        "vacation": "Time off per year",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "statuses": {
+        "INVITED": "Invitation sent",
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive",
+        "ANONYMIZED": "Anonymized"
+      },
+      "partTime": "part-time",
+      "nextWeekly": "{hours} h from {date}",
+      "perHour": "{value}/h",
+      "hours": "{value} h",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "empty": "No users match your search.",
+      "rolesNote": "Users log hours. PMs log hours and approve the hours of the projects where they are PM, in the Projects and phases tab. Admins see and manage everything.",
+      "carryOver": "Carry over {year} time off"
+    },
+    "member": {
+      "newTitle": "New user",
+      "editTitle": "Edit user",
+      "invitedNote": "They get an email with a temporary password and choose their own on first sign-in.",
+      "name": "Name",
+      "email": "Email",
+      "jobTitle": "Job title",
+      "jobTitlePlaceholder": "E.g. Structural engineer",
+      "access": "Access",
+      "vacationDays": "Time off days per year",
+      "carriedOver": "Days carried over from {year}",
+      "weeklyHours": "Hours per week",
+      "weeklyOwn": "h · {daily} h per working day",
+      "weeklyCompany": "h · company schedule",
+      "weeklyHelp": "Empty = company schedule ({hours} h). For part-time, enter the hours: the week can only be submitted with that total, and public holidays and time off fill each day's share.",
+      "weeklyFrom": "Starting",
+      "weeklyFromHelp": "Monday from which the new schedule applies. It can't change weeks already submitted.",
+      "pmBlock": "PM of {count, plural, one {# project} other {# projects}}. Assign another PM to those projects before removing PM access.",
+      "baseRate": "Base hourly cost",
+      "baseRateUnit": "€/h, total cost to the company",
+      "baseRateHelp": "It's the value suggested when the person joins a phase. Changing it here doesn't change the phases they're already in.",
+      "active": "Active account",
+      "activeHelp": "Deactivating blocks access. The hours history is kept.",
+      "phases": "Phases they work on",
+      "phaseActive": "active",
+      "phaseClosed": "closed",
+      "rateDiff": "different from base",
+      "noPhases": "Not in any phase yet.",
+      "save": "Save",
+      "create": "Create and send invitation",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "newUser": "New user",
+      "edit": "Edit",
+      "editLabel": "Edit {name}",
+      "invited": {
+        "title": "Invitation sent",
+        "description": "{name} gets an email with a temporary password."
+      },
+      "updated": {
+        "title": "User updated",
+        "description": "{name}."
+      },
+      "errors": {
+        "nameRequired": "Enter the name.",
+        "emailInvalid": "Enter a valid email.",
+        "jobTitleRequired": "Enter the job title.",
+        "daysInvalid": "Enter a whole number of days.",
+        "weeklyHoursInvalid": "Between 2.5 and 60 h, in multiples of 2.5 (e.g. 20, 22.5, 25, 30), so each day comes to whole half hours.",
+        "weeklyFromInvalid": "Choose a Monday.",
+        "baseRateInvalid": "Enter an amount in euros, e.g. 38 or 37.50.",
+        "emailTaken": "This email already has a Timesheet account.",
+        "stillPm": "Still PM of projects. Assign another PM to those projects before removing PM access.",
+        "lastAdmin": "There must always be at least one active admin.",
+        "self": "You can't deactivate your own account.",
+        "scheduleLocked": "There are submitted weeks from that date. Choose a later date.",
+        "scheduleUnchanged": "The schedule is already that on that date. Choose the Monday when the change starts.",
+        "demoDisabled": "Accounts and emails are disabled in the demo.",
+        "notFound": "This person can no longer be edited.",
+        "invalidInput": "Check the highlighted fields.",
+        "generic": "Couldn't save. Please try again."
+      },
+      "resetPassword": "Reset password",
+      "resetting": "Resetting…",
+      "reset": {
+        "title": "Password reset",
+        "description": "{name} gets an email with a temporary password."
+      },
+      "anonTitle": "Anonymize personal data",
+      "anonHelp": "For erasure requests under the GDPR. Name and email become \"{label}\"; hours and costs stay in the projects. This can't be undone.",
+      "anonStart": "Anonymize",
+      "anonConfirmLabel": "Type \"{name}\" to confirm",
+      "anonConfirm": "Anonymize permanently",
+      "anonymizing": "Anonymizing…",
+      "anonHint": "To anonymize personal data (GDPR), deactivate the account first and save.",
+      "anonymized": {
+        "title": "Data anonymized",
+        "description": "Now shown as {label}. Hours and costs stay in the projects."
+      },
+      "accountErrors": {
+        "confirmMismatch": "The name doesn't match.",
+        "notInactive": "Deactivate the account first and save."
+      }
+    },
+    "carryOver": {
+      "title": "Carry over {year} time off",
+      "description": "The days left from {year} move to {next}. Review and correct before saving.",
+      "already": "Already carried over: these are the saved values. Saving replaces them in the {next} balances.",
+      "columns": {
+        "name": "Person",
+        "base": "Base",
+        "taken": "Taken",
+        "pending": "Pending",
+        "left": "Left",
+        "carry": "To {next}"
+      },
+      "carryLabel": "Days {name} carries over to {next}",
+      "warnings": {
+        "pending": "Has {year} requests pending: decide them before carrying over.",
+        "firstYear": "First year in the app: time off taken before it is not recorded. Enter the real value.",
+        "changed": "The days left changed since the carry-over (it was {before})."
+      },
+      "invalid": "Enter a whole number of days, from 0 to {max}.",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "saved": {
+        "title": "{year} time off carried over",
+        "description": "{count, plural, =0 {# people} one {# person} other {# people}}: the days count in the {next} balance."
+      },
+      "errors": {
+        "invalidInput": "Enter a whole number of days, from 0 to {max}.",
+        "wrongYear": "This year can no longer be carried over. Reload the page.",
+        "notFound": "The list of people changed. Reload the page.",
+        "generic": "Could not save. Try again."
+      }
+    },
+    "projects": {
+      "search": "Search projects",
+      "newProject": "New project",
+      "listLabel": "Projects",
+      "activePhases": "{count, plural, one {# active phase} other {# active phases}}",
+      "noPm": "No PM",
+      "noProjects": "No projects match your search.",
+      "phasesValue": "Phases value",
+      "margin": "Target margin",
+      "pmsTitle": "Project managers",
+      "removePm": "Remove {name} as PM",
+      "addPm": "+ Add PM",
+      "noPmWarning": "Add at least one PM so hours can be approved.",
+      "phasesTitle": "Phases",
+      "newPhase": "New phase",
+      "columns": {
+        "phase": "Phase",
+        "value": "Value (excl. VAT)",
+        "team": "Team",
+        "state": "Status",
+        "actions": "Actions"
+      },
+      "teamCount": "{count, plural, one {# person} other {# people}}",
+      "status": {
+        "ACTIVE": "Active",
+        "CLOSED": "Closed",
+        "NEW": "Not saved"
+      },
+      "close": "Close",
+      "reopen": "Reopen",
+      "noPhases": "No phases yet. Create the first one so the team can log hours.",
+      "phaseName": "Phase name",
+      "phaseNamePlaceholder": "E.g. Detailed design",
+      "phaseValue": "Value (€, excl. VAT)",
+      "cancel": "Cancel",
+      "createPhase": "Create phase",
+      "teamTitle": "Phase team",
+      "teamSub": "{phase} · only this team sees the phase in the timesheet",
+      "addPerson": "+ Add person",
+      "teamColumns": {
+        "person": "Person",
+        "base": "Base hourly cost",
+        "rate": "Hourly cost in this phase",
+        "remove": "Remove"
+      },
+      "rateLabel": "Hourly cost of {name} in this phase",
+      "removePerson": "Remove {name} from the phase",
+      "rateDiff": "different from base",
+      "teamEmpty": "Nobody in this phase. Add people so they can log hours here.",
+      "teamHelp": "When you add someone, the suggested hourly cost is the one from the last phase of this project they were in, or their base cost if it's the first. A change only counts for hours approved from then on; hours already approved keep the cost at the time.",
+      "dirty": "There are unsaved changes",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "perHour": "{value}/h",
+      "saved": {
+        "title": "Changes saved",
+        "description": "{code} · {name}."
+      },
+      "closed": {
+        "title": "Phase closed",
+        "description": "{phase} no longer accepts hours."
+      },
+      "reopened": {
+        "title": "Phase reopened",
+        "description": "{phase} shows up in the team's timesheet again."
+      },
+      "cantClose": {
+        "title": "Can't close yet",
+        "description": "{phase} has {weeks, plural, one {# week} other {# weeks}} of hours awaiting approval."
+      },
+      "errors": {
+        "marginInvalid": "The margin is a percentage between 0 and 90.",
+        "pmRequired": "Add at least one PM.",
+        "pmNotAllowed": "Only people with PM or admin access can be PM.",
+        "phaseNameRequired": "Enter the phase name.",
+        "budgetInvalid": "Enter the value in euros, e.g. 12000.",
+        "rateInvalid": "Enter the hourly cost in euros, e.g. 38 or 37.50.",
+        "forbidden": "Only the admin can change the margin, PMs and phases.",
+        "notFound": "This project is no longer available.",
+        "invalidInput": "Check the values entered.",
+        "teamHasHours": "{person} has hours awaiting a decision in this phase. They can leave the team once those hours are approved or removed.",
+        "pendingHours": "There are hours awaiting approval.",
+        "generic": "Couldn't save. Please try again.",
+        "title": "Couldn't save",
+        "codeRequired": "Enter the project code (up to 30 characters).",
+        "nameRequired": "Enter the project name.",
+        "clientRequired": "Enter the client.",
+        "codeTaken": "There is already a project with this code."
+      },
+      "detailLabel": "Project details",
+      "create": {
+        "close": "Close",
+        "code": "Code",
+        "name": "Name",
+        "client": "Client",
+        "pm": "PM",
+        "pmPlaceholder": "Choose PM",
+        "firstPhase": "First phase",
+        "firstPhaseHelp": "You can add more phases later, in the project details.",
+        "teamEmpty": "Nobody in this phase yet. You can add people now or later.",
+        "teamHelp": "The suggested hourly cost is each person's base cost. You can adjust it for this phase.",
+        "submit": "Create project",
+        "creating": "Creating…",
+        "created": {
+          "title": "Project created",
+          "description": "{code} · {name}."
+        }
+      },
+      "noOwnProjects": "You are not a PM on any project yet. The admin sets each project's PMs.",
+      "noProjectsYet": "No projects yet. Create the first one with the + button.",
+      "pmNote": "Only the admin changes the margin, PMs and phases. Here you can manage the team, hourly cost and close or reopen phases."
+    },
+    "calendar": {
+      "daysTitle": "Holidays and company days",
+      "year": "Year",
+      "prevYear": "Previous year",
+      "nextYear": "Next year",
+      "addDay": "Add day",
+      "date": "Date",
+      "name": "Name",
+      "namePlaceholder": "E.g. St John's Day",
+      "type": "Type",
+      "typeOptions": {
+        "MUNICIPAL": "Municipal holiday",
+        "COMPANY": "Company day"
+      },
+      "typeBadge": {
+        "national": "National",
+        "municipal": "Municipal",
+        "company": "Company day"
+      },
+      "actions": "Actions",
+      "cancel": "Cancel",
+      "add": "Add",
+      "weekend": "weekend",
+      "automatic": "Loaded automatically",
+      "remove": "Remove {name}",
+      "hint": {
+        "clash": "There is already a day marked on that date.",
+        "leapDay": "A municipal holiday repeats every year: 29 February won't work.",
+        "municipal": "Repeats every year on the same date.",
+        "company": "Only applies to {year}.",
+        "duplicate": "One with this name already exists."
+      },
+      "summary": "{count, plural, one {# day} other {# days}} in {year}, {workdays} on working days.",
+      "summaryHelp": "National holidays load by themselves every year and municipal ones repeat; company days only apply to the year they are created in. On working days they are locked in everyone's timesheet, with the day's hours filled in automatically.",
+      "absenceTitle": "Absence types",
+      "absenceSub": "They count towards the week's hours, not towards project cost. All need the admin's approval.",
+      "systemType": "Requested in the vacation calendar",
+      "newAbsence": "New absence type",
+      "newAbsencePlaceholder": "New type, e.g. Wedding",
+      "activityTitle": "Internal activities",
+      "activitySub": "Working hours outside projects. Approved by the admin.",
+      "newActivity": "New internal activity",
+      "newActivityPlaceholder": "New activity, e.g. Proposals",
+      "dayAdded": {
+        "title": "Day added",
+        "description": "{name} is locked in everyone's timesheet."
+      },
+      "dayRemoved": {
+        "title": "Day removed",
+        "description": "{name} is a normal day in the timesheet again."
+      },
+      "absenceAdded": {
+        "title": "Absence type created",
+        "description": "{name} now shows up in the timesheet menu."
+      },
+      "absenceRemoved": {
+        "title": "Type removed"
+      },
+      "activityAdded": {
+        "title": "Internal activity created",
+        "description": "{name} now shows up in the timesheet menu."
+      },
+      "activityRemoved": {
+        "title": "Activity removed"
+      },
+      "removedDescription": "{name} no longer shows up in the timesheet. Past entries are kept.",
+      "errors": {
+        "title": "Couldn't save",
+        "invalidInput": "Check the values entered.",
+        "dateTaken": "There is already a day marked on that date.",
+        "dateHasRecords": "Hours, absences or holidays are already recorded on that day. Remove them before marking it.",
+        "nameTaken": "One with this name already exists.",
+        "systemType": "Vacation is a system type and can't be removed.",
+        "notFound": "No longer available. Refresh the page.",
+        "forbidden": "Only the admin can change the calendar.",
+        "generic": "Couldn't save. Please try again."
+      },
+      "vacationBlock": {
+        "title": "There is time off booked on this day",
+        "status": {
+          "APPROVED": "approved time off",
+          "SUBMITTED": "pending time off: decide it in Approvals"
+        },
+        "reasonLabel": "Reason",
+        "reasonHint": "(required, sent to each person)",
+        "reasonPlaceholder": "E.g.: company day.",
+        "submit": "{count, plural, =0 {Unlock time off for # people} one {Unlock time off for # person} other {Unlock time off for # people}}",
+        "pendingOnly": "Decide the pending requests first, then add the day again.",
+        "unlocked": {
+          "title": "Time off unlocked",
+          "description": "{count, plural, =0 {Time off unlocked for # people} one {Time off unlocked for # person} other {Time off unlocked for # people}}. You can now add the day.",
+          "descriptionPending": "{count, plural, =0 {Time off unlocked for # people} one {Time off unlocked for # person} other {Time off unlocked for # people}}. Decide the pending requests before adding the day."
+        },
+        "errorTitle": "Could not unlock",
+        "errors": {
+          "forbidden": "Only the admin can unlock time off.",
+          "reasonRequired": "Write the reason.",
+          "closedYear": "Only time off from the current year onwards can be unlocked.",
+          "notApproved": "The time off on that day has changed. Add the day again.",
+          "alreadyRequested": "Someone already requested to unlock this day: decide it in Approvals.",
+          "generic": "Please try again."
+        }
+      }
+    },
+    "settings": {
+      "company": "Company",
+      "companyName": "Company name",
+      "logo": "Logo",
+      "noLogo": "No logo",
+      "uploadLogo": "Upload image",
+      "removeLogo": "Remove",
+      "logoHelp": "Shows in the top bar, next to the app name. PNG or SVG, up to 1 MB.",
+      "logoUploaded": {
+        "title": "Logo uploaded",
+        "description": "It now shows in everyone's top bar."
+      },
+      "logoRemoved": {
+        "title": "Logo removed",
+        "description": "The top bar shows the company name again."
+      },
+      "logoError": "Couldn't upload the logo",
+      "currency": "Currency",
+      "currencyNote": "· all values excl. VAT",
+      "schedule": "Working hours",
+      "dailyHours": "Hours per working day",
+      "weekly": "h · {hours} h per week",
+      "dailyHelp": "This is what the week must add up to before it can be submitted. Holidays and vacation fill it in automatically.",
+      "dailyFrom": "Starting",
+      "dailyFromHelp": "A Monday. Applies from {date}; earlier weeks keep the old hours.",
+      "overtime": "Overtime",
+      "overtimeHelp": "Allows logging more than the day's hours, up to the maximum.",
+      "maxDaily": "Maximum hours per day",
+      "weekends": "Log hours at weekends",
+      "weekendsHelp": "When off, Saturday and Sunday are locked in the timesheet.",
+      "weekendOvertime": "Counts as overtime",
+      "weekendOvertimeHelp": "Saturday and Sunday hours are marked as overtime.",
+      "trafficLight": "Budget traffic light",
+      "trafficLightSub": "Consumption = approved cost ÷ budget after the target margin. Changes the colours in every dashboard.",
+      "amber": "Warning from",
+      "red": "Exceeded above",
+      "pct": "{value}%",
+      "previewIntro": "Example:",
+      "preview": "{name} is at {value}% consumption, so it shows {light, select, green {green} amber {amber} other {red}}.",
+      "dirty": "There are unsaved changes",
+      "discard": "Discard",
+      "save": "Save settings",
+      "saving": "Saving…",
+      "saved": {
+        "title": "Settings saved",
+        "description": "They apply across the app now; the traffic light changes in the dashboards right away.",
+        "schedule": "The new hours apply from {date}; the traffic light changes in the dashboards right away."
+      },
+      "errors": {
+        "companyNameRequired": "Enter the company name (up to 80 characters).",
+        "dailyHoursInvalid": "Enter hours in steps of 0.5, between 1 and 12.",
+        "dailyFromInvalid": "Choose a Monday.",
+        "maxBelowDaily": "Must be at least the hours per working day (up to 24).",
+        "thresholdsInvalid": "The warning threshold must be lower than the exceeded one (up to 200%).",
+        "scheduleLocked": "There are weeks already submitted from that date. Choose a later Monday.",
+        "logoType": "The file must be PNG or SVG.",
+        "logoSize": "The file is larger than 1 MB.",
+        "demoDisabled": "Files can't be uploaded in the demo.",
+        "invalidInput": "Check the values entered.",
+        "forbidden": "Only the admin can change the settings.",
+        "generic": "Couldn't save. Please try again."
+      }
+    }
+  },
+  "Dashboard": {
+    "title": {
+      "company": "Company",
+      "pm": "{name}'s projects",
+      "mine": "My projects"
+    },
+    "subtitle": "Approved values up to {date} · excl. VAT",
+    "view": "View",
+    "views": {
+      "company": "Company",
+      "pm": "By PM",
+      "mine": "My projects",
+      "project": "Project"
+    },
+    "pmLabel": "Project manager",
+    "projectLabel": "Choose project",
+    "kpi": {
+      "active": "Active projects",
+      "inside": "{count} on track",
+      "warning": "{count} warning",
+      "exceeded": "{count} exceeded",
+      "value": "Proposal value",
+      "averageMargin": "Average target margin {value}%",
+      "cost": "Accumulated cost",
+      "pending": "+{value} awaiting approval",
+      "available": "Available budget",
+      "availableNote": "After the target margin"
+    },
+    "projects": "Projects",
+    "orderLabel": "Sort by",
+    "orders": {
+      "critical": "Most critical first",
+      "days": "Days until exhausted",
+      "consumption": "Budget consumed",
+      "value": "Proposal value",
+      "pm": "PM",
+      "name": "Name"
+    },
+    "export": {
+      "sheets": {
+        "projects": "Projects",
+        "summary": "Summary",
+        "phases": "Phases",
+        "team": "Team",
+        "weeks": "Cost by week",
+        "hours": "Approved hours"
+      },
+      "columns": {
+        "code": "Code",
+        "project": "Project",
+        "client": "Client",
+        "pm": "PM",
+        "value": "Proposal (€)",
+        "cost": "Cost (€)",
+        "pending": "Awaiting approval (€)",
+        "available": "Available budget (€)",
+        "consumption": "Budget consumed",
+        "hoursLeft": "Hours left",
+        "daysLeft": "Days until exhausted",
+        "status": "Status",
+        "item": "Indicator",
+        "amount": "Value",
+        "phase": "Phase",
+        "state": "Status",
+        "budget": "Budget (€)",
+        "person": "Person",
+        "role": "Role",
+        "hours": "Hours",
+        "rate": "Hourly cost (€)",
+        "currentRate": "Hourly cost in the current phase (€)",
+        "alone": "Hours left if only this person",
+        "week": "Week",
+        "weekStart": "Week start",
+        "cumulative": "Accumulated cost (€)"
+      },
+      "summary": {
+        "client": "Client",
+        "pms": "PM",
+        "margin": "Target margin",
+        "value": "Proposal value (€)",
+        "cost": "Accumulated cost (€)",
+        "pending": "Awaiting approval (€)",
+        "available": "Available budget (€)",
+        "consumption": "Budget consumed",
+        "hoursLeft": "Hours left",
+        "averageRate": "Average team cost (€/h)",
+        "daysLeft": "Days until exhausted",
+        "pace": "Pace over the last 4 weeks (€/day)",
+        "status": "Status"
+      },
+      "days": {
+        "exhausted": "exhausted",
+        "noPace": "no pace"
+      },
+      "light": {
+        "green": "Within budget",
+        "amber": "Warning",
+        "red": "Exceeded"
+      },
+      "phaseState": {
+        "active": "Active",
+        "closed": "Closed"
+      },
+      "pmRole": "{role} · PM",
+      "total": "Total",
+      "projectCount": "{count, plural, one {# project} other {# projects}}",
+      "pendingNote": "Hours awaiting approval (at the current hourly cost)",
+      "dateFormat": "mm/dd/yyyy",
+      "file": {
+        "company": "company",
+        "mine": "my-projects"
+      },
+      "button": "Export Excel",
+      "exporting": "Exporting…",
+      "errorTitle": "Couldn’t export",
+      "errorDescription": "Please try again in a moment."
+    },
+    "columns": {
+      "project": "Project",
+      "pm": "PM",
+      "value": "Proposal",
+      "cost": "Cost",
+      "consumption": "Budget consumed",
+      "hours": "Hours left",
+      "days": "Days until exhausted",
+      "status": "Status"
+    },
+    "pendingShort": "+{value} awaiting approval",
+    "pct": "{value}%",
+    "hours": "{value} h",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "exhausted": "exhausted",
+    "noPace": "no pace",
+    "none": "—",
+    "light": {
+      "green": "Within budget",
+      "amber": "Warning",
+      "red": "Exceeded"
+    },
+    "empty": "No active projects in this view yet.",
+    "project": {
+      "back": "All projects",
+      "subtitle": "{code} · {client} · PM {pms} · Target margin {margin}%",
+      "kpi": {
+        "value": "Proposal value",
+        "phases": "{count, plural, one {# phase} other {# phases}}",
+        "cost": "Accumulated cost",
+        "available": "Available budget",
+        "consumed": "{value}% consumed",
+        "hours": "Hours left",
+        "averageRate": "Average team cost {value}/h",
+        "days": "Days until exhausted",
+        "pace": "Pace over the last 4 weeks: {value}/day",
+        "noPace": "No approved hours in the last 4 weeks"
+      },
+      "phases": "Phases",
+      "phaseColumns": {
+        "phase": "Phase",
+        "budget": "Budget",
+        "cost": "Cost",
+        "consumption": "Budget consumed",
+        "hours": "Hours left",
+        "days": "Days until exhausted"
+      },
+      "phaseState": {
+        "active": "Active",
+        "closed": "Closed"
+      },
+      "team": "Team",
+      "teamHelp": "Click a name to see the person's profile.",
+      "teamColumns": {
+        "person": "Person",
+        "hours": "Hours",
+        "rate": "Hourly cost in the current phase",
+        "cost": "Cost",
+        "alone": "Hours left if only this person"
+      },
+      "pmSuffix": "{role} · PM",
+      "perHour": "{value}/h",
+      "teamEmpty": "Nobody in this project's teams yet.",
+      "profile": {
+        "close": "Close",
+        "subtitle": "{role} · base cost {value}/h",
+        "lines": "Hours logged by project and phase",
+        "projectPhase": "Project · phase",
+        "hours": "Hours",
+        "rate": "€/h",
+        "diff": "different from base",
+        "empty": "No approved hours in the projects you can see.",
+        "onlyOwn": "Shows only the projects where you are PM."
+      }
+    },
+    "chart": {
+      "title": "Accumulated cost",
+      "period": "Weekly, {months}",
+      "roleDescription": "chart",
+      "description": "Project accumulated cost by week, from {first} in week {firstWeek} to {last} in week {lastWeek}, against an available budget of {budget}. Use the arrow keys to read each week.",
+      "budget": "Available budget · {value}",
+      "weekShort": "W{week}",
+      "week": "Week {week}",
+      "pending": "+{value} awaiting approval",
+      "weekColumn": "Week",
+      "valueColumn": "Accumulated cost",
+      "empty": "No approved hours in this project yet."
+    }
+  },
+  "Developer": {
+    "title": "Companies",
+    "subtitle": "Platform accounts. No company's hours, costs or projects are visible from here.",
+    "kpi": {
+      "active": "Active companies",
+      "total": "{count} in total",
+      "users": "Active users",
+      "usersNote": "In active companies",
+      "invites": "Pending invitations",
+      "invitesNote": "Accounts that haven't signed in yet",
+      "blocked": "Suspended or closing",
+      "blockedNote": "No access"
+    },
+    "listLabel": "Company list",
+    "search": "Search company or admin",
+    "searchLabel": "Search company or admin",
+    "statusFilter": "Status",
+    "statusAll": "All statuses",
+    "statusFilterOptions": {
+      "ACTIVE": "Active",
+      "SETUP": "Setting up",
+      "SUSPENDED": "Suspended",
+      "CLOSING": "Closing"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "SETUP": "Setting up",
+      "SUSPENDED": "Suspended",
+      "CLOSING": "Closing"
+    },
+    "columns": {
+      "company": "Company",
+      "status": "Status",
+      "users": "Active users",
+      "created": "Created",
+      "last": "Last activity",
+      "actions": "Actions"
+    },
+    "admin": "Admin: {name} · {email}",
+    "noAdmin": "No admin",
+    "demo": "Demo",
+    "notes": {
+      "notEntered": "The admin hasn't signed in yet",
+      "suspendedSince": "Since {date}",
+      "deletion": "Data deleted on {date}"
+    },
+    "invites": "{count, plural, one {# pending invitation} other {# pending invitations}}",
+    "never": "—",
+    "noCompanies": "No company matches your search.",
+    "noCompaniesYet": "There are no companies yet.",
+    "footnote": "Suspending blocks everyone in the company from signing in and keeps the data. Closing deletes the data after 30 days; until then, the company can be reactivated.",
+    "newCompany": "New company",
+    "create": {
+      "title": "New company",
+      "close": "Close",
+      "companyName": "Company name",
+      "companyPlaceholder": "E.g. Northern Structures Ltd.",
+      "currency": "Currency",
+      "currencyNote": "Euro only, for now.",
+      "firstAdmin": "First admin",
+      "firstAdminHelp": "Receives an email with a temporary password. Then adds colleagues, projects and settings.",
+      "adminName": "Name",
+      "adminEmail": "Email",
+      "cancel": "Cancel",
+      "submit": "Create and send invitation",
+      "creating": "Creating…",
+      "created": {
+        "title": "Company created",
+        "description": "{name} receives an email with a temporary password."
+      },
+      "errors": {
+        "companyNameRequired": "Enter the company name (up to 80 characters).",
+        "adminNameRequired": "Enter the admin's name.",
+        "emailInvalid": "Enter a valid email.",
+        "emailTaken": "This email already has an account on the platform.",
+        "forbidden": "Only the developer can create companies.",
+        "invalidInput": "Check the values entered.",
+        "generic": "Couldn't create the company. Please try again."
+      }
+    },
+    "actions": {
+      "menu": "Actions for {name}",
+      "resend": "Resend invitation to admin",
+      "resent": {
+        "title": "Invitation resent",
+        "description": "{name} receives a new temporary password."
+      },
+      "errorTitle": "Couldn't complete",
+      "errors": {
+        "notSetup": "The company is no longer being set up.",
+        "noAdmin": "The company has no admin with a pending invitation.",
+        "notFound": "This company is no longer available.",
+        "forbidden": "Only the developer can do this.",
+        "generic": "Couldn't complete. Please try again.",
+        "invalidState": "The company's status has changed. Refresh the page.",
+        "confirmMismatch": "The name doesn't match the company's.",
+        "demo": "The demo company can't be suspended or closed.",
+        "invalidInput": "Check the values entered.",
+        "wrongCode": "Wrong code. Check it and try again.",
+        "noCode": "Ask for a new code: this one is no longer valid or was for another action.",
+        "tooManyAttempts": "Too many wrong attempts. Ask for a new code."
+      },
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "close": "Close company",
+      "suspended": {
+        "title": "{name} suspended",
+        "description": "No one in the company can sign in. The data is kept."
+      },
+      "reactivated": {
+        "title": "{name} reactivated",
+        "description": "Everyone can sign in again."
+      },
+      "closed": {
+        "title": "{name} closed",
+        "description": "The data is deleted on {date}. Until then you can reactivate it."
+      },
+      "confirmSuspend": {
+        "title": "Suspend {name}?",
+        "description": "Nobody in the company can sign in until you reactivate it, and open sessions end now. The data is kept.",
+        "cancel": "Cancel",
+        "submit": "Suspend"
+      },
+      "confirm": {
+        "title": "Close {name}?",
+        "description": "No one in the company will be able to sign in again. The data is permanently deleted on {date}; until then you can reactivate it.",
+        "label": "Type the company name to confirm",
+        "cancel": "Cancel",
+        "submit": "Close company"
+      },
+      "code": {
+        "label": "Code from the email",
+        "help": "We sent a 6-digit code to your email. It is valid for 10 minutes.",
+        "resend": "Resend code",
+        "send": "Send code",
+        "sending": "Sending…",
+        "sentTitle": "Code sent",
+        "sentDescription": "Check your email and enter the code here."
+      },
+      "confirmReactivate": {
+        "title": "Reactivate {name}?",
+        "description": "Everyone can sign in again.",
+        "cancel": "Cancel",
+        "submit": "Reactivate"
+      }
+    },
+    "defaults": {
+      "vacation": "Vacation",
+      "dayOff": "Day off",
+      "sick": "Sick leave",
+      "bereavement": "Bereavement",
+      "parental": "Parental leave",
+      "externalTraining": "External training",
+      "training": "Training",
+      "nonBillable": "Non-billable hours",
+      "adminRole": "Administrator"
+    }
+  },
+  "Tutorial": {
+    "next": "Next",
+    "previous": "Back",
+    "done": "Finish",
+    "skip": "Skip",
+    "progress": "{current} of {total}",
+    "steps": {
+      "week-nav": {
+        "title": "Your week",
+        "description": "This is the current week. Use the arrows to go to the previous or next week."
+      },
+      "add-line": {
+        "title": "Add project",
+        "description": "Add a line for each project phase, internal activity or absence you worked on."
+      },
+      "grid": {
+        "title": "Enter hours",
+        "description": "Enter the hours for each day, in steps of 0.5. They save automatically when you stop typing."
+      },
+      "auto-rows": {
+        "title": "Holidays and vacation",
+        "description": "Holidays and approved vacation fill in automatically and count towards the total."
+      },
+      "copy-week": {
+        "title": "Copy previous week",
+        "description": "Brings in last week's lines, without hours, so you don't have to add them again."
+      },
+      "week-total": {
+        "title": "Week total",
+        "description": "Shows how many hours you have and how many are missing to complete the week."
+      },
+      "submit-week": {
+        "title": "Submit week",
+        "description": "Once the week is complete, submit it for approval. It stays locked until it's approved."
+      },
+      "vacation-calendar": {
+        "title": "Vacation calendar",
+        "description": "Choose your vacation days. The dots show team members already on vacation on those days."
+      },
+      "submit-vacation": {
+        "title": "Submit vacation",
+        "description": "Send the chosen days for approval. Your balance updates right away."
+      },
+      "bell": {
+        "title": "Notifications",
+        "description": "Approvals, rejections and requests arrive here. The red dot means there are unread notifications."
+      },
+      "nav": {
+        "title": "Tabs",
+        "description": "Besides hours, you have Approvals, the Dashboard and Management. The number on Approvals shows how many requests are waiting for you."
+      },
+      "approvals": {
+        "title": "Approvals",
+        "description": "Every submitted week shows up here. Approve the week or reject a line with a note so the person can fix it."
+      },
+      "dashboard-view": {
+        "title": "Your projects",
+        "description": "See the projects you manage all together, or pick one to see its phases, team and cost over time."
+      },
+      "dashboard-view-admin": {
+        "title": "Company, PM or project",
+        "description": "See the whole company, one PM's projects or a single project in detail, with its phases, team and cost over time."
+      },
+      "traffic-light": {
+        "title": "Traffic light and days left",
+        "description": "The traffic light shows how much of the budget is spent; days until exhausted follow the pace of the last 4 weeks."
+      },
+      "management": {
+        "title": "Management",
+        "description": "Manage users, projects and phases, the calendar and absences, and the company settings here."
+      }
+    }
+  }
+}

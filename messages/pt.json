@@ -1,0 +1,1504 @@
+{
+  "App": {
+    "name": "Timesheet"
+  },
+  "Demo": {
+    "banner": {
+      "label": "Modo demonstração",
+      "title": "Modo demonstração",
+      "viewAs": "Ver como",
+      "roles": {
+        "USER": "Utilizador",
+        "PM": "PM",
+        "ADMIN": "Admin"
+      },
+      "tutorial": "Ver tutorial",
+      "signIn": "Entrar",
+      "switchFailed": "Não foi possível trocar de papel. Tenta outra vez."
+    },
+    "start": {
+      "title": "A preparar a demonstração",
+      "full": "A demonstração está cheia. Tenta daqui a pouco.",
+      "tooMany": "Demasiadas demonstrações abertas a partir daqui. Tenta daqui a pouco.",
+      "generic": "Não foi possível abrir a demonstração.",
+      "retry": "Tentar outra vez"
+    }
+  },
+  "LocaleSwitcher": {
+    "label": "Idioma",
+    "pt": "PT",
+    "en": "EN"
+  },
+  "GlobalError": {
+    "title": "Ocorreu um erro inesperado.",
+    "description": "O erro ficou registado. Tente outra vez.",
+    "retry": "Tentar outra vez"
+  },
+  "Holidays": {
+    "newYear": "Ano Novo",
+    "goodFriday": "Sexta-feira Santa",
+    "easter": "Páscoa",
+    "freedom": "Dia da Liberdade",
+    "labour": "Dia do Trabalhador",
+    "corpusChristi": "Corpo de Deus",
+    "portugal": "Dia de Portugal",
+    "assumption": "Assunção de Nossa Senhora",
+    "republic": "Implantação da República",
+    "allSaints": "Todos os Santos",
+    "independence": "Restauração da Independência",
+    "immaculateConception": "Imaculada Conceição",
+    "christmas": "Natal"
+  },
+  "Emails": {
+    "footer": "Timesheet · email automático, não responda.",
+    "linkFallback": "Se o botão não funcionar, copie este endereço:",
+    "actionCode": {
+      "subject": "{code} é o código para {action, select, suspend {suspender} reactivate {reativar} other {encerrar}} {company}",
+      "preview": "Código para confirmar no painel do developer: {code}.",
+      "heading": "Confirmar no painel do developer",
+      "intro": "Use este código para {action, select, suspend {suspender} reactivate {reativar} other {encerrar}} a empresa {company}:",
+      "validity": "É válido durante 10 minutos e só para esta ação.",
+      "ignore": "Se não foi você a pedir, mude já a password da conta de developer."
+    },
+    "verificationCode": {
+      "subject": "{code} é o seu código do Timesheet",
+      "preview": "O seu código de verificação é {code}.",
+      "heading": "Código de verificação",
+      "intro": "Use este código para entrar no Timesheet:",
+      "validity": "É válido durante 10 minutos.",
+      "ignore": "Se não tentou entrar no Timesheet, ignore este email."
+    },
+    "resetPassword": {
+      "subject": "Definir uma password nova no Timesheet",
+      "preview": "Abra o link para escolher uma password nova.",
+      "heading": "Definir uma password nova",
+      "intro": "Recebemos um pedido para definir uma password nova na sua conta do Timesheet.",
+      "button": "Definir password nova",
+      "validity": "O link é válido durante 1 hora e só pode ser usado uma vez.",
+      "ignore": "Se não fez este pedido, ignore este email. A sua password não muda."
+    },
+    "invitation": {
+      "subject": "Convite para o Timesheet · {company}",
+      "preview": "A sua conta está criada. Entre com a password temporária.",
+      "heading": "Boas-vindas ao Timesheet",
+      "intro": "Na empresa {company}, {inviter} criou a sua conta no Timesheet.",
+      "credentials": "Entre com o seu email ({email}) e esta password temporária:",
+      "button": "Entrar",
+      "next": "No primeiro acesso vai escolher a sua própria password e receber um código de verificação por email."
+    },
+    "temporaryPassword": {
+      "subject": "Nova password temporária do Timesheet",
+      "preview": "A sua password foi reposta. Entre com a password temporária.",
+      "heading": "Password reposta",
+      "intro": "{inviter} repôs a password da sua conta no Timesheet.",
+      "credentials": "Entre com o seu email ({email}) e esta password temporária:",
+      "button": "Entrar",
+      "next": "Ao entrar vai escolher uma password nova e receber um código de verificação por email."
+    },
+    "companyAdmin": {
+      "subject": "A sua empresa no Timesheet · {company}",
+      "preview": "A conta da sua empresa está criada. Entre com a password temporária.",
+      "heading": "Boas-vindas ao Timesheet",
+      "intro": "A empresa {company} já tem conta no Timesheet e é o primeiro admin.",
+      "credentials": "Entre com o seu email ({email}) e esta password temporária:",
+      "button": "Entrar",
+      "next": "No primeiro acesso vai escolher a sua própria password. Depois, crie os colegas, os projetos e as definições da empresa."
+    },
+    "notifications": {
+      "subject": "Tem notificações novas no Timesheet",
+      "preview": "{count, plural, =0 {# notificações por ler} one {# notificação por ler} other {# notificações por ler}}",
+      "heading": "Notificações novas",
+      "intro": "Tem {count, plural, =0 {# notificações por ler} one {# notificação por ler} other {# notificações por ler}} no Timesheet.",
+      "button": "Abrir o Timesheet",
+      "turnOff": "Pode desligar estes emails no menu do seu perfil, em «Emails de notificação»."
+    }
+  },
+  "Auth": {
+    "signIn": {
+      "title": "Entrar",
+      "email": "Email",
+      "emailPlaceholder": "nome@empresa.example",
+      "password": "Password",
+      "showPassword": "Mostrar password",
+      "hidePassword": "Esconder password",
+      "submit": "Entrar",
+      "submitting": "A entrar…",
+      "forgot": "Esqueceu-se da password?",
+      "demo": "Ver demonstração"
+    },
+    "errors": {
+      "invalidInput": "Verifique os campos assinalados.",
+      "emailInvalid": "Indique um email válido.",
+      "passwordRequired": "Indique a password.",
+      "invalidCredentials": "Email ou password incorretos.",
+      "loginLocked": "Demasiadas tentativas falhadas. Tente outra vez daqui a 15 minutos.",
+      "accountDisabled": "Esta conta está desativada. Fale com o administrador da sua empresa.",
+      "companySuspended": "O acesso a esta empresa está suspenso. Fale com o suporte.",
+      "tooManyRequests": "Demasiadas tentativas seguidas. Aguarde um pouco e tente outra vez.",
+      "tooManyCodes": "Foram pedidos demasiados códigos. Tente outra vez mais tarde.",
+      "invalidCode": "Código incorreto. Verifique e tente outra vez.",
+      "codeExpired": "Este código já não é válido. Peça um código novo.",
+      "invalidLink": "Este link já não é válido. Peça um link novo.",
+      "generic": "Não foi possível concluir. Tente outra vez.",
+      "codeFormat": "O código tem 6 algarismos.",
+      "passwordTooShort": "A password tem de ter pelo menos 8 caracteres.",
+      "passwordTooLong": "A password pode ter no máximo 128 caracteres.",
+      "passwordsDontMatch": "As duas passwords não coincidem.",
+      "demoDisabled": "Na demonstração não é possível alterar passwords.",
+      "currentRequired": "Indique a password atual.",
+      "currentPasswordWrong": "A password atual não está correta."
+    },
+    "code": {
+      "title": "Introduza o código",
+      "description": "Enviámos um código de 6 dígitos para {email}. É válido durante 10 minutos.",
+      "label": "Código",
+      "trust": "Confiar neste computador durante 30 dias",
+      "submit": "Verificar",
+      "submitting": "A verificar…",
+      "back": "Voltar",
+      "resend": "Reenviar código",
+      "resending": "A reenviar…",
+      "resent": "Código reenviado"
+    },
+    "newPassword": {
+      "title": "Defina a sua password",
+      "description": "É o seu primeiro acesso. Escolha uma password nova para substituir a temporária.",
+      "password": "Nova password",
+      "confirm": "Confirmar password",
+      "ruleLength": "Pelo menos 8 caracteres",
+      "ruleMatch": "As duas passwords coincidem",
+      "ruleMet": "cumprido",
+      "ruleNotMet": "por cumprir",
+      "submit": "Guardar e entrar",
+      "submitting": "A guardar…"
+    },
+    "recover": {
+      "title": "Recuperar password",
+      "description": "Indique o email da sua conta. Enviamos um link para definir uma password nova.",
+      "email": "Email",
+      "emailPlaceholder": "nome@empresa.example",
+      "submit": "Enviar link",
+      "submitting": "A enviar…",
+      "back": "Voltar ao login",
+      "sentTitle": "Verifique o seu email",
+      "sentDescription": "Se existir uma conta com esse email, vai receber um link para definir uma password nova. O link é válido durante 1 hora.",
+      "again": "Não recebeu? Enviar de novo"
+    },
+    "reset": {
+      "title": "Definir password nova",
+      "submit": "Guardar password",
+      "doneTitle": "Password definida",
+      "doneDescription": "Já pode entrar com a password nova.",
+      "doneCta": "Entrar",
+      "invalidTitle": "Link inválido",
+      "invalidDescription": "Este link já não é válido: expirou ou já foi usado. Peça um link novo.",
+      "invalidCta": "Pedir um link novo"
+    },
+    "changePassword": {
+      "title": "Alterar password",
+      "description": "Indique a password atual e escolha uma nova. As sessões abertas noutros computadores terminam.",
+      "current": "Password atual",
+      "submit": "Guardar password",
+      "submitting": "A guardar…",
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "done": "Password alterada",
+      "doneDescription": "As sessões noutros computadores foram terminadas."
+    }
+  },
+  "Shell": {
+    "navLabel": "Principal",
+    "nav": {
+      "hours": "Horas e férias",
+      "approvals": "Aprovações",
+      "dashboard": "Dashboard",
+      "management": "Gestão"
+    },
+    "notifications": {
+      "title": "Notificações",
+      "bell": "Notificações{count, plural, =0 {} one {, # por ler} other {, # por ler}}",
+      "markAll": "Marcar todas como lidas",
+      "empty": "Sem notificações.",
+      "range": {
+        "and": "e",
+        "to": "a"
+      },
+      "types": {
+        "HOURS_SUBMITTED": "{name} submeteu a semana {week}",
+        "HOURS_APPROVED": "Semana {week} aprovada por {name}",
+        "HOURS_REJECTED": "{name} rejeitou {lines, plural, =0 {# linhas} one {# linha} other {# linhas}} da semana {week}",
+        "UNLOCK_REQUESTED": "{name} pediu o desbloqueio de {period}",
+        "UNLOCK_DECIDED": "Desbloqueio de {period} {decision, select, APPROVED {aprovado} other {recusado}} por {name}",
+        "ABSENCE_REQUESTED": "{vacation, select, yes {{name} pediu férias: {period}} other {{name} pediu uma ausência ({type}): {period}}}",
+        "ABSENCE_DECIDED": "{vacation, select, yes {Férias de {period} {decision, select, APPROVED {aprovadas} other {recusadas}}} other {Ausência ({type}) de {period} {decision, select, APPROVED {aprovada} other {recusada}}}} por {name}",
+        "VACATION_UNLOCK_REQUESTED": "{name} pediu o desbloqueio de férias: {period}",
+        "VACATION_UNLOCK_DECIDED": "Desbloqueio de férias de {period} {decision, select, APPROVED {aprovado} other {recusado}} por {name}",
+        "VACATION_UNLOCKED": "Férias de {period} desbloqueadas por {name}"
+      },
+      "someone": "Utilizador removido"
+    },
+    "profileMenu": "Menu do perfil de {name}",
+    "developerBadge": "Developer",
+    "menu": {
+      "language": "Idioma",
+      "emails": "Emails de notificação",
+      "changePassword": "Alterar password",
+      "signOut": "Sair",
+      "signingOut": "A sair…",
+      "tutorial": "Ver tutorial"
+    },
+    "navCount": "{count, plural, =0 {# pedidos por tratar} one {# pedido por tratar} other {# pedidos por tratar}}"
+  },
+  "Toasts": {
+    "region": "Avisos",
+    "close": "Fechar aviso",
+    "signedIn": {
+      "title": "Sessão iniciada",
+      "description": "Olá, {name}."
+    },
+    "signedOut": "Sessão terminada",
+    "localeChanged": "Idioma alterado para português",
+    "emailsOn": "Emails de notificação ligados",
+    "emailsOff": {
+      "title": "Emails de notificação desligados",
+      "description": "Continua a receber as notificações na app."
+    },
+    "saveFailed": {
+      "title": "Não foi possível guardar",
+      "description": "Tente outra vez."
+    }
+  },
+  "Timesheet": {
+    "pickDay": "Dia da semana",
+    "title": "Horas e férias",
+    "week": "Semana {week}",
+    "prevWeek": "Semana anterior",
+    "nextWeek": "Semana seguinte",
+    "status": {
+      "SUBMITTED": "Submetida, a aguardar aprovação",
+      "APPROVED": "Aprovada",
+      "REJECTED": "Com linhas rejeitadas"
+    },
+    "submit": "Submeter semana",
+    "submitted": "Semana submetida",
+    "approved": "Semana aprovada",
+    "project": "Projeto",
+    "total": "Total",
+    "weekdays": {
+      "mon": "Seg",
+      "tue": "Ter",
+      "wed": "Qua",
+      "thu": "Qui",
+      "fri": "Sex",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "cellLabel": "{line}, {day}, horas",
+    "internal": "Atividade interna",
+    "absence": "Ausência",
+    "holiday": "Feriado",
+    "vacationApproved": "Aprovadas",
+    "vacationPending": "Em aprovação",
+    "blocked": {
+      "weekend": "Fim de semana",
+      "holiday": "Feriado: {name}",
+      "vacation": "Férias aprovadas",
+      "vacationPending": "Férias em aprovação"
+    },
+    "weekTotal": "{total} / {expected} h",
+    "missing": "faltam {hours} h",
+    "complete": "completa",
+    "lineStatus": {
+      "DRAFT": "Rascunho",
+      "SUBMITTED": "Submetida",
+      "APPROVED": "Aprovada",
+      "REJECTED": "Rejeitada"
+    },
+    "empty": "Ainda não há linhas nesta semana.",
+    "addProject": "Adicionar projeto",
+    "addEmpty": "Já tem todas as linhas disponíveis nesta semana.",
+    "groups": {
+      "phases": "Projetos da sua equipa",
+      "internal": "Atividades internas",
+      "absences": "Ausências"
+    },
+    "copyWeek": "Copiar semana anterior",
+    "copied": {
+      "title": "Linhas da semana {week} copiadas",
+      "description": "Os projetos foram copiados sem horas. Preencha e submeta."
+    },
+    "nothingToCopy": "Não há linhas novas para copiar da semana {week}",
+    "lineAdded": "Linha adicionada",
+    "lineRemoved": "Linha retirada",
+    "removeLine": "Retirar a linha {name}",
+    "saving": "A guardar…",
+    "saved": "Guardado",
+    "overtime": "+{hours} h extra",
+    "errors": {
+      "format": "Escreva as horas como 7,5.",
+      "step": "Use múltiplos de 0,5 h.",
+      "range": "No máximo 24 h num dia.",
+      "dayLimit": "No máximo {hours} h neste dia.",
+      "locked": "Este dia já não aceita alterações.",
+      "generic": "Não foi possível guardar. Tente outra vez."
+    },
+    "errorTitle": "Não foi possível guardar",
+    "submitting": "A submeter…",
+    "incomplete": {
+      "title": "Semana incompleta",
+      "description": "Faltam {hours} h para as {expected} h. Complete a semana antes de submeter."
+    },
+    "alreadySubmitted": {
+      "title": "Esta semana já foi submetida",
+      "description": "A grelha foi atualizada com o estado atual da semana."
+    },
+    "submitBlocked": "Não foi possível submeter",
+    "phaseClosed": "{phase} já não aceita horas (fase fechada ou saiu da equipa). Ponha essas horas a 0 e retire a linha antes de submeter.",
+    "overLimit": "Há dias acima do máximo de horas. Corrija antes de submeter.",
+    "submittedToast": {
+      "title": "Semana {week} submetida",
+      "description": "Enviada para aprovação.",
+      "autoApproved": "Ficou aprovada automaticamente."
+    },
+    "range": {
+      "and": "e",
+      "to": "a"
+    },
+    "unlock": {
+      "button": "Pedir desbloqueio",
+      "title": "Pedir desbloqueio",
+      "description": "Escolha os dias e a fase em causa. Depois de aprovado, esses dias voltam a abrir em todas as linhas, para poder corrigir.",
+      "days": "Dias",
+      "phase": "Fase",
+      "reason": "Motivo",
+      "reasonPlaceholder": "Ex.: registei as horas na fase errada.",
+      "submit": "Enviar pedido",
+      "submitting": "A enviar…",
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "errors": {
+        "phaseRequired": "Escolha a fase.",
+        "daysRequired": "Escolha pelo menos um dia.",
+        "reasonRequired": "Indique o motivo.",
+        "reasonTooLong": "No máximo 500 caracteres.",
+        "notContiguous": "Escolha dias seguidos.",
+        "alreadyRequested": "Já há um pedido à espera para estes dias.",
+        "locked": "Esta semana já não aceita pedidos de desbloqueio.",
+        "generic": "Não foi possível enviar. Tente outra vez."
+      },
+      "sent": {
+        "title": "Pedido de desbloqueio enviado",
+        "description": "{period} · recebe uma notificação com a decisão."
+      },
+      "approved": {
+        "title": "Dias desbloqueados",
+        "description": "Já pode corrigir {period}."
+      },
+      "pending": "Desbloqueio de {period} pedido · a aguardar decisão",
+      "open": "Aberto para corrigir: {days}. Depois volte a submeter a semana."
+    },
+    "chip": {
+      "SUBMITTED": "Em aprovação",
+      "APPROVED": "Aprovada",
+      "REJECTED": "Rejeitada"
+    },
+    "requestAbsence": "Pedir",
+    "requestAbsenceLabel": "Pedir a ausência {name}",
+    "absenceSent": {
+      "title": "Pedido de ausência enviado",
+      "description": "{name} · {period}"
+    },
+    "absenceApproved": {
+      "title": "Ausência aprovada",
+      "description": "{name} · {period}"
+    },
+    "calendar": {
+      "title": "Férias {year}",
+      "balance": "{available, plural, =0 {# dias disponíveis} one {# dia disponível} other {# dias disponíveis}} · {pending} em aprovação",
+      "prevYear": "Ano anterior",
+      "nextYear": "Ano seguinte",
+      "showPast": "Mostrar os meses anteriores",
+      "legend": "Legenda",
+      "approved": "Aprovadas",
+      "pending": "Em aprovação",
+      "colleagues": "Colaboradores de férias",
+      "dayTitle": {
+        "holiday": "Feriado: {name}",
+        "approved": "Férias aprovadas",
+        "pending": "Férias em aprovação",
+        "selected": "Selecionado",
+        "colleagues": "De férias: {names}",
+        "unlockRequested": "Férias aprovadas · desbloqueio pedido",
+        "selectedUnlock": "Férias aprovadas · selecionado para desbloquear",
+        "selectedWithdraw": "Férias em aprovação · selecionado para retirar"
+      },
+      "selection": {
+        "none": "Selecione no calendário os dias que quer marcar.",
+        "sent": "Pedido submetido. Aguarda aprovação.",
+        "count": "{count, plural, =0 {# dias selecionados} one {# dia selecionado} other {# dias selecionados}}",
+        "exceeds": " · excede o saldo",
+        "manageHint": "Para retirar um pedido em aprovação ou desbloquear férias aprovadas, clique nesses dias."
+      },
+      "overlap": "Coincide com as férias de {names}.",
+      "submit": "Submeter férias",
+      "submitting": "A submeter…",
+      "sent": {
+        "title": "Pedido de férias submetido",
+        "description": "{count, plural, =0 {# dias enviados} one {# dia enviado} other {# dias enviados}} para aprovação."
+      },
+      "approvedToast": {
+        "title": "Férias aprovadas",
+        "description": "{count, plural, =0 {# dias marcados} one {# dia marcado} other {# dias marcados}}."
+      },
+      "errors": {
+        "exceedsBalance": "Excede o saldo de férias.",
+        "past": "Só pode marcar dias a partir de hoje.",
+        "taken": "Algum dos dias já está marcado.",
+        "hasHours": "Algum dos dias já tem horas registadas.",
+        "empty": "Escolha dias úteis.",
+        "generic": "Não foi possível submeter. Tente outra vez."
+      },
+      "errorTitle": "Não foi possível submeter",
+      "unlockRequested": "Desbloqueio pedido",
+      "withdraw": {
+        "selection": "{count, plural, =0 {Pedido de # dias em aprovação} one {Pedido de # dia em aprovação} other {Pedido de # dias em aprovação}}",
+        "submit": "Retirar pedido",
+        "submitting": "A retirar…",
+        "errorTitle": "Não foi possível retirar",
+        "errors": {
+          "notFound": "Este pedido já foi decidido.",
+          "generic": "Não foi possível retirar. Tente outra vez."
+        },
+        "toast": {
+          "title": "Pedido retirado",
+          "description": "{count, plural, =0 {# dias voltaram ao saldo.} one {# dia voltou ao saldo.} other {# dias voltaram ao saldo.}}"
+        }
+      },
+      "unlock": {
+        "selection": "{count, plural, =0 {# dias de férias para desbloquear} one {# dia de férias para desbloquear} other {# dias de férias para desbloquear}}",
+        "reasonLabel": "Motivo do desbloqueio",
+        "reasonHint": "(obrigatório, segue para o admin)",
+        "reasonHintAdmin": "(obrigatório, fica no histórico)",
+        "submit": "Pedir desbloqueio",
+        "submitAdmin": "Desbloquear",
+        "submitting": "A enviar…",
+        "errorTitle": "Não foi possível desbloquear",
+        "errors": {
+          "reasonRequired": "Escreva o motivo.",
+          "notApproved": "Algum dos dias já não está aprovado.",
+          "notContiguous": "Escolha dias seguidos.",
+          "closedYear": "Só se desbloqueiam férias do ano atual em diante.",
+          "alreadyRequested": "Algum dos dias já tem um pedido de desbloqueio.",
+          "generic": "Não foi possível enviar. Tente outra vez."
+        },
+        "sentToast": {
+          "title": "Pedido de desbloqueio enviado",
+          "description": "{count, plural, =0 {# dias aguardam a decisão do admin.} one {# dia aguarda a decisão do admin.} other {# dias aguardam a decisão do admin.}}"
+        },
+        "unlockedToast": {
+          "title": "Férias desbloqueadas",
+          "description": "{count, plural, =0 {# dias voltaram ao saldo.} one {# dia voltou ao saldo.} other {# dias voltaram ao saldo.}}"
+        }
+      }
+    },
+    "vacation": "Férias"
+  },
+  "Approvals": {
+    "title": "Aprovações",
+    "subtitle": "{count, plural, =0 {# pedidos por tratar} one {# pedido por tratar} other {# pedidos por tratar}}, do mais antigo para o mais recente.",
+    "allDone": "Está tudo em dia.",
+    "tabsLabel": "Tipo de pedido",
+    "tabs": {
+      "hours": "Horas",
+      "unlocks": "Desbloqueios",
+      "absences": "Férias e ausências"
+    },
+    "scope": {
+      "admin": "Como admin, vê as linhas de todos os projetos e as horas dos PM."
+    },
+    "week": "Semana {week} · {range}",
+    "pmHours": "horas de PM",
+    "age": {
+      "today": "Submetida hoje",
+      "days": "Submetida há {days, plural, =0 {# dias} one {# dia} other {# dias}}"
+    },
+    "projectAndPhase": "Projeto e fase",
+    "total": "Total",
+    "actions": "Ações",
+    "internal": "Atividade interna",
+    "weekdays": {
+      "mon": "Seg",
+      "tue": "Ter",
+      "wed": "Qua",
+      "thu": "Qui",
+      "fri": "Sex",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "rejected": "Rejeitada",
+    "footnote": {
+      "pm": "Só aparecem as linhas dos seus projetos.",
+      "admin": "Linhas de todos os projetos.",
+      "pmHours": "Horas do próprio PM, aprovadas pelo admin."
+    },
+    "empty": {
+      "hours": "Não há horas por aprovar. Bom trabalho.",
+      "unlocks": "Não há pedidos de desbloqueio.",
+      "absences": "Não há pedidos de férias nem de ausências."
+    },
+    "unlock": {
+      "title": "{name} pede desbloqueio de {period}",
+      "detail": "Semana {week} · {project} · {when}"
+    },
+    "absence": {
+      "title": "{name} · {type}",
+      "vacation": "Férias",
+      "vacationDetail": "{period} · {days, plural, =0 {# dias úteis} one {# dia útil} other {# dias úteis}} · saldo depois do pedido: {balance, plural, =0 {# dias} one {# dia} other {# dias}}",
+      "detail": "{period} · {days, plural, =0 {# dias} one {# dia} other {# dias}}",
+      "overlap": "Coincide com as férias de {names}."
+    },
+    "range": {
+      "and": "e",
+      "to": "a"
+    },
+    "decide": {
+      "reject": "Rejeitar",
+      "rejectLabel": "Rejeitar a linha {line}",
+      "reasonLabel": "Motivo da rejeição",
+      "reasonHint": "(obrigatório, enviado a {name})",
+      "reasonPlaceholder": "Ex.: estas horas pertencem à fase Estudo prévio.",
+      "cancel": "Cancelar",
+      "confirmReject": "Rejeitar linha",
+      "rejecting": "A rejeitar…",
+      "approveWeek": "Aprovar semana",
+      "approveRest": "Aprovar restantes ({count})",
+      "approving": "A aprovar…",
+      "footnoteRejected": "{count, plural, =0 {# linhas rejeitadas} one {# linha rejeitada} other {# linhas rejeitadas}}. As restantes podem ser aprovadas.",
+      "weekApproved": "Semana aprovada",
+      "linesApproved": "Linhas aprovadas",
+      "approvedDesc": "Semana {week} de {name}.",
+      "lineRejected": "1 linha rejeitada",
+      "lineRejectedDesc": "{name} recebe uma notificação com a nota e pode corrigir.",
+      "errorTitle": "Não foi possível concluir",
+      "errorGeneric": "Tente outra vez.",
+      "errorNotFound": "Este pedido já foi tratado.",
+      "refuse": "Recusar",
+      "refuseReasonLabel": "Motivo da recusa",
+      "confirmRefuse": "Recusar pedido",
+      "refusing": "A recusar…",
+      "unlockApprove": "Desbloquear",
+      "unlocking": "A desbloquear…",
+      "unlocked": {
+        "title": "Dias desbloqueados",
+        "description": "{name} já pode corrigir {period}."
+      },
+      "refused": {
+        "title": "Pedido recusado",
+        "description": "{name} recebe uma notificação."
+      },
+      "absenceApprove": "Aprovar",
+      "absenceApproved": {
+        "title": "Pedido aprovado",
+        "description": "{title}, {period}."
+      },
+      "vacationUnlocked": {
+        "title": "Férias desbloqueadas",
+        "description": "{name}: {period} voltam ao saldo."
+      }
+    },
+    "vacationUnlock": {
+      "title": "{name} · Desbloqueio de férias",
+      "detail": "{period} · {days, plural, =0 {# dias} one {# dia} other {# dias}} · {when}"
+    }
+  },
+  "Management": {
+    "title": "Gestão",
+    "subtitle": {
+      "admin": "Pessoas, projetos e regras da empresa. Só o admin vê este ecrã.",
+      "pm": "Equipa, custo/hora e fases dos projetos onde é PM."
+    },
+    "tabsLabel": "Área de gestão",
+    "tabs": {
+      "utilizadores": "Utilizadores",
+      "projetos": "Projetos e fases",
+      "calendario": "Calendário e ausências",
+      "definicoes": "Definições"
+    },
+    "users": {
+      "search": "Procurar",
+      "searchPlaceholder": "Procurar por nome ou email",
+      "access": "Acesso",
+      "allAccess": "Todos os acessos",
+      "accessLabels": {
+        "USER": "Utilizador",
+        "PM": "PM",
+        "ADMIN": "Admin"
+      },
+      "state": "Estado",
+      "states": {
+        "active": "Ativos e convites",
+        "inactive": "Inativos",
+        "all": "Todos"
+      },
+      "count": "{total, plural, =0 {# pessoas} one {# pessoa} other {# pessoas}} · {active, plural, =0 {# ativas} one {# ativa} other {# ativas}} · {invites, plural, =0 {# convites pendentes} one {# convite pendente} other {# convites pendentes}}",
+      "columns": {
+        "name": "Nome",
+        "access": "Acesso",
+        "base": "Custo/hora base",
+        "week": "Horas por semana",
+        "vacation": "Férias por ano",
+        "status": "Estado",
+        "actions": "Ações"
+      },
+      "statuses": {
+        "INVITED": "Convite enviado",
+        "ACTIVE": "Ativo",
+        "INACTIVE": "Inativo",
+        "ANONYMIZED": "Anonimizado"
+      },
+      "partTime": "part-time",
+      "nextWeekly": "{hours} h a partir de {date}",
+      "perHour": "{value}/h",
+      "hours": "{value} h",
+      "days": "{count, plural, =0 {# dias} one {# dia} other {# dias}}",
+      "empty": "Nenhum utilizador corresponde à pesquisa.",
+      "rolesNote": "Utilizador regista horas. PM regista e aprova as horas dos projetos onde é indicado como PM, no separador Projetos e fases. Admin vê e gere tudo.",
+      "carryOver": "Transitar férias de {year}"
+    },
+    "member": {
+      "newTitle": "Novo utilizador",
+      "editTitle": "Editar utilizador",
+      "invitedNote": "A pessoa recebe um email com uma password temporária e escolhe a sua no primeiro acesso.",
+      "name": "Nome",
+      "email": "Email",
+      "jobTitle": "Função",
+      "jobTitlePlaceholder": "Ex.: Engenheira de estruturas",
+      "access": "Acesso",
+      "vacationDays": "Dias de férias por ano",
+      "carriedOver": "Dias transitados de {year}",
+      "weeklyHours": "Horas por semana",
+      "weeklyOwn": "h · {daily} h por dia útil",
+      "weeklyCompany": "h · horário da empresa",
+      "weeklyHelp": "Vazio = horário da empresa ({hours} h). Para part-time, indique as horas: a semana só se submete com esse total e os feriados e férias preenchem a parte de cada dia.",
+      "weeklyFrom": "A partir de",
+      "weeklyFromHelp": "Segunda-feira a partir da qual o horário novo conta. Não pode mexer em semanas já submetidas.",
+      "pmBlock": "É PM de {count, plural, =0 {# projetos} one {# projeto} other {# projetos}}. Indique outro PM nesses projetos antes de lhe retirar o acesso de PM.",
+      "baseRate": "Custo/hora base",
+      "baseRateUnit": "€/h, custo total para a empresa",
+      "baseRateHelp": "É o valor sugerido quando a pessoa entra numa fase. Mudar aqui não altera as fases onde já está.",
+      "active": "Conta ativa",
+      "activeHelp": "Desativar impede o acesso. O histórico de horas mantém-se.",
+      "phases": "Fases onde trabalha",
+      "phaseActive": "ativa",
+      "phaseClosed": "fechada",
+      "rateDiff": "diferente da base",
+      "noPhases": "Ainda não está em nenhuma fase.",
+      "save": "Guardar",
+      "create": "Criar e enviar convite",
+      "saving": "A guardar…",
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "newUser": "Novo utilizador",
+      "edit": "Editar",
+      "editLabel": "Editar {name}",
+      "invited": {
+        "title": "Convite enviado",
+        "description": "{name} recebe um email com uma password temporária."
+      },
+      "updated": {
+        "title": "Utilizador atualizado",
+        "description": "{name}."
+      },
+      "errors": {
+        "nameRequired": "Indique o nome.",
+        "emailInvalid": "Indique um email válido.",
+        "jobTitleRequired": "Indique a função.",
+        "daysInvalid": "Indique um número inteiro de dias.",
+        "weeklyHoursInvalid": "Entre 2,5 e 60 h, em múltiplos de 2,5 (ex.: 20, 22,5, 25, 30), para cada dia dar meias horas certas.",
+        "weeklyFromInvalid": "Escolha uma segunda-feira.",
+        "baseRateInvalid": "Indique um valor em euros, ex.: 38 ou 37,50.",
+        "emailTaken": "Este email já tem conta no Timesheet.",
+        "stillPm": "Ainda é PM de projetos. Indique outro PM nesses projetos antes de lhe retirar o acesso de PM.",
+        "lastAdmin": "Tem de haver sempre pelo menos um admin ativo.",
+        "self": "Não pode desativar a sua própria conta.",
+        "scheduleLocked": "A partir dessa data já há semanas submetidas. Escolha uma data posterior.",
+        "scheduleUnchanged": "Nessa data o horário já é esse. Escolha a segunda-feira em que a mudança começa.",
+        "demoDisabled": "Na demonstração não é possível criar contas nem enviar emails.",
+        "notFound": "Esta pessoa já não pode ser editada.",
+        "invalidInput": "Verifique os campos assinalados.",
+        "generic": "Não foi possível guardar. Tente outra vez."
+      },
+      "resetPassword": "Repor password",
+      "resetting": "A repor…",
+      "reset": {
+        "title": "Password reposta",
+        "description": "{name} recebe um email com uma password temporária."
+      },
+      "anonTitle": "Anonimizar dados pessoais",
+      "anonHelp": "Para pedidos de apagamento ao abrigo do RGPD. O nome e o email passam a \"{label}\"; as horas e os custos ficam nos projetos. Não se pode desfazer.",
+      "anonStart": "Anonimizar",
+      "anonConfirmLabel": "Escreva \"{name}\" para confirmar",
+      "anonConfirm": "Anonimizar definitivamente",
+      "anonymizing": "A anonimizar…",
+      "anonHint": "Para anonimizar os dados pessoais (RGPD), desative primeiro a conta e guarde.",
+      "anonymized": {
+        "title": "Dados anonimizados",
+        "description": "Passa a aparecer como {label}. As horas e os custos ficam nos projetos."
+      },
+      "accountErrors": {
+        "confirmMismatch": "O nome não corresponde.",
+        "notInactive": "Desative primeiro a conta e guarde."
+      }
+    },
+    "carryOver": {
+      "title": "Transitar férias de {year}",
+      "description": "Os dias que sobraram de {year} passam para {next}. Reveja e corrija antes de guardar.",
+      "already": "Já transitado: os valores são os gravados. Guardar substitui-os nos saldos de {next}.",
+      "columns": {
+        "name": "Pessoa",
+        "base": "Base",
+        "taken": "Gozados",
+        "pending": "Em aprovação",
+        "left": "Sobram",
+        "carry": "Para {next}"
+      },
+      "carryLabel": "Dias de {name} a transitar para {next}",
+      "warnings": {
+        "pending": "Tem pedidos de {year} em aprovação: decida-os antes de transitar.",
+        "firstYear": "Primeiro ano na app: as férias gozadas antes não estão registadas. Indique o valor real.",
+        "changed": "O que sobra mudou desde que transitou (eram {before})."
+      },
+      "invalid": "Indique um número inteiro de dias, de 0 a {max}.",
+      "save": "Guardar",
+      "saving": "A guardar…",
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "saved": {
+        "title": "Férias de {year} transitadas",
+        "description": "{count, plural, =0 {# pessoas} one {# pessoa} other {# pessoas}}: os dias contam no saldo de {next}."
+      },
+      "errors": {
+        "invalidInput": "Indique um número inteiro de dias, de 0 a {max}.",
+        "wrongYear": "Este ano já não se pode transitar. Recarregue a página.",
+        "notFound": "A lista de pessoas mudou. Recarregue a página.",
+        "generic": "Não foi possível guardar. Tente outra vez."
+      }
+    },
+    "projects": {
+      "search": "Procurar projeto",
+      "newProject": "Novo projeto",
+      "listLabel": "Projetos",
+      "activePhases": "{count, plural, =0 {# fases ativas} one {# fase ativa} other {# fases ativas}}",
+      "noPm": "Sem PM",
+      "noProjects": "Nenhum projeto corresponde à pesquisa.",
+      "phasesValue": "Valor das fases",
+      "margin": "Margem alvo",
+      "pmsTitle": "PM",
+      "removePm": "Remover {name} de PM",
+      "addPm": "+ Adicionar PM",
+      "noPmWarning": "Indique pelo menos um PM para as horas poderem ser aprovadas.",
+      "phasesTitle": "Fases",
+      "newPhase": "Nova fase",
+      "columns": {
+        "phase": "Fase",
+        "value": "Valor (sem IVA)",
+        "team": "Equipa",
+        "state": "Estado",
+        "actions": "Ações"
+      },
+      "teamCount": "{count, plural, =0 {# pessoas} one {# pessoa} other {# pessoas}}",
+      "status": {
+        "ACTIVE": "Ativa",
+        "CLOSED": "Fechada",
+        "NEW": "Por guardar"
+      },
+      "close": "Fechar",
+      "reopen": "Reabrir",
+      "noPhases": "Ainda sem fases. Crie a primeira para a equipa poder registar horas.",
+      "phaseName": "Nome da fase",
+      "phaseNamePlaceholder": "Ex.: Projeto de execução",
+      "phaseValue": "Valor (€, sem IVA)",
+      "cancel": "Cancelar",
+      "createPhase": "Criar fase",
+      "teamTitle": "Equipa da fase",
+      "teamSub": "{phase} · só esta equipa vê a fase na grelha de horas",
+      "addPerson": "+ Adicionar pessoa",
+      "teamColumns": {
+        "person": "Pessoa",
+        "base": "Custo/hora base",
+        "rate": "Custo/hora nesta fase",
+        "remove": "Remover"
+      },
+      "rateLabel": "Custo/hora de {name} nesta fase",
+      "removePerson": "Remover {name} da fase",
+      "rateDiff": "diferente da base",
+      "teamEmpty": "Ninguém nesta fase. Adicione pessoas para poderem registar horas aqui.",
+      "teamHelp": "Ao adicionar alguém, o custo/hora sugerido é o da última fase deste projeto onde a pessoa esteve, ou o base se for a primeira. Uma alteração só conta para as horas aprovadas daí em diante; as já aprovadas mantêm o custo da altura.",
+      "dirty": "Há alterações por guardar",
+      "save": "Guardar alterações",
+      "saving": "A guardar…",
+      "perHour": "{value}/h",
+      "saved": {
+        "title": "Alterações guardadas",
+        "description": "{code} · {name}."
+      },
+      "closed": {
+        "title": "Fase fechada",
+        "description": "{phase} deixa de aceitar horas."
+      },
+      "reopened": {
+        "title": "Fase reaberta",
+        "description": "{phase} volta a aparecer na grelha da equipa."
+      },
+      "cantClose": {
+        "title": "Ainda não pode fechar",
+        "description": "{phase} tem {weeks, plural, =0 {# semanas} one {# semana} other {# semanas}} de horas por aprovar."
+      },
+      "errors": {
+        "marginInvalid": "A margem é uma percentagem entre 0 e 90.",
+        "pmRequired": "Indique pelo menos um PM.",
+        "pmNotAllowed": "Só pessoas com acesso PM ou admin podem ser PM.",
+        "phaseNameRequired": "Indique o nome da fase.",
+        "budgetInvalid": "Indique o valor em euros, ex.: 12000.",
+        "rateInvalid": "Indique o custo/hora em euros, ex.: 38 ou 37,50.",
+        "forbidden": "Só o admin pode mudar a margem, os PM e as fases.",
+        "notFound": "Este projeto já não está disponível.",
+        "invalidInput": "Verifique os valores indicados.",
+        "teamHasHours": "{person} tem horas por decidir nesta fase. Só pode sair da equipa depois de as horas serem aprovadas ou retiradas.",
+        "pendingHours": "Há horas por aprovar.",
+        "generic": "Não foi possível guardar. Tente outra vez.",
+        "title": "Não foi possível guardar",
+        "codeRequired": "Indique o código do projeto (até 30 caracteres).",
+        "nameRequired": "Indique o nome do projeto.",
+        "clientRequired": "Indique o cliente.",
+        "codeTaken": "Já existe um projeto com este código."
+      },
+      "detailLabel": "Dados do projeto",
+      "create": {
+        "close": "Fechar",
+        "code": "Código",
+        "name": "Nome",
+        "client": "Cliente",
+        "pm": "PM",
+        "pmPlaceholder": "Escolher PM",
+        "firstPhase": "Primeira fase",
+        "firstPhaseHelp": "Pode criar mais fases depois, no detalhe do projeto.",
+        "teamEmpty": "Ninguém nesta fase ainda. Pode adicionar pessoas agora ou mais tarde.",
+        "teamHelp": "O custo/hora sugerido é o base de cada pessoa. Pode ajustá-lo para esta fase.",
+        "submit": "Criar projeto",
+        "creating": "A criar…",
+        "created": {
+          "title": "Projeto criado",
+          "description": "{code} · {name}."
+        }
+      },
+      "noOwnProjects": "Ainda não é PM de nenhum projeto. O admin indica os PM de cada projeto.",
+      "noProjectsYet": "Ainda não há projetos. Crie o primeiro com o botão +.",
+      "pmNote": "Só o admin muda a margem, os PM e as fases. Aqui pode gerir a equipa, o custo/hora e fechar ou reabrir fases."
+    },
+    "calendar": {
+      "daysTitle": "Feriados e dias da empresa",
+      "year": "Ano",
+      "prevYear": "Ano anterior",
+      "nextYear": "Ano seguinte",
+      "addDay": "Adicionar dia",
+      "date": "Data",
+      "name": "Nome",
+      "namePlaceholder": "Ex.: São João",
+      "type": "Tipo",
+      "typeOptions": {
+        "MUNICIPAL": "Feriado municipal",
+        "COMPANY": "Dia da empresa"
+      },
+      "typeBadge": {
+        "national": "Nacional",
+        "municipal": "Municipal",
+        "company": "Dia da empresa"
+      },
+      "actions": "Ações",
+      "cancel": "Cancelar",
+      "add": "Adicionar",
+      "weekend": "fim de semana",
+      "automatic": "Carregado automaticamente",
+      "remove": "Remover {name}",
+      "hint": {
+        "clash": "Já existe um dia marcado nessa data.",
+        "leapDay": "Um feriado municipal repete-se todos os anos: 29 de fevereiro não serve.",
+        "municipal": "Repete-se todos os anos na mesma data.",
+        "company": "Vale só para {year}.",
+        "duplicate": "Já existe com este nome."
+      },
+      "summary": "{count, plural, =0 {# dias} one {# dia} other {# dias}} em {year}, {workdays} em dias úteis.",
+      "summaryHelp": "Os nacionais carregam-se sozinhos todos os anos e os municipais repetem-se; os dias da empresa valem só para o ano em que são criados. Em dias úteis, ficam bloqueados na grelha de todos, com as horas do dia preenchidas automaticamente.",
+      "absenceTitle": "Tipos de ausência",
+      "absenceSub": "Contam para as horas da semana, não para o custo dos projetos. Todas precisam de aprovação do admin.",
+      "systemType": "Pedidas no calendário de férias",
+      "newAbsence": "Novo tipo de ausência",
+      "newAbsencePlaceholder": "Novo tipo, ex.: Casamento",
+      "activityTitle": "Atividades internas",
+      "activitySub": "Horas de trabalho fora dos projetos. Aprovadas pelo admin.",
+      "newActivity": "Nova atividade interna",
+      "newActivityPlaceholder": "Nova atividade, ex.: Propostas",
+      "dayAdded": {
+        "title": "Dia adicionado",
+        "description": "{name} fica bloqueado na grelha de todos."
+      },
+      "dayRemoved": {
+        "title": "Dia removido",
+        "description": "{name} volta a ser um dia normal na grelha."
+      },
+      "absenceAdded": {
+        "title": "Tipo de ausência criado",
+        "description": "{name} já aparece no menu da grelha."
+      },
+      "absenceRemoved": {
+        "title": "Tipo removido"
+      },
+      "activityAdded": {
+        "title": "Atividade interna criada",
+        "description": "{name} já aparece no menu da grelha."
+      },
+      "activityRemoved": {
+        "title": "Atividade removida"
+      },
+      "removedDescription": "{name} deixa de aparecer na grelha. Os registos antigos mantêm-se.",
+      "errors": {
+        "title": "Não foi possível guardar",
+        "invalidInput": "Verifique os valores indicados.",
+        "dateTaken": "Já existe um dia marcado nessa data.",
+        "dateHasRecords": "Já há horas, ausências ou férias registadas nesse dia. Retire-as antes de o marcar.",
+        "nameTaken": "Já existe com este nome.",
+        "systemType": "Férias é um tipo do sistema e não se remove.",
+        "notFound": "Já não está disponível. Atualize a página.",
+        "forbidden": "Só o admin pode mudar o calendário.",
+        "generic": "Não foi possível guardar. Tente outra vez."
+      },
+      "vacationBlock": {
+        "title": "Há férias marcadas neste dia",
+        "status": {
+          "APPROVED": "férias aprovadas",
+          "SUBMITTED": "férias em aprovação: decida-as nas Aprovações"
+        },
+        "reasonLabel": "Motivo",
+        "reasonHint": "(obrigatório, enviado a cada pessoa)",
+        "reasonPlaceholder": "Ex.: dia da empresa.",
+        "submit": "{count, plural, =0 {Desbloquear férias de # pessoas} one {Desbloquear férias de # pessoa} other {Desbloquear férias de # pessoas}}",
+        "pendingOnly": "Decida primeiro os pedidos em aprovação; depois volte a adicionar o dia.",
+        "unlocked": {
+          "title": "Férias desbloqueadas",
+          "description": "{count, plural, =0 {Férias de # pessoas desbloqueadas} one {Férias de # pessoa desbloqueadas} other {Férias de # pessoas desbloqueadas}}. Já pode adicionar o dia.",
+          "descriptionPending": "{count, plural, =0 {Férias de # pessoas desbloqueadas} one {Férias de # pessoa desbloqueadas} other {Férias de # pessoas desbloqueadas}}. Decida os pedidos em aprovação antes de adicionar o dia."
+        },
+        "errorTitle": "Não foi possível desbloquear",
+        "errors": {
+          "forbidden": "Só o admin pode desbloquear férias.",
+          "reasonRequired": "Escreva o motivo.",
+          "closedYear": "Só se desbloqueiam férias do ano atual em diante.",
+          "notApproved": "As férias desse dia mudaram entretanto. Volte a adicionar o dia.",
+          "alreadyRequested": "Alguém já pediu o desbloqueio deste dia: decida-o nas Aprovações.",
+          "generic": "Tente outra vez."
+        }
+      }
+    },
+    "settings": {
+      "company": "Empresa",
+      "companyName": "Nome da empresa",
+      "logo": "Logótipo",
+      "noLogo": "Sem logo",
+      "uploadLogo": "Carregar imagem",
+      "removeLogo": "Remover",
+      "logoHelp": "Aparece na barra de topo, ao lado do nome da app. PNG ou SVG, até 1 MB.",
+      "logoUploaded": {
+        "title": "Logótipo carregado",
+        "description": "Já aparece na barra de topo de todos."
+      },
+      "logoRemoved": {
+        "title": "Logótipo removido",
+        "description": "A barra de topo volta a mostrar o nome da empresa."
+      },
+      "logoError": "Não foi possível carregar o logótipo",
+      "currency": "Moeda",
+      "currencyNote": "· todos os valores sem IVA",
+      "schedule": "Horário",
+      "dailyHours": "Horas por dia útil",
+      "weekly": "h · {hours} h por semana",
+      "dailyHelp": "É o que a semana tem de somar para se poder submeter. Feriados e férias preenchem este valor sozinhos.",
+      "dailyFrom": "A partir de",
+      "dailyFromHelp": "Uma segunda-feira. Conta a partir de {date}; as semanas anteriores mantêm o horário antigo.",
+      "overtime": "Horas extra",
+      "overtimeHelp": "Permite registar mais do que as horas do dia, até ao máximo.",
+      "maxDaily": "Máximo de horas por dia",
+      "weekends": "Registar ao fim de semana",
+      "weekendsHelp": "Desligado, sábado e domingo ficam bloqueados na grelha.",
+      "weekendOvertime": "Conta como horas extra",
+      "weekendOvertimeHelp": "As horas de sábado e domingo ficam marcadas como extra.",
+      "trafficLight": "Semáforo do orçamento",
+      "trafficLightSub": "Consumo = custo aprovado ÷ orçamento já descontada a margem alvo. Muda as cores em todos os dashboards.",
+      "amber": "Atenção a partir de",
+      "red": "Excedido acima de",
+      "pct": "{value} %",
+      "previewIntro": "Exemplo:",
+      "preview": "{name} tem consumo de {value} %, fica {light, select, green {verde} amber {amarela} other {vermelha}}.",
+      "dirty": "Há alterações por guardar",
+      "discard": "Descartar",
+      "save": "Guardar definições",
+      "saving": "A guardar…",
+      "saved": {
+        "title": "Definições guardadas",
+        "description": "Já contam em toda a app; o semáforo muda já nos dashboards.",
+        "schedule": "O horário novo conta a partir de {date}; o semáforo muda já nos dashboards."
+      },
+      "errors": {
+        "companyNameRequired": "Indique o nome da empresa (até 80 caracteres).",
+        "dailyHoursInvalid": "Indique as horas em múltiplos de 0,5, entre 1 e 12.",
+        "dailyFromInvalid": "Escolha uma segunda-feira.",
+        "maxBelowDaily": "Tem de ser igual ou superior às horas por dia útil (até 24).",
+        "thresholdsInvalid": "O limite de atenção tem de ser inferior ao de excedido (até 200 %).",
+        "scheduleLocked": "Há semanas já submetidas a partir dessa data. Escolha uma segunda-feira posterior.",
+        "logoType": "O ficheiro tem de ser PNG ou SVG.",
+        "logoSize": "O ficheiro tem mais de 1 MB.",
+        "demoDisabled": "Na demonstração não se carregam ficheiros.",
+        "invalidInput": "Verifique os valores indicados.",
+        "forbidden": "Só o admin pode mudar as definições.",
+        "generic": "Não foi possível guardar. Tente outra vez."
+      }
+    }
+  },
+  "Dashboard": {
+    "title": {
+      "company": "Empresa",
+      "pm": "Projetos de {name}",
+      "mine": "Os meus projetos"
+    },
+    "subtitle": "Valores aprovados até {date} · sem IVA",
+    "view": "Vista",
+    "views": {
+      "company": "Empresa",
+      "pm": "Por PM",
+      "mine": "Os meus projetos",
+      "project": "Projeto"
+    },
+    "pmLabel": "Escolher PM",
+    "projectLabel": "Escolher projeto",
+    "kpi": {
+      "active": "Projetos ativos",
+      "inside": "{count} dentro",
+      "warning": "{count} atenção",
+      "exceeded": "{count, plural, =0 {# excedidos} one {# excedido} other {# excedidos}}",
+      "value": "Valor das propostas",
+      "averageMargin": "Margem alvo média {value} %",
+      "cost": "Custo acumulado",
+      "pending": "+{value} por aprovar",
+      "available": "Orçamento disponível",
+      "availableNote": "Já descontada a margem alvo"
+    },
+    "projects": "Projetos",
+    "orderLabel": "Ordenar por",
+    "orders": {
+      "critical": "Mais crítico primeiro",
+      "days": "Dias até esgotar",
+      "consumption": "Orçamento consumido",
+      "value": "Valor da proposta",
+      "pm": "PM",
+      "name": "Nome"
+    },
+    "export": {
+      "sheets": {
+        "projects": "Projetos",
+        "summary": "Resumo",
+        "phases": "Fases",
+        "team": "Equipa",
+        "weeks": "Custo por semana",
+        "hours": "Horas aprovadas"
+      },
+      "columns": {
+        "code": "Código",
+        "project": "Projeto",
+        "client": "Cliente",
+        "pm": "PM",
+        "value": "Proposta (€)",
+        "cost": "Custo (€)",
+        "pending": "Por aprovar (€)",
+        "available": "Orçamento disponível (€)",
+        "consumption": "Orçamento consumido",
+        "hoursLeft": "Horas restantes",
+        "daysLeft": "Dias até esgotar",
+        "status": "Estado",
+        "item": "Indicador",
+        "amount": "Valor",
+        "phase": "Fase",
+        "state": "Estado",
+        "budget": "Orçamento (€)",
+        "person": "Colaborador",
+        "role": "Função",
+        "hours": "Horas",
+        "rate": "Custo/hora (€)",
+        "currentRate": "Custo/hora na fase atual (€)",
+        "alone": "Horas restantes se for só esta pessoa",
+        "week": "Semana",
+        "weekStart": "Início da semana",
+        "cumulative": "Custo acumulado (€)"
+      },
+      "summary": {
+        "client": "Cliente",
+        "pms": "PM",
+        "margin": "Margem alvo",
+        "value": "Valor da proposta (€)",
+        "cost": "Custo acumulado (€)",
+        "pending": "Por aprovar (€)",
+        "available": "Orçamento disponível (€)",
+        "consumption": "Orçamento consumido",
+        "hoursLeft": "Horas restantes",
+        "averageRate": "Custo médio da equipa (€/h)",
+        "daysLeft": "Dias até esgotar",
+        "pace": "Ritmo das últimas 4 semanas (€/dia)",
+        "status": "Estado"
+      },
+      "days": {
+        "exhausted": "esgotado",
+        "noPace": "sem ritmo"
+      },
+      "light": {
+        "green": "Dentro do orçamento",
+        "amber": "Atenção",
+        "red": "Excedido"
+      },
+      "phaseState": {
+        "active": "Ativa",
+        "closed": "Fechada"
+      },
+      "pmRole": "{role} · PM",
+      "total": "Total",
+      "projectCount": "{count, plural, =0 {# projetos} one {# projeto} other {# projetos}}",
+      "pendingNote": "Horas por aprovar (ao custo/hora atual)",
+      "dateFormat": "dd/mm/yyyy",
+      "file": {
+        "company": "empresa",
+        "mine": "os-meus-projetos"
+      },
+      "button": "Exportar Excel",
+      "exporting": "A exportar…",
+      "errorTitle": "Não foi possível exportar",
+      "errorDescription": "Tente outra vez daqui a pouco."
+    },
+    "columns": {
+      "project": "Projeto",
+      "pm": "PM",
+      "value": "Proposta",
+      "cost": "Custo",
+      "consumption": "Orçamento consumido",
+      "hours": "Horas restantes",
+      "days": "Dias até esgotar",
+      "status": "Estado"
+    },
+    "pendingShort": "+{value} por aprovar",
+    "pct": "{value} %",
+    "hours": "{value} h",
+    "days": "{count, plural, =0 {# dias} one {# dia} other {# dias}}",
+    "exhausted": "esgotado",
+    "noPace": "sem ritmo",
+    "none": "—",
+    "light": {
+      "green": "Dentro do orçamento",
+      "amber": "Atenção",
+      "red": "Excedido"
+    },
+    "empty": "Ainda não há projetos ativos nesta vista.",
+    "project": {
+      "back": "Todos os projetos",
+      "subtitle": "{code} · {client} · PM {pms} · Margem alvo {margin} %",
+      "kpi": {
+        "value": "Valor da proposta",
+        "phases": "{count, plural, =0 {# fases} one {# fase} other {# fases}}",
+        "cost": "Custo acumulado",
+        "available": "Orçamento disponível",
+        "consumed": "{value} % consumido",
+        "hours": "Horas restantes",
+        "averageRate": "Custo médio da equipa {value}/h",
+        "days": "Dias até esgotar",
+        "pace": "Ritmo das últimas 4 semanas: {value}/dia",
+        "noPace": "Sem horas aprovadas nas últimas 4 semanas"
+      },
+      "phases": "Fases",
+      "phaseColumns": {
+        "phase": "Fase",
+        "budget": "Orçamento",
+        "cost": "Custo",
+        "consumption": "Orçamento consumido",
+        "hours": "Horas restantes",
+        "days": "Dias até esgotar"
+      },
+      "phaseState": {
+        "active": "Ativa",
+        "closed": "Fechada"
+      },
+      "team": "Equipa",
+      "teamHelp": "Clique num nome para ver a ficha do colaborador.",
+      "teamColumns": {
+        "person": "Colaborador",
+        "hours": "Horas",
+        "rate": "Custo/hora na fase atual",
+        "cost": "Custo",
+        "alone": "Horas restantes se for só esta pessoa"
+      },
+      "pmSuffix": "{role} · PM",
+      "perHour": "{value}/h",
+      "teamEmpty": "Ainda ninguém nas equipas deste projeto.",
+      "profile": {
+        "close": "Fechar",
+        "subtitle": "{role} · custo base {value}/h",
+        "lines": "Horas registadas por projeto e fase",
+        "projectPhase": "Projeto · fase",
+        "hours": "Horas",
+        "rate": "€/h",
+        "diff": "diferente da base",
+        "empty": "Sem horas aprovadas nos projetos que pode ver.",
+        "onlyOwn": "Mostra só os projetos onde é PM."
+      }
+    },
+    "chart": {
+      "title": "Custo acumulado",
+      "period": "Por semana, {months}",
+      "roleDescription": "gráfico",
+      "description": "Custo acumulado do projeto por semana, de {first} na semana {firstWeek} a {last} na semana {lastWeek}, face a um orçamento disponível de {budget}. Use as setas para ler cada semana.",
+      "budget": "Orçamento disponível · {value}",
+      "weekShort": "S{week}",
+      "week": "Semana {week}",
+      "pending": "+{value} por aprovar",
+      "weekColumn": "Semana",
+      "valueColumn": "Custo acumulado",
+      "empty": "Ainda sem horas aprovadas neste projeto."
+    }
+  },
+  "Developer": {
+    "title": "Empresas",
+    "subtitle": "Contas da plataforma. Daqui não se veem horas, custos nem projetos de nenhuma empresa.",
+    "kpi": {
+      "active": "Empresas ativas",
+      "total": "{count} no total",
+      "users": "Utilizadores ativos",
+      "usersNote": "Nas empresas ativas",
+      "invites": "Convites pendentes",
+      "invitesNote": "Contas que ainda não entraram",
+      "blocked": "Suspensas ou a encerrar",
+      "blockedNote": "Sem acesso"
+    },
+    "listLabel": "Lista de empresas",
+    "search": "Procurar empresa ou admin",
+    "searchLabel": "Procurar empresa ou admin",
+    "statusFilter": "Estado",
+    "statusAll": "Todos os estados",
+    "statusFilterOptions": {
+      "ACTIVE": "Ativas",
+      "SETUP": "Em configuração",
+      "SUSPENDED": "Suspensas",
+      "CLOSING": "A encerrar"
+    },
+    "status": {
+      "ACTIVE": "Ativa",
+      "SETUP": "Em configuração",
+      "SUSPENDED": "Suspensa",
+      "CLOSING": "A encerrar"
+    },
+    "columns": {
+      "company": "Empresa",
+      "status": "Estado",
+      "users": "Utilizadores ativos",
+      "created": "Criada a",
+      "last": "Última atividade",
+      "actions": "Ações"
+    },
+    "admin": "Admin: {name} · {email}",
+    "noAdmin": "Sem admin",
+    "demo": "Demonstração",
+    "notes": {
+      "notEntered": "O admin ainda não entrou",
+      "suspendedSince": "Desde {date}",
+      "deletion": "Dados apagados a {date}"
+    },
+    "invites": "{count, plural, =0 {# convites pendentes} one {# convite pendente} other {# convites pendentes}}",
+    "never": "—",
+    "noCompanies": "Nenhuma empresa corresponde à pesquisa.",
+    "noCompaniesYet": "Ainda não há empresas.",
+    "footnote": "Suspender bloqueia a entrada de todos na empresa e guarda os dados. Encerrar apaga os dados ao fim de 30 dias; até lá, a empresa pode ser reativada.",
+    "newCompany": "Nova empresa",
+    "create": {
+      "title": "Nova empresa",
+      "close": "Fechar",
+      "companyName": "Nome da empresa",
+      "companyPlaceholder": "Ex.: Estruturas do Norte, Lda.",
+      "currency": "Moeda",
+      "currencyNote": "Por agora, só euro.",
+      "firstAdmin": "Primeiro admin",
+      "firstAdminHelp": "Recebe um email com uma password temporária. Depois cria os colegas, os projetos e as definições.",
+      "adminName": "Nome",
+      "adminEmail": "Email",
+      "cancel": "Cancelar",
+      "submit": "Criar e enviar convite",
+      "creating": "A criar…",
+      "created": {
+        "title": "Empresa criada",
+        "description": "{name} recebe um email com uma password temporária."
+      },
+      "errors": {
+        "companyNameRequired": "Indique o nome da empresa (até 80 caracteres).",
+        "adminNameRequired": "Indique o nome do admin.",
+        "emailInvalid": "Indique um email válido.",
+        "emailTaken": "Este email já tem conta na plataforma.",
+        "forbidden": "Só o developer pode criar empresas.",
+        "invalidInput": "Verifique os valores indicados.",
+        "generic": "Não foi possível criar a empresa. Tente outra vez."
+      }
+    },
+    "actions": {
+      "menu": "Ações para {name}",
+      "resend": "Reenviar convite ao admin",
+      "resent": {
+        "title": "Convite reenviado",
+        "description": "{name} recebe uma password temporária nova."
+      },
+      "errorTitle": "Não foi possível concluir",
+      "errors": {
+        "notSetup": "A empresa já não está em configuração.",
+        "noAdmin": "A empresa não tem admin em convite.",
+        "notFound": "Esta empresa já não está disponível.",
+        "forbidden": "Só o developer pode fazer isto.",
+        "generic": "Não foi possível concluir. Tente outra vez.",
+        "invalidState": "O estado da empresa mudou. Atualize a página.",
+        "confirmMismatch": "O nome não corresponde ao da empresa.",
+        "demo": "A empresa de demonstração não se suspende nem encerra.",
+        "invalidInput": "Verifique os valores indicados.",
+        "wrongCode": "Código incorreto. Verifique e tente outra vez.",
+        "noCode": "Peça um código novo: este já não vale ou era para outra ação.",
+        "tooManyAttempts": "Demasiadas tentativas erradas. Peça um código novo."
+      },
+      "suspend": "Suspender",
+      "reactivate": "Reativar",
+      "close": "Encerrar empresa",
+      "suspended": {
+        "title": "{name} suspensa",
+        "description": "Ninguém da empresa consegue entrar. Os dados ficam guardados."
+      },
+      "reactivated": {
+        "title": "{name} reativada",
+        "description": "Todos voltam a poder entrar."
+      },
+      "closed": {
+        "title": "{name} encerrada",
+        "description": "Os dados são apagados a {date}. Até lá pode reativar."
+      },
+      "confirmSuspend": {
+        "title": "Suspender {name}?",
+        "description": "Ninguém da empresa consegue entrar até a reativar, e as sessões abertas terminam já. Os dados ficam guardados.",
+        "cancel": "Cancelar",
+        "submit": "Suspender"
+      },
+      "confirm": {
+        "title": "Encerrar {name}?",
+        "description": "Ninguém da empresa volta a entrar. Os dados são apagados definitivamente a {date}; até lá pode reativá-la.",
+        "label": "Escreva o nome da empresa para confirmar",
+        "cancel": "Cancelar",
+        "submit": "Encerrar empresa"
+      },
+      "code": {
+        "label": "Código do email",
+        "help": "Enviámos um código de 6 dígitos para o seu email. É válido durante 10 minutos.",
+        "resend": "Reenviar código",
+        "send": "Enviar código",
+        "sending": "A enviar…",
+        "sentTitle": "Código enviado",
+        "sentDescription": "Veja o seu email e escreva o código aqui."
+      },
+      "confirmReactivate": {
+        "title": "Reativar {name}?",
+        "description": "Todos voltam a poder entrar.",
+        "cancel": "Cancelar",
+        "submit": "Reativar"
+      }
+    },
+    "defaults": {
+      "vacation": "Férias",
+      "dayOff": "Dia cedido",
+      "sick": "Doença",
+      "bereavement": "Luto",
+      "parental": "Parentalidade",
+      "externalTraining": "Formação externa",
+      "training": "Formação",
+      "nonBillable": "Horas não faturadas",
+      "adminRole": "Administrador"
+    }
+  },
+  "Tutorial": {
+    "next": "Seguinte",
+    "previous": "Anterior",
+    "done": "Concluir",
+    "skip": "Saltar",
+    "progress": "{current} de {total}",
+    "steps": {
+      "week-nav": {
+        "title": "A sua semana",
+        "description": "Esta é a semana atual. Use as setas para ir à semana anterior ou à seguinte."
+      },
+      "add-line": {
+        "title": "Adicionar projeto",
+        "description": "Acrescente uma linha por cada fase de projeto, atividade interna ou ausência em que trabalhou."
+      },
+      "grid": {
+        "title": "Escrever horas",
+        "description": "Escreva as horas em cada dia, em múltiplos de 0,5. Gravam-se sozinhas quando para de escrever."
+      },
+      "auto-rows": {
+        "title": "Feriados e férias",
+        "description": "Os feriados e as férias aprovadas preenchem-se sozinhos e contam para o total."
+      },
+      "copy-week": {
+        "title": "Copiar semana anterior",
+        "description": "Traz as linhas da semana anterior, sem horas, para não as criar outra vez."
+      },
+      "week-total": {
+        "title": "Total da semana",
+        "description": "Mostra quantas horas tem e quantas faltam para completar a semana."
+      },
+      "submit-week": {
+        "title": "Submeter semana",
+        "description": "Com a semana completa, submeta-a para aprovação. Depois fica bloqueada até ser aprovada."
+      },
+      "vacation-calendar": {
+        "title": "Calendário de férias",
+        "description": "Escolha os dias de férias. Os pontos mostram os colaboradores que já estão de férias nesses dias."
+      },
+      "submit-vacation": {
+        "title": "Submeter férias",
+        "description": "Envie os dias escolhidos para aprovação. O saldo atualiza-se logo."
+      },
+      "bell": {
+        "title": "Notificações",
+        "description": "Aqui chegam as aprovações, rejeições e pedidos. O ponto vermelho indica que há notificações por ler."
+      },
+      "nav": {
+        "title": "Separadores",
+        "description": "Além das horas, tem as Aprovações, o Dashboard e a Gestão. O número nas Aprovações diz quantos pedidos tem por tratar."
+      },
+      "approvals": {
+        "title": "Aprovações",
+        "description": "Cada semana submetida aparece aqui. Aprove a semana ou rejeite uma linha com uma nota para a pessoa corrigir."
+      },
+      "dashboard-view": {
+        "title": "Os seus projetos",
+        "description": "Veja os projetos onde é PM, todos juntos, ou escolha um projeto para ver as fases, a equipa e o custo ao longo do tempo."
+      },
+      "dashboard-view-admin": {
+        "title": "Empresa, PM ou projeto",
+        "description": "Veja a empresa toda, os projetos de um PM ou um projeto em detalhe, com as fases, a equipa e o custo ao longo do tempo."
+      },
+      "traffic-light": {
+        "title": "Semáforo e dias até esgotar",
+        "description": "O semáforo mostra quanto do orçamento já se gastou; os dias até esgotar seguem o ritmo das últimas 4 semanas."
+      },
+      "management": {
+        "title": "Gestão",
+        "description": "Aqui gere os utilizadores, os projetos e as fases, o calendário e as ausências, e as definições da empresa."
+      }
+    }
+  }
+}

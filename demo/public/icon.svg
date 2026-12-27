@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- "T" de Timesheet sobre primary, com as cores do tema claro e escuro. Ver DESIGN.md, "Logótipos". -->
+  <style>
+    .bg { fill: #182C54; }
+    .fg { fill: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #A3B4DB; }
+      .fg { fill: #0F1420; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="7"/>
+  <path class="fg" d="M8 7h16v3.4h-6.3V25h-3.4V10.4H8z"/>
+</svg>

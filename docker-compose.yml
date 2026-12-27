@@ -1,0 +1,26 @@
+# Local PostgreSQL for development. In production, use the host's PostgreSQL.
+# Fixed project name: without it, Docker used the folder name and, when the project moved to
+# another folder, created a new, empty database.
+name: timesheet
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: timesheet-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: timesheet
+      POSTGRES_PASSWORD: timesheet
+      POSTGRES_DB: timesheet
+      TZ: Europe/Lisbon
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - timesheet-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U timesheet -d timesheet"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  timesheet-db:
