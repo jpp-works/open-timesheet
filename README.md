@@ -4,7 +4,9 @@ A web app for engineering and design offices to record hours and know, while the
 
 **[Try the demo](https://elevensteps.works)**: it opens without signing up, with sample data, and runs entirely in the browser. Nothing you type there is stored.
 
-> **Unmaintained project.** The code is here for anyone who wants to copy, use and change it. There is no support, no fixes and no security updates. Read [Before real use](#before-real-use).
+![Company dashboard: cost, available budget and the state of each project](docs/images/dashboard.png)
+
+> **Not actively maintained.** The code is here for anyone who wants to copy, use and change it. Comments and suggestions are welcome in the [issues](https://github.com/jpp910/open-timesheet/issues), but there is no promise of replies, fixes or security updates. Read [Before real use](#before-real-use).
 
 The interface comes in Portuguese and English. It was designed for Portugal: national public holidays, euros and Lisbon time.
 
@@ -16,6 +18,14 @@ The interface comes in Portuguese and English. It was designed for Portugal: nat
 - **Vacation and absences:** requests, balances and a company calendar, with the Portuguese national public holidays.
 - **Management:** people, projects, phases, teams and hourly cost.
 - **Several companies** in the same installation, with separate data, and four roles: user, project manager, administrator and developer.
+
+One project, with the cost against the budget:
+
+![Project view: cost, hours left, days until the budget runs out and the cost chart](docs/images/project.png)
+
+A person's week, with the public holiday and the time off already filled in:
+
+![Weekly hours by project, with a public holiday and time off already filled in](docs/images/hours.png)
 
 The rules and formulas are in the [specification](docs/SPECIFICATION.md).
 
@@ -87,6 +97,10 @@ Next.js, TypeScript, PostgreSQL with Prisma, Better Auth, Tailwind CSS and shadc
 | [Accessibility](docs/ACCESSIBILITY.md) | What is checked |
 
 It was developed with the help of Claude, by Anthropic.
+
+## Feedback
+
+Have you tried it or copied it? Would you have done something differently? [Open an issue](https://github.com/jpp910/open-timesheet/issues): this project is also a way of learning, and other people's experience helps. Portuguese and English are both fine. Issues are public, so please leave out passwords and real people's data.
 
 ## Licence
 
