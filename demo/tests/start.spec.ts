@@ -20,17 +20,17 @@ test("the home page, /demo, /pt/demo and /en/demo open the admin's dashboard", a
   browser,
 }) => {
   for (const [locale, path, url, title] of [
-    ["pt-PT", "/", "/pt/dashboard", "Empresa"],
-    ["en-US", "/demo", "/en/dashboard", "Company"],
-    ["en-US", "/pt/demo", "/pt/dashboard", "Empresa"],
-    ["pt-PT", "/en/demo", "/en/dashboard", "Company"],
+    ["pt-PT", "./", "/pt/dashboard", "Empresa"],
+    ["en-US", "demo", "/en/dashboard", "Company"],
+    ["en-US", "pt/demo", "/pt/dashboard", "Empresa"],
+    ["pt-PT", "en/demo", "/en/dashboard", "Company"],
   ] as const) {
     const page = await browser.newPage({ locale });
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible({
       timeout: 40_000,
     });
-    await expect(page).toHaveURL(new RegExp(`${url}$`));
+    await expect(page).toHaveURL(new RegExp(`/open-timesheet${url}$`));
     await expect(page.getByRole("button", { name: "Admin" })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -40,21 +40,21 @@ test("the home page, /demo, /pt/demo and /en/demo open the admin's dashboard", a
 });
 
 test("opening /pt/horas directly works", async ({ page }) => {
-  await page.goto("/pt/horas?semana=2026-W48");
+  await page.goto("pt/horas?semana=2026-W48");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Semana 48", {
     timeout: 40_000,
   });
 });
 
 test("/entrar and the other old addresses lead to the demo", async ({ page }) => {
-  for (const path of ["/pt/entrar", "/pt/recuperar", "/pt/developer", "/entrar"]) {
+  for (const path of ["pt/entrar", "pt/recuperar", "pt/developer", "entrar"]) {
     await openDemo(page, path);
     await expect(page).toHaveURL(/\/pt\/dashboard$/);
   }
 });
 
 test("an unknown address shows the error page", async ({ page }) => {
-  for (const path of ["/pt/nao-existe", "/pt/dashboard/projetos/nao-existe"]) {
+  for (const path of ["pt/nao-existe", "pt/dashboard/projetos/nao-existe"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: "Esta página não existe." })).toBeVisible({
       timeout: 40_000,
@@ -66,7 +66,7 @@ test("an unknown address shows the error page", async ({ page }) => {
   await expect(kpi(page, "kpi-value")).toContainText("168 400 €");
   // A malformed address too (the local server refuses it, so it comes in through the history).
   await page.evaluate(() => {
-    window.history.pushState(null, "", "/pt/dashboard/projetos/%E0");
+    window.history.pushState(null, "", "/open-timesheet/pt/dashboard/projetos/%E0");
     window.dispatchEvent(new PopStateEvent("popstate"));
   });
   await expect(page.getByRole("heading", { name: "Esta página não existe." })).toBeVisible();
@@ -114,7 +114,7 @@ test("going back to a project that person cannot see does not lose what was chan
 });
 
 test("an address in the other language opens the right screen", async ({ page }) => {
-  await page.goto("/pt/hours?semana=2026-W48");
+  await page.goto("pt/hours?semana=2026-W48");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Semana 48", {
     timeout: 40_000,
   });
@@ -211,7 +211,7 @@ test("typing hours and changing language at once does not lose the value", async
 
 test("if the browser cannot start, a message appears with Try again", async ({ page }) => {
   await page.route(/\.(wasm|data)(\?|$)/, (route) => route.abort());
-  await page.goto("/pt/demo");
+  await page.goto("pt/demo");
   await expect(
     page.getByRole("heading", { name: "Não foi possível abrir a demonstração." }),
   ).toBeVisible({ timeout: 40_000 });

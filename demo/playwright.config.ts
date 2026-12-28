@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 // Tests for the serverless demo (docs/DEMO.md). They need no database: each open page creates its
 // own, so the tests do not get in each other's way.
 const PORT = 4600;
+/** The same folder as on GitHub Pages. */
+const BASE = "/open-timesheet/";
 
 export default defineConfig({
   testDir: "./tests",
@@ -16,7 +18,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: `http://localhost:${PORT}${BASE}`,
     locale: "pt-PT",
     timezoneId: "Europe/Lisbon",
     screenshot: process.env.TEST_REPORT_DIR ? "on" : "off",
@@ -39,7 +41,8 @@ export default defineConfig({
   webServer: {
     command: "pnpm demo:build && pnpm demo:preview",
     cwd: "..",
-    url: `http://localhost:${PORT}/`,
+    env: { DEMO_BASE: BASE },
+    url: `http://localhost:${PORT}${BASE}`,
     reuseExistingServer: false,
     timeout: 120_000,
   },

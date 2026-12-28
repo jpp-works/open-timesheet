@@ -2,7 +2,7 @@
 
 A web app for engineering and design offices to record hours and know, while the work is still going on, whether each project is making money.
 
-**[Try the demo](https://elevensteps.works)**: it opens without signing up, with sample data, and runs entirely in the browser. Nothing you type there is stored.
+**[Try the demo](https://jpp910.github.io/open-timesheet/)**: it opens without signing up, with sample data, and runs entirely in the browser. Nothing you type there is stored.
 
 ![Company dashboard: cost, available budget and the state of each project](docs/images/dashboard.png)
 

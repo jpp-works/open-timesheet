@@ -3,7 +3,7 @@ import { expect, type Page } from "@playwright/test";
 export type Role = "Utilizador" | "PM" | "Admin";
 
 /** Opens the demo and waits for the admin's dashboard. */
-export async function openDemo(page: Page, path = "/pt/demo") {
+export async function openDemo(page: Page, path = "./") {
   await page.goto(path);
   await expect(page.getByRole("heading", { level: 1, name: "Empresa" })).toBeVisible({
     timeout: 40_000,

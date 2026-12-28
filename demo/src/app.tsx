@@ -9,13 +9,14 @@ import { MESSAGES } from "@/i18n/messages";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { intlLocale } from "@/lib/format/locale";
 import { installExport, prepareExport } from "./export";
+import { withoutBase } from "./paths";
 import { firstView, Router, type View } from "./router";
 import { openDemo } from "./server/demo-actions";
 import { TEXTS } from "./texts";
 
 /** The language before there is a screen: the address one or, without it, the browser one. */
 const startLocale = (): AppLocale => {
-  const asked = window.location.pathname.split("/")[1] as AppLocale;
+  const asked = withoutBase(window.location.pathname).split("/")[1] as AppLocale;
   if (routing.locales.includes(asked)) return asked;
   return navigator.language.toLowerCase().startsWith("en") ? "en" : "pt";
 };
