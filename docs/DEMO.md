@@ -33,6 +33,6 @@ It is published on GitHub Pages, at https://jpp910.github.io/open-timesheet/, by
 
 - GitHub Pages serves the site in a folder with the repository's name. `DEMO_BASE` gives that folder to the build (`/open-timesheet/`); without it, the site is for the root of a domain.
 - An address without a file of its own (`/open-timesheet/pt/horas`) opens `404.html`, a copy of the page, which shows the right screen.
-- GitHub Pages does not let a site choose its headers. The Content-Security-Policy works from the page; `X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy` and `Strict-Transport-Security` are not sent.
+- GitHub Pages does not let a site choose its headers. The Content-Security-Policy works from the page; `X-Frame-Options`, `X-Content-Type-Options` and `Permissions-Policy` are not sent, so another site can show the demo inside its own page. It has no sign-in and no real data.
 
 It is a site of static files, so other hosts will do: run `pnpm demo:build` and publish the contents of `demo/dist`. `demo/public/_redirects` (any address opens the demo) and `demo/public/_headers` (security headers) are in the format of Netlify, Cloudflare Pages and Railway static sites.

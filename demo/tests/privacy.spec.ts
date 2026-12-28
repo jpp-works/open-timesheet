@@ -102,18 +102,29 @@ test("the page has its security policy, and the browser obeys it", async ({ page
   expect(csp).toContain("connect-src 'self'");
   expect(csp).toMatch(/script-src 'self' 'wasm-unsafe-eval';/);
   expect(csp).not.toContain("http");
-  // Code written as text does not run, and nothing can be asked of another site.
+  // Code written as text does not run, and nothing can be asked of another site: it is the policy
+  // that refuses it, not the network.
   const blocked = await page.evaluate(async () => {
+    const refused: string[] = [];
+    document.addEventListener("securitypolicyviolation", (event) =>
+      refused.push(event.effectiveDirective),
+    );
     const script = document.createElement("script");
     script.textContent = "window.ranFromText = true";
     document.head.append(script);
-    const request = await fetch("https://example.com/").then(
-      () => "sent",
-      () => "blocked",
-    );
-    return { ran: "ranFromText" in window, request };
+    await fetch("https://example.com/").catch(() => {});
+    await new Promise((done) => setTimeout(done, 100));
+    return { ran: "ranFromText" in window, refused };
   });
-  expect(blocked).toEqual({ ran: false, request: "blocked" });
+  expect(blocked).toEqual({ ran: false, refused: ["script-src-elem", "connect-src"] });
+});
+
+test("the headers file, for other hosts, has the security headers", () => {
+  const headers = readFileSync(path.resolve(__dirname, "../dist/_headers"), "utf8");
+  expect(headers).toContain("X-Frame-Options: DENY");
+  expect(headers).toContain("X-Content-Type-Options: nosniff");
+  expect(headers).toMatch(/Strict-Transport-Security: max-age=\d+/);
+  expect(headers).toContain("frame-ancestors 'none'");
 });
 
 test("the published files and the sample data have no secrets, passwords or source code", () => {
