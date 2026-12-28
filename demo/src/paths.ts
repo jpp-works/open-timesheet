@@ -3,6 +3,13 @@ import { routing, type AppLocale } from "@/i18n/routing";
 // Translated addresses: internal route ("/horas") ↔ address ("/en/hours"), from i18n/routing.ts,
 // the same table as the app.
 
+/** The folder the site is served from ("/open-timesheet"; "" at the root of a domain). */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+export const withoutBase = (pathname: string) =>
+  pathname === BASE || pathname.startsWith(`${BASE}/`)
+    ? pathname.slice(BASE.length) || "/"
+    : pathname;
+
 export type Route = keyof typeof routing.pathnames;
 type Values = Record<string, string | number | boolean | null | undefined>;
 export type Href = string | { pathname: string; params?: Values; query?: Values };
@@ -12,6 +19,7 @@ const template = (route: Route, locale: AppLocale) => {
   return typeof path === "string" ? path : path[locale];
 };
 
+/** The full address, with the folder: it goes in links and in the address bar. */
 export function hrefFor(href: Href, locale: AppLocale): string {
   const {
     pathname,
@@ -26,7 +34,7 @@ export function hrefFor(href: Href, locale: AppLocale): string {
   const search = new URLSearchParams(ownQuery);
   for (const [key, value] of Object.entries(query)) if (value != null) search.set(key, `${value}`);
   const text = search.toString();
-  return `/${locale}${path === "/" ? "" : path}${text && `?${text}`}`;
+  return `${BASE}/${locale}${path === "/" ? "" : path}${text && `?${text}`}`;
 }
 
 /** null if malformed ("%E0"). */

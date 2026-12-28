@@ -25,11 +25,14 @@ With `DEMO_BROWSERS=all`, the main journey also runs in Firefox and WebKit (this
 - `demo/snapshot.ts` runs at build time: it applies the app's migrations and seed to an empty database and stores it compressed. The page only opens it.
 - `demo/vite.config.ts` swaps, through aliases, the modules that talked to the server (database, session, emails, files, Next) for those in `demo/src`. Everything else is the app's own files: a change to a screen or a rule shows up here on the next build.
 - `demo/src/router.tsx` plays the part of Next: it picks the screen for the address, reads the data and waits for the writes in progress.
-- `demo/public/_headers` has the site's security headers. The Content-Security-Policy only allows files to be requested from the site itself and does not need `'unsafe-eval'`.
+- The Content-Security-Policy is written in `demo/public/_headers` and the build also puts it in the page. It only allows files to be requested from the site itself and does not need `'unsafe-eval'`.
 
 ## Publishing
 
-It is a site of static files: any host that serves them will do. Run `pnpm demo:build` and publish the contents of `demo/dist`.
+It is published on GitHub Pages, at https://jpp910.github.io/open-timesheet/, by `.github/workflows/demo.yml`, on each push to `release`.
 
-- `demo/public/_redirects` makes any address (`/pt/horas`) open the demo, and `demo/public/_headers` has the security headers. Both files use the format of Netlify, Cloudflare Pages and Railway static sites; on another host, configure the equivalent.
-- It is published at https://elevensteps.works.
+- GitHub Pages serves the site in a folder with the repository's name. `DEMO_BASE` gives that folder to the build (`/open-timesheet/`); without it, the site is for the root of a domain.
+- An address without a file of its own (`/open-timesheet/pt/horas`) opens `404.html`, a copy of the page, which shows the right screen.
+- GitHub Pages does not let a site choose its headers. The Content-Security-Policy works from the page; `X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy` and `Strict-Transport-Security` are not sent.
+
+It is a site of static files, so other hosts will do: run `pnpm demo:build` and publish the contents of `demo/dist`. `demo/public/_redirects` (any address opens the demo) and `demo/public/_headers` (security headers) are in the format of Netlify, Cloudflare Pages and Railway static sites.

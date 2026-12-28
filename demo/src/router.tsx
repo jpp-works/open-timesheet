@@ -11,7 +11,15 @@ import {
 import { routing, type AppLocale } from "@/i18n/routing";
 import { showToast } from "@/components/shell/toaster";
 import { navigationDone, navigationStarted } from "@/lib/navigation-progress";
-import { hrefFor, matchPath, otherLocalePath, type Href, type Route } from "./paths";
+import {
+  BASE,
+  hrefFor,
+  matchPath,
+  otherLocalePath,
+  withoutBase,
+  type Href,
+  type Route,
+} from "./paths";
 import { resolveTree } from "./resolve";
 import { NotFound } from "./not-found";
 import { PAGES, Shell } from "./pages";
@@ -71,16 +79,17 @@ async function load(href: string, history: HistoryMode, scroll: boolean): Promis
   let target = href;
   for (let hops = 0; hops < 5; hops++) {
     const url = new URL(target, window.location.origin);
-    const first = url.pathname.split("/")[1] as AppLocale;
+    const pathname = withoutBase(url.pathname);
+    const first = pathname.split("/")[1] as AppLocale;
     if (!routing.locales.includes(first)) {
-      target = `/${browserLocale()}${url.pathname === "/" ? "" : url.pathname}${url.search}`;
+      target = `${BASE}/${browserLocale()}${pathname === "/" ? "" : pathname}${url.search}`;
       continue;
     }
     locale = first;
-    const match = matchPath(url.pathname);
+    const match = matchPath(pathname);
     const view = {
       href: target,
-      pathname: url.pathname,
+      pathname,
       search: url.search,
       locale: first,
       route: match?.route ?? START,
@@ -96,7 +105,7 @@ async function load(href: string, history: HistoryMode, scroll: boolean): Promis
       tree: await resolveTree(framed(<NotFound locale={first} />)),
     });
     if (!match) {
-      const translated = otherLocalePath(url.pathname, first);
+      const translated = otherLocalePath(pathname, first);
       if (!translated) return missing();
       target = translated + url.search;
       continue;
@@ -112,7 +121,7 @@ async function load(href: string, history: HistoryMode, scroll: boolean): Promis
     };
     try {
       const [tree, metadata] = await Promise.all([
-        resolveTree(framed(<Fragment key={url.pathname}>{page.default(props as never)}</Fragment>)),
+        resolveTree(framed(<Fragment key={pathname}>{page.default(props as never)}</Fragment>)),
         page.generateMetadata(),
       ]);
       return { ...view, tree, title: String(metadata.title) };

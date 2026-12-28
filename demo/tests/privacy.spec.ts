@@ -53,7 +53,7 @@ test("only requests files from its own site, and what is typed never goes in a r
   await openDemo(page);
   await useEverything(page);
   expect(problems).toEqual([]);
-  const files = /^GET http:\/\/localhost:4600\/(pt\/demo|assets\/[\w.-]+|icon\.svg|favicon\.ico)$/;
+  const files = /^GET http:\/\/localhost:4600\/open-timesheet\/(assets\/[\w.-]+|icon\.svg)?$/;
   expect(requests.filter((request) => !files.test(request))).toEqual([]);
 });
 
@@ -94,18 +94,26 @@ test("nothing is stored in the browser", async ({ page, context }) => {
   await expect(page.getByText(MARK)).toHaveCount(0);
 });
 
-test("the site sends the security headers, without allowing code written as text", async ({
-  request,
-}) => {
-  const headers = (await request.get("/")).headers();
-  const csp = headers["content-security-policy"]!;
+test("the page has its security policy, and the browser obeys it", async ({ page }) => {
+  await openDemo(page);
+  const policy = page.locator('head > meta[http-equiv="Content-Security-Policy"]');
+  const csp = (await policy.getAttribute("content"))!;
   expect(csp).toContain("default-src 'none'");
   expect(csp).toContain("connect-src 'self'");
   expect(csp).toMatch(/script-src 'self' 'wasm-unsafe-eval';/);
   expect(csp).not.toContain("http");
-  expect(headers["x-frame-options"]).toBe("DENY");
-  expect(headers["x-content-type-options"]).toBe("nosniff");
-  expect(headers["strict-transport-security"]).toContain("max-age=");
+  // Code written as text does not run, and nothing can be asked of another site.
+  const blocked = await page.evaluate(async () => {
+    const script = document.createElement("script");
+    script.textContent = "window.ranFromText = true";
+    document.head.append(script);
+    const request = await fetch("https://example.com/").then(
+      () => "sent",
+      () => "blocked",
+    );
+    return { ran: "ranFromText" in window, request };
+  });
+  expect(blocked).toEqual({ ran: false, request: "blocked" });
 });
 
 test("the published files and the sample data have no secrets, passwords or source code", () => {

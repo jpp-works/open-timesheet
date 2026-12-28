@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
@@ -7,6 +7,9 @@ import { defineConfig, type Plugin } from "vite";
 // are the app's; only what talked to the server is swapped, by alias.
 const demo = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(demo, "..");
+const dist = path.join(demo, "dist");
+/** The folder of the site: "/open-timesheet/" on GitHub Pages, "/" at the root of a domain. */
+const base = process.env.DEMO_BASE ?? "/";
 /** Always with "/": on Windows, the same file with "\\" would be loaded twice. */
 const slashes = (file: string) => file.replaceAll("\\", "/");
 const src = (file: string) => slashes(path.join(demo, "src", file));
@@ -78,17 +81,41 @@ const trackActions: Plugin = {
   },
 };
 
-/** Locally and in the tests, the same security headers as the published site (_headers). */
-const publishedHeaders: Plugin = {
-  name: "demo-headers",
+/**
+ * GitHub Pages does not let us choose headers: the policy of _headers goes in the page itself
+ * (without frame-ancestors, which browsers only accept as a header).
+ */
+const policyInPage: Plugin = {
+  name: "demo-policy",
+  transformIndexHtml() {
+    const headers = readFileSync(path.join(demo, "public/_headers"), "utf8");
+    const policy = headers.match(/Content-Security-Policy: (.*)/)![1]!.trim();
+    const content = policy.replace(/;\s*frame-ancestors [^;]*/, "");
+    return [
+      {
+        tag: "meta",
+        attrs: { "http-equiv": "Content-Security-Policy", content },
+        injectTo: "head-prepend",
+      },
+    ];
+  },
+};
+
+/**
+ * GitHub Pages answers an address without a file (/pt/horas) with 404.html: it is a copy of the
+ * page, which shows the right screen. Locally and in the tests, the same happens.
+ */
+const pageForAnyAddress: Plugin = {
+  name: "demo-any-address",
+  writeBundle: () => copyFileSync(path.join(dist, "index.html"), path.join(dist, "404.html")),
   configurePreviewServer(server) {
-    const lines = readFileSync(path.join(demo, "public/_headers"), "utf8").split("\n");
-    const headers = lines
-      .filter((line) => line.startsWith("  "))
-      .map((line) => line.trim().split(/:\s(.*)/) as [string, string]);
-    server.middlewares.use((_request, response, next) => {
-      for (const [name, value] of headers) response.setHeader(name, value);
-      next();
+    server.middlewares.use((request, response, next) => {
+      const { pathname } = new URL(request.url!, "http://localhost");
+      const file = pathname.startsWith(base) && pathname.slice(base.length);
+      if (file === "" || (file && existsSync(path.join(dist, file)))) return next();
+      response.statusCode = 404;
+      response.setHeader("Content-Type", "text/html; charset=utf-8");
+      response.end(readFileSync(path.join(dist, "404.html")));
     });
   },
 };
@@ -97,14 +124,15 @@ const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export default defineConfig({
   root: demo,
-  plugins: [swapModules, trackActions, publishedHeaders],
+  base,
+  plugins: [swapModules, trackActions, policyInPage, pageForAnyAddress],
   envDir: demo,
   // Nothing from the app's .env goes into the demo.
   envPrefix: "DEMO_",
   css: { postcss: root },
   build: {
     target: "esnext",
-    outDir: path.join(demo, "dist"),
+    outDir: dist,
     emptyOutDir: true,
     // Licence notices of the libraries shipped in the site (the fonts' are in public/licences.txt).
     license: { fileName: "library-licences.txt" },
