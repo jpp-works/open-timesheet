@@ -2,11 +2,11 @@
 
 A web app for engineering and design offices to record hours and know, while the work is still going on, whether each project is making money.
 
-**[Try the demo](https://jpp910.github.io/open-timesheet/)**: it opens without signing up, with sample data, and runs entirely in the browser. Nothing you type there is stored.
+**[Try the demo](https://jpp-works.github.io/open-timesheet/)**: it opens without signing up, with sample data, and runs entirely in the browser. Nothing you type there is stored.
 
 ![Company dashboard: cost, available budget and the state of each project](docs/images/dashboard.png)
 
-> **Not actively maintained.** The code is here for anyone who wants to copy, use and change it. Comments and suggestions are welcome in the [issues](https://github.com/jpp910/open-timesheet/issues), but there is no promise of replies, fixes or security updates. Read [Before real use](#before-real-use).
+> **Not actively maintained.** The code is here for anyone who wants to copy, use and change it. Comments and suggestions are welcome in the [issues](https://github.com/jpp-works/open-timesheet/issues), but there is no promise of replies, fixes or security updates. Read [Before real use](#before-real-use).
 
 The interface comes in Portuguese and English. It was designed for Portugal: national public holidays, euros and Lisbon time.
 
@@ -36,7 +36,7 @@ You need [Node.js 22](https://nodejs.org), [pnpm 9](https://pnpm.io/installation
 1. Download the code and install the dependencies:
 
    ```bash
-   git clone https://github.com/jpp910/open-timesheet.git
+   git clone https://github.com/jpp-works/open-timesheet.git
    cd open-timesheet
    cp .env.example .env
    pnpm install
@@ -100,7 +100,7 @@ It was developed with the help of Claude, by Anthropic.
 
 ## Feedback
 
-Have you tried it or copied it? Would you have done something differently? [Open an issue](https://github.com/jpp910/open-timesheet/issues): this project is also a way of learning, and other people's experience helps. Portuguese and English are both fine. Issues are public, so please leave out passwords and real people's data.
+Have you tried it or copied it? Would you have done something differently? [Open an issue](https://github.com/jpp-works/open-timesheet/issues): this project is also a way of learning, and other people's experience helps. Portuguese and English are both fine. Issues are public, so please leave out passwords and real people's data.
 
 ## Licence
 
