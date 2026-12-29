@@ -29,7 +29,7 @@ With `DEMO_BROWSERS=all`, the main journey also runs in Firefox and WebKit (this
 
 ## Publishing
 
-It is published on GitHub Pages, at https://jpp910.github.io/open-timesheet/, by `.github/workflows/demo.yml`, on each push to `release`.
+It is published on GitHub Pages, at https://jpp-works.github.io/open-timesheet/, by `.github/workflows/demo.yml`, on each push to `release`.
 
 - GitHub Pages serves the site in a folder with the repository's name. `DEMO_BASE` gives that folder to the build (`/open-timesheet/`); without it, the site is for the root of a domain.
 - An address without a file of its own (`/open-timesheet/pt/horas`) opens `404.html`, a copy of the page, which shows the right screen.
