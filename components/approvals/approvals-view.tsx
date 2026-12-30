@@ -93,7 +93,7 @@ export function ApprovalsView({
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <h1 className="text-display">{t("title")}</h1>
           <p className="text-muted-foreground" data-testid="approvals-subtitle">
             {total === 0 ? t("allDone") : t("subtitle", { count: total })}
           </p>
@@ -102,7 +102,7 @@ export function ApprovalsView({
           role="tablist"
           aria-label={t("tabsLabel")}
           data-tour="approvals-tabs"
-          className="inline-flex flex-wrap gap-1 rounded-lg bg-secondary p-1"
+          className="inline-flex flex-wrap gap-1 rounded-3xl bg-secondary p-1"
         >
           {tabs.map((item) => {
             const active = tab === item.key;
@@ -116,7 +116,7 @@ export function ApprovalsView({
                 aria-controls={`panel-${item.key}`}
                 onClick={() => setTab(item.key)}
                 className={cn(
-                  "inline-flex h-[34px] max-md:h-10 items-center gap-2 rounded-md px-3 text-sm outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
+                  "inline-flex h-[34px] max-md:h-10 items-center gap-2 rounded-full px-3 text-sm outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
                   active ? "bg-card font-semibold" : "font-medium hover:bg-card/60",
                 )}
               >

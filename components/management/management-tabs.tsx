@@ -17,7 +17,7 @@ export async function ManagementTabs({
     <nav
       data-tour="management"
       aria-label={t("tabsLabel")}
-      className="inline-flex flex-wrap gap-1 rounded-lg bg-secondary p-1"
+      className="inline-flex flex-wrap gap-1 rounded-3xl bg-secondary p-1"
     >
       {tabs.map((tab) => (
         <Link
@@ -25,7 +25,7 @@ export async function ManagementTabs({
           href={{ pathname: "/gestao", query: { separador: tab } }}
           aria-current={tab === active ? "page" : undefined}
           className={cn(
-            "inline-flex h-[34px] max-md:h-10 items-center rounded-md px-3 text-sm outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
+            "inline-flex h-[34px] max-md:h-10 items-center rounded-full px-3 text-sm outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30",
             tab === active ? "bg-card font-semibold" : "font-medium hover:bg-card/60",
           )}
         >

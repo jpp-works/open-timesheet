@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { AppLogo } from "@/components/common/app-logo";
 import { logoUrl } from "@/lib/logo";
 import { requireMember } from "@/server/auth/guards";
 import { navItemsFor } from "@/server/auth/navigation";
@@ -13,7 +14,7 @@ import { MainNav } from "./main-nav";
 import { notificationItems } from "./notification-items";
 import { NotificationsBell } from "./notifications-bell";
 import { Tutorial } from "./tutorial";
-import { AppBrand, TopBar } from "./top-bar";
+import { TopBar } from "./top-bar";
 
 /** Top bar of the company area (user, PM, admin). */
 export async function MemberTopBar() {
@@ -38,13 +39,12 @@ export async function MemberTopBar() {
 
   return (
     <>
-      {ctx.isDemo && <DemoBanner role={ctx.role} />}
       <TopBar
         start={
           <>
             <div className="flex items-center gap-4">
-              <AppBrand name={app("name")} />
-              <div className="contents max-sm:hidden">
+              <AppLogo name={app("name")} />
+              <div className="contents max-xl:hidden">
                 <CompanyMark name={ctx.companyName} logoUrl={logoUrl(ctx.companyLogoKey)} />
               </div>
             </div>
@@ -79,6 +79,7 @@ export async function MemberTopBar() {
           </>
         }
       />
+      {ctx.isDemo && <DemoBanner role={ctx.role} />}
     </>
   );
 }

@@ -135,6 +135,8 @@ export function Toaster() {
         duration={4500}
         gap={8}
         offset={24}
+        // On phones, above the tabs.
+        mobileOffset={{ left: 16, right: 16, bottom: "calc(16px + var(--tab-bar))" }}
         containerAriaLabel={t("region")}
         style={{ "--width": "360px" } as React.CSSProperties}
       />

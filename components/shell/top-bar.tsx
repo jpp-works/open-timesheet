@@ -15,12 +15,12 @@ export function TopBar({
   return (
     <header
       className={cn(
-        "relative z-20 flex min-h-16 flex-wrap items-center justify-between gap-4 border-b bg-card px-8 py-3 max-md:gap-x-2 max-md:gap-y-1 max-md:px-4 max-md:py-2",
+        "relative z-20 flex min-h-16 flex-wrap items-center justify-between gap-4 border-b bg-card px-(--page-margin) py-3 max-md:min-h-14 max-md:gap-x-2 max-md:py-2",
         className,
       )}
     >
-      {/* On phones, the brand and the buttons sit on the 1st line and the tabs on the 2nd. */}
-      <div className="flex min-w-0 flex-wrap items-center gap-x-8 gap-y-2 max-md:contents">
+      {/* On phones the tabs leave this line: they sit at the bottom of the screen (MainNav). */}
+      <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 max-lg:gap-x-4">
         {start}
       </div>
       {/* ml-auto: when narrow, the bar breaks into two lines and the bell and avatar stay on
@@ -28,9 +28,4 @@ export function TopBar({
       {end && <div className="ml-auto flex items-center gap-2">{end}</div>}
     </header>
   );
-}
-
-/** The app logo: "Timesheet" in Inter 600 (DESIGN.md 10). */
-export function AppBrand({ name }: { name: string }) {
-  return <span className="text-lg font-semibold tracking-tight">{name}</span>;
 }

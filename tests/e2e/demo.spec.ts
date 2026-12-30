@@ -52,8 +52,8 @@ test("banner: View as switches person in the same copy; View tutorial; Sign in o
 }) => {
   await page.goto("/pt/demo");
   await expect(page).toHaveURL(/\/pt\/dashboard$/, { timeout: 30_000 });
-  const banner = page.getByRole("region", { name: "Modo demonstração" });
-  await expect(banner).toContainText("Modo demonstração");
+  const banner = page.getByRole("region", { name: "Demonstração" });
+  await expect(banner).toContainText("Demonstração");
   const viewAs = banner.getByRole("group", { name: "Ver como" });
   await expect(viewAs.getByRole("button", { name: "Admin" })).toHaveAttribute(
     "aria-pressed",
@@ -71,9 +71,12 @@ test("banner: View as switches person in the same copy; View tutorial; Sign in o
   );
   await expect(page.getByRole("link", { name: "Gestão" })).toHaveCount(0);
 
-  await viewAs.getByRole("button", { name: "PM" }).click();
+  await viewAs.getByRole("button", { name: "Project manager" }).click();
   await expect(page).toHaveURL(/\/pt\/horas$/, { timeout: 30_000 });
-  await expect(viewAs.getByRole("button", { name: "PM" })).toHaveAttribute("aria-pressed", "true");
+  await expect(viewAs.getByRole("button", { name: "Project manager" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await expect(page.getByRole("link", { name: /^Aprovações/ })).toBeVisible();
 
   await banner.getByRole("button", { name: "Ver tutorial" }).click();

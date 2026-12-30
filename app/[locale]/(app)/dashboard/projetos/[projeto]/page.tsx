@@ -74,7 +74,7 @@ async function ProjectView({ params }: { params: Props["params"] }) {
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">{project.name}</h1>
+          <h1 className="text-display">{project.name}</h1>
           <p className="text-muted-foreground">
             {t("subtitle", {
               code: project.code,

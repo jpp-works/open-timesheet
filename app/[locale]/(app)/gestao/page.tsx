@@ -39,7 +39,7 @@ async function Management({ searchParams }: { searchParams: Props["searchParams"
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <h1 className="text-display">{t("title")}</h1>
           <p className="text-muted-foreground">
             {t(ctx.role === "ADMIN" ? "subtitle.admin" : "subtitle.pm")}
           </p>

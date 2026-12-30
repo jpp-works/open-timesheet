@@ -18,7 +18,7 @@ test("typing hours changes the total and is kept when switching tabs", async ({ 
   await expect(page.getByText("15,5 / 40 h")).toBeVisible();
   await saved(page);
 
-  await viewAs(page, "PM");
+  await viewAs(page, "Project manager");
   // The PM's dashboard only has their own projects.
   await page.getByRole("link", { name: "Dashboard", exact: true }).click();
   await expect(page.getByRole("link", { name: "Ponte pedonal do Freixo" }).first()).toBeVisible();
@@ -105,14 +105,14 @@ test("one person's read notices and selected days do not carry over to another",
   await day.click();
   await expect(page.getByRole("button", { name: "Submeter férias" })).toBeEnabled();
 
-  await viewAs(page, "PM");
+  await viewAs(page, "Project manager");
   await expect(page.getByRole("button", { name: "Notificações, 3 por ler" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Submeter férias" })).toBeDisabled();
 });
 
 test("the PM approves the lines of their own projects", async ({ page }) => {
   await openDemo(page);
-  await viewAs(page, "PM");
+  await viewAs(page, "Project manager");
   await openTab(page, "Aprovações");
   const marta = page.getByRole("region", { name: /^Marta Silva, Semana 48/ });
   await marta.getByRole("button", { name: /^Aprovar/ }).click();

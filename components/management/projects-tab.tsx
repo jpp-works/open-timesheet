@@ -428,7 +428,7 @@ function ProjectEditor({
         {!canEditProject && <p className="rounded-md bg-status-tint p-3 text-xs">{t("pmNote")}</p>}
       </section>
 
-      <section aria-label={t("phasesTitle")} className="rounded-lg border bg-card">
+      <section aria-label={t("phasesTitle")} className="overflow-clip rounded-lg border bg-card">
         <div className="flex items-center justify-between gap-3 border-b px-5 py-3.5 max-md:px-4">
           <h3 className="font-semibold">{t("phasesTitle")}</h3>
           {canEditProject && (

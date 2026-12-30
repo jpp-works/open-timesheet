@@ -1,5 +1,6 @@
+import { AppLogo } from "@/components/common/app-logo";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AppBrand, TopBar } from "./top-bar";
+import { TopBar } from "./top-bar";
 
 /**
  * While the session loads: the bar already has its final shape (app logo visible, blocks in place
@@ -10,8 +11,8 @@ export function TopBarSkeleton({ appName }: { appName: string }) {
     <TopBar
       start={
         <>
-          <AppBrand name={appName} />
-          <Skeleton className="h-5 w-40 rounded-sm" />
+          <AppLogo name={appName} />
+          <Skeleton className="h-5 w-40 rounded-sm max-md:hidden" />
         </>
       }
       end={

@@ -4,12 +4,14 @@
   },
   "Demo": {
     "banner": {
-      "label": "Modo demonstração",
-      "title": "Modo demonstração",
+      "label": "Demonstração",
+      "tag": "Demonstração",
+      "text": "Dados de exemplo. Nada é guardado nem enviado.",
+      "shortText": "Dados de exemplo. Nada é guardado.",
       "viewAs": "Ver como",
       "roles": {
         "USER": "Utilizador",
-        "PM": "PM",
+        "PM": "Project manager",
         "ADMIN": "Admin"
       },
       "tutorial": "Ver tutorial",
@@ -514,10 +516,10 @@
       "absences": "Férias e ausências"
     },
     "scope": {
-      "admin": "Como admin, vê as linhas de todos os projetos e as horas dos PM."
+      "admin": "Como admin, vê as linhas de todos os projetos e as horas dos project managers."
     },
     "week": "Semana {week} · {range}",
-    "pmHours": "horas de PM",
+    "pmHours": "horas de project manager",
     "age": {
       "today": "Submetida hoje",
       "days": "Submetida há {days, plural, =0 {# dias} one {# dia} other {# dias}}"
@@ -539,7 +541,7 @@
     "footnote": {
       "pm": "Só aparecem as linhas dos seus projetos.",
       "admin": "Linhas de todos os projetos.",
-      "pmHours": "Horas do próprio PM, aprovadas pelo admin."
+      "pmHours": "Horas do próprio project manager, aprovadas pelo admin."
     },
     "empty": {
       "hours": "Não há horas por aprovar. Bom trabalho.",
@@ -615,7 +617,7 @@
     "title": "Gestão",
     "subtitle": {
       "admin": "Pessoas, projetos e regras da empresa. Só o admin vê este ecrã.",
-      "pm": "Equipa, custo/hora e fases dos projetos onde é PM."
+      "pm": "Equipa, custo/hora e fases dos projetos onde é project manager."
     },
     "tabsLabel": "Área de gestão",
     "tabs": {
@@ -631,7 +633,7 @@
       "allAccess": "Todos os acessos",
       "accessLabels": {
         "USER": "Utilizador",
-        "PM": "PM",
+        "PM": "Project manager",
         "ADMIN": "Admin"
       },
       "state": "Estado",
@@ -662,7 +664,7 @@
       "hours": "{value} h",
       "days": "{count, plural, =0 {# dias} one {# dia} other {# dias}}",
       "empty": "Nenhum utilizador corresponde à pesquisa.",
-      "rolesNote": "Utilizador regista horas. PM regista e aprova as horas dos projetos onde é indicado como PM, no separador Projetos e fases. Admin vê e gere tudo.",
+      "rolesNote": "Utilizador regista horas. Project manager regista e aprova as horas dos projetos onde é indicado como project manager, no separador Projetos e fases. Admin vê e gere tudo.",
       "carryOver": "Transitar férias de {year}"
     },
     "member": {
@@ -682,7 +684,7 @@
       "weeklyHelp": "Vazio = horário da empresa ({hours} h). Para part-time, indique as horas: a semana só se submete com esse total e os feriados e férias preenchem a parte de cada dia.",
       "weeklyFrom": "A partir de",
       "weeklyFromHelp": "Segunda-feira a partir da qual o horário novo conta. Não pode mexer em semanas já submetidas.",
-      "pmBlock": "É PM de {count, plural, =0 {# projetos} one {# projeto} other {# projetos}}. Indique outro PM nesses projetos antes de lhe retirar o acesso de PM.",
+      "pmBlock": "É project manager de {count, plural, =0 {# projetos} one {# projeto} other {# projetos}}. Indique outro project manager nesses projetos antes de lhe retirar o acesso de project manager.",
       "baseRate": "Custo/hora base",
       "baseRateUnit": "€/h, custo total para a empresa",
       "baseRateHelp": "É o valor sugerido quando a pessoa entra numa fase. Mudar aqui não altera as fases onde já está.",
@@ -718,7 +720,7 @@
         "weeklyFromInvalid": "Escolha uma segunda-feira.",
         "baseRateInvalid": "Indique um valor em euros, ex.: 38 ou 37,50.",
         "emailTaken": "Este email já tem conta no Timesheet.",
-        "stillPm": "Ainda é PM de projetos. Indique outro PM nesses projetos antes de lhe retirar o acesso de PM.",
+        "stillPm": "Ainda é project manager de projetos. Indique outro project manager nesses projetos antes de lhe retirar o acesso de project manager.",
         "lastAdmin": "Tem de haver sempre pelo menos um admin ativo.",
         "self": "Não pode desativar a sua própria conta.",
         "scheduleLocked": "A partir dessa data já há semanas submetidas. Escolha uma data posterior.",
@@ -789,14 +791,14 @@
       "newProject": "Novo projeto",
       "listLabel": "Projetos",
       "activePhases": "{count, plural, =0 {# fases ativas} one {# fase ativa} other {# fases ativas}}",
-      "noPm": "Sem PM",
+      "noPm": "Sem project manager",
       "noProjects": "Nenhum projeto corresponde à pesquisa.",
       "phasesValue": "Valor das fases",
       "margin": "Margem alvo",
-      "pmsTitle": "PM",
-      "removePm": "Remover {name} de PM",
-      "addPm": "+ Adicionar PM",
-      "noPmWarning": "Indique pelo menos um PM para as horas poderem ser aprovadas.",
+      "pmsTitle": "Project manager",
+      "removePm": "Remover {name} de project manager",
+      "addPm": "+ Adicionar project manager",
+      "noPmWarning": "Indique pelo menos um project manager para as horas poderem ser aprovadas.",
       "phasesTitle": "Fases",
       "newPhase": "Nova fase",
       "columns": {
@@ -856,12 +858,12 @@
       },
       "errors": {
         "marginInvalid": "A margem é uma percentagem entre 0 e 90.",
-        "pmRequired": "Indique pelo menos um PM.",
-        "pmNotAllowed": "Só pessoas com acesso PM ou admin podem ser PM.",
+        "pmRequired": "Indique pelo menos um project manager.",
+        "pmNotAllowed": "Só pessoas com acesso de project manager ou admin podem ser project managers.",
         "phaseNameRequired": "Indique o nome da fase.",
         "budgetInvalid": "Indique o valor em euros, ex.: 12000.",
         "rateInvalid": "Indique o custo/hora em euros, ex.: 38 ou 37,50.",
-        "forbidden": "Só o admin pode mudar a margem, os PM e as fases.",
+        "forbidden": "Só o admin pode mudar a margem, os project managers e as fases.",
         "notFound": "Este projeto já não está disponível.",
         "invalidInput": "Verifique os valores indicados.",
         "teamHasHours": "{person} tem horas por decidir nesta fase. Só pode sair da equipa depois de as horas serem aprovadas ou retiradas.",
@@ -879,8 +881,8 @@
         "code": "Código",
         "name": "Nome",
         "client": "Cliente",
-        "pm": "PM",
-        "pmPlaceholder": "Escolher PM",
+        "pm": "Project manager",
+        "pmPlaceholder": "Escolher project manager",
         "firstPhase": "Primeira fase",
         "firstPhaseHelp": "Pode criar mais fases depois, no detalhe do projeto.",
         "teamEmpty": "Ninguém nesta fase ainda. Pode adicionar pessoas agora ou mais tarde.",
@@ -892,9 +894,9 @@
           "description": "{code} · {name}."
         }
       },
-      "noOwnProjects": "Ainda não é PM de nenhum projeto. O admin indica os PM de cada projeto.",
+      "noOwnProjects": "Ainda não é project manager de nenhum projeto. O admin indica os project managers de cada projeto.",
       "noProjectsYet": "Ainda não há projetos. Crie o primeiro com o botão +.",
-      "pmNote": "Só o admin muda a margem, os PM e as fases. Aqui pode gerir a equipa, o custo/hora e fechar ou reabrir fases."
+      "pmNote": "Só o admin muda a margem, os project managers e as fases. Aqui pode gerir a equipa, o custo/hora e fechar ou reabrir fases."
     },
     "calendar": {
       "daysTitle": "Feriados e dias da empresa",
@@ -1074,11 +1076,11 @@
     "view": "Vista",
     "views": {
       "company": "Empresa",
-      "pm": "Por PM",
+      "pm": "Project manager",
       "mine": "Os meus projetos",
       "project": "Projeto"
     },
-    "pmLabel": "Escolher PM",
+    "pmLabel": "Escolher project manager",
     "projectLabel": "Escolher projeto",
     "kpi": {
       "active": "Projetos ativos",
@@ -1099,7 +1101,7 @@
       "days": "Dias até esgotar",
       "consumption": "Orçamento consumido",
       "value": "Valor da proposta",
-      "pm": "PM",
+      "pm": "Project manager",
       "name": "Nome"
     },
     "export": {
@@ -1115,7 +1117,7 @@
         "code": "Código",
         "project": "Projeto",
         "client": "Cliente",
-        "pm": "PM",
+        "pm": "Project manager",
         "value": "Proposta (€)",
         "cost": "Custo (€)",
         "pending": "Por aprovar (€)",
@@ -1141,7 +1143,7 @@
       },
       "summary": {
         "client": "Cliente",
-        "pms": "PM",
+        "pms": "Project manager",
         "margin": "Margem alvo",
         "value": "Valor da proposta (€)",
         "cost": "Custo acumulado (€)",
@@ -1167,7 +1169,7 @@
         "active": "Ativa",
         "closed": "Fechada"
       },
-      "pmRole": "{role} · PM",
+      "pmRole": "{role} · Project manager",
       "total": "Total",
       "projectCount": "{count, plural, =0 {# projetos} one {# projeto} other {# projetos}}",
       "pendingNote": "Horas por aprovar (ao custo/hora atual)",
@@ -1183,7 +1185,7 @@
     },
     "columns": {
       "project": "Projeto",
-      "pm": "PM",
+      "pm": "Project manager",
       "value": "Proposta",
       "cost": "Custo",
       "consumption": "Orçamento consumido",
@@ -1206,7 +1208,7 @@
     "empty": "Ainda não há projetos ativos nesta vista.",
     "project": {
       "back": "Todos os projetos",
-      "subtitle": "{code} · {client} · PM {pms} · Margem alvo {margin} %",
+      "subtitle": "{code} · {client} · Project manager {pms} · Margem alvo {margin} %",
       "kpi": {
         "value": "Valor da proposta",
         "phases": "{count, plural, =0 {# fases} one {# fase} other {# fases}}",
@@ -1241,7 +1243,7 @@
         "cost": "Custo",
         "alone": "Horas restantes se for só esta pessoa"
       },
-      "pmSuffix": "{role} · PM",
+      "pmSuffix": "{role} · Project manager",
       "perHour": "{value}/h",
       "teamEmpty": "Ainda ninguém nas equipas deste projeto.",
       "profile": {
@@ -1253,7 +1255,7 @@
         "rate": "€/h",
         "diff": "diferente da base",
         "empty": "Sem horas aprovadas nos projetos que pode ver.",
-        "onlyOwn": "Mostra só os projetos onde é PM."
+        "onlyOwn": "Mostra só os projetos onde é project manager."
       }
     },
     "chart": {
@@ -1485,11 +1487,11 @@
       },
       "dashboard-view": {
         "title": "Os seus projetos",
-        "description": "Veja os projetos onde é PM, todos juntos, ou escolha um projeto para ver as fases, a equipa e o custo ao longo do tempo."
+        "description": "Veja os projetos onde é project manager, todos juntos, ou escolha um projeto para ver as fases, a equipa e o custo ao longo do tempo."
       },
       "dashboard-view-admin": {
-        "title": "Empresa, PM ou projeto",
-        "description": "Veja a empresa toda, os projetos de um PM ou um projeto em detalhe, com as fases, a equipa e o custo ao longo do tempo."
+        "title": "Empresa, project manager ou projeto",
+        "description": "Veja a empresa toda, os projetos de um project manager ou um projeto em detalhe, com as fases, a equipa e o custo ao longo do tempo."
       },
       "traffic-light": {
         "title": "Semáforo e dias até esgotar",

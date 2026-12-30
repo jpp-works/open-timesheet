@@ -69,7 +69,7 @@ test("users: search, filters and columns as in the prototype", async ({ page }) 
   await page.getByRole("searchbox").fill("");
 
   await page.getByRole("combobox", { name: "Acesso" }).click();
-  await page.getByRole("option", { name: "PM" }).click();
+  await page.getByRole("option", { name: "Project manager" }).click();
   await expect(rows.locator("th")).toContainText(["Pedro Matos", "Rui Costa", "Sofia Almeida"]);
   await expect(rows).toHaveCount(3);
   await page.getByRole("combobox", { name: "Acesso" }).click();
@@ -139,10 +139,10 @@ test("creating and editing users, with the safeguards", async ({ page }) => {
   const pedro = page.getByRole("dialog", { name: "Editar utilizador" });
   await pedro.getByRole("combobox", { name: "Acesso" }).click();
   await page.getByRole("option", { name: "Utilizador" }).click();
-  await expect(pedro).toContainText("É PM de 3 projetos.");
+  await expect(pedro).toContainText("É project manager de 3 projetos.");
   await pedro.getByRole("button", { name: "Guardar" }).click();
   await expect(pedro.getByRole("alert")).toHaveText(
-    "Ainda é PM de projetos. Indique outro PM nesses projetos antes de lhe retirar o acesso de PM.",
+    "Ainda é project manager de projetos. Indique outro project manager nesses projetos antes de lhe retirar o acesso de project manager.",
   );
 });
 
@@ -158,7 +158,7 @@ test("the user panel comes back clean after creating or cancelling", async ({ pa
   await sheet.getByLabel("Email").fill(email("carla.nova"));
   await sheet.getByLabel("Função").fill("Arquiteta");
   await sheet.getByRole("combobox", { name: "Acesso" }).click();
-  await page.getByRole("option", { name: "PM" }).click();
+  await page.getByRole("option", { name: "Project manager" }).click();
   await expect(sheet.getByLabel("A partir de")).toBeHidden();
   await sheet.getByLabel("Horas por semana").fill("20");
   // With part-time, you choose when it starts counting (by default, this week's Monday).
@@ -269,7 +269,7 @@ test("projects and phases: close, reopen and save changes", async ({ page }) => 
     page.getByRole("alert").filter({ hasText: "A margem é uma percentagem" }),
   ).toBeVisible();
   await project.getByRole("textbox").fill("30");
-  await project.getByRole("combobox", { name: "+ Adicionar PM" }).click();
+  await project.getByRole("combobox", { name: "+ Adicionar project manager" }).click();
   await page.getByRole("option", { name: "Sofia Almeida" }).click();
   await phases.getByRole("button", { name: "Nova fase" }).click();
   await phases.getByLabel("Nome da fase").fill("Fase adicional 01");
@@ -311,12 +311,12 @@ test("new project in a single step, with PM and first phase", async ({ page }) =
   // Validation in the browser: name, client, PM and phase missing.
   await sheet.getByRole("button", { name: "Criar projeto" }).click();
   await expect(sheet).toContainText("Indique o nome do projeto.");
-  await expect(sheet).toContainText("Indique pelo menos um PM.");
+  await expect(sheet).toContainText("Indique pelo menos um project manager.");
 
   await sheet.getByLabel("Código").fill("2026-014");
   await sheet.getByLabel("Nome", { exact: true }).fill("Escola básica de Lordelo");
   await sheet.getByLabel("Cliente").fill("Câmara Municipal do Porto");
-  await sheet.getByRole("combobox", { name: "PM" }).click();
+  await sheet.getByRole("combobox", { name: "Project manager" }).click();
   await page.getByRole("option", { name: "Pedro Matos" }).click();
   await sheet.getByLabel("Nome da fase").fill("Estudo prévio");
   await sheet.getByLabel("Valor (€, sem IVA)").fill("18000");
@@ -360,8 +360,10 @@ test("PM: only their projects; team, hourly cost and phases, without margin or P
   await expect(project.getByTestId("target-margin")).toHaveText("30 %");
   await expect(project.getByRole("textbox")).toHaveCount(0);
   await expect(project.getByRole("combobox")).toHaveCount(0);
-  await expect(project.getByRole("button", { name: /Remover .* de PM/ })).toHaveCount(0);
-  await expect(project).toContainText("Só o admin muda a margem, os PM e as fases.");
+  await expect(project.getByRole("button", { name: /Remover .* de project manager/ })).toHaveCount(
+    0,
+  );
+  await expect(project).toContainText("Só o admin muda a margem, os project managers e as fases.");
   const phases = page.getByRole("region", { name: "Fases" });
   await expect(phases.getByRole("button", { name: "Nova fase" })).toHaveCount(0);
 

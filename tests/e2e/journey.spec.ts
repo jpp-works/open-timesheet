@@ -22,7 +22,7 @@ test("create project → record and submit → approve → dashboard", async ({ 
   const sheet = admin.getByRole("dialog", { name: "Novo projeto" });
   await sheet.getByLabel("Nome", { exact: true }).fill(PROJECT);
   await sheet.getByLabel("Cliente").fill("Câmara de Teste");
-  await sheet.getByRole("combobox", { name: "PM" }).click();
+  await sheet.getByRole("combobox", { name: "Project manager" }).click();
   await admin.getByRole("option", { name: "Pedro Matos" }).click();
   await sheet.getByLabel("Nome da fase").fill("Projeto");
   await sheet.getByLabel("Valor (€, sem IVA)").fill("10000");

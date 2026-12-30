@@ -55,7 +55,7 @@ test("creating and editing a project", async ({ page }) => {
   const sheet = page.getByRole("dialog", { name: "Novo projeto" });
   await sheet.getByLabel("Nome", { exact: true }).fill("Escola básica de Lordelo");
   await sheet.getByLabel("Cliente").fill("Câmara Municipal do Porto");
-  await sheet.getByRole("combobox", { name: "PM" }).click();
+  await sheet.getByRole("combobox", { name: "Project manager" }).click();
   await page.getByRole("option", { name: "Pedro Matos" }).click();
   await sheet.getByLabel("Nome da fase").fill("Estudo prévio");
   await sheet.getByLabel("Valor (€, sem IVA)").fill("18000");

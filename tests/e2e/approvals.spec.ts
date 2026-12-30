@@ -25,7 +25,9 @@ test("PM view: only the lines of their projects", async ({ page }) => {
   await expect(tab(page, /^Horas/)).toHaveAttribute("aria-selected", "true");
   // The sentence at the top was removed (visual batch 1, 16 Nov 2026); the one at the bottom of
   // each card stays.
-  await expect(page.getByText("Vê só as linhas dos projetos onde é PM.")).toHaveCount(0);
+  await expect(page.getByText("Vê só as linhas dos projetos onde é project manager.")).toHaveCount(
+    0,
+  );
   await expect(page.getByText("Como admin, vê as linhas", { exact: false })).toHaveCount(0);
 
   // From oldest to most recent.
@@ -80,14 +82,18 @@ test("admin view: every line, PMs' hours and vacation and absences", async ({ pa
   ]);
   // The admin still sees the sentence at the top (the PM's was removed in visual batch 1).
   await expect(
-    page.getByText("Como admin, vê as linhas de todos os projetos e as horas dos PM."),
+    page.getByText(
+      "Como admin, vê as linhas de todos os projetos e as horas dos project managers.",
+    ),
   ).toBeVisible();
   await expect(card(page, "Pedro Matos")).toHaveAccessibleName(
     "Pedro Matos, Semana 49 · 30 nov – 6 dez",
   );
-  await expect(card(page, "Pedro Matos")).toContainText("Semana 49 · 30 nov – 6 dez · horas de PM");
   await expect(card(page, "Pedro Matos")).toContainText(
-    "Horas do próprio PM, aprovadas pelo admin.",
+    "Semana 49 · 30 nov – 6 dez · horas de project manager",
+  );
+  await expect(card(page, "Pedro Matos")).toContainText(
+    "Horas do próprio project manager, aprovadas pelo admin.",
   );
   await expect(card(page, "Ana Ribeiro")).toContainText("Contenção periférica, Rua do Breiner");
 

@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-export type Role = "Utilizador" | "PM" | "Admin";
+export type Role = "Utilizador" | "Project manager" | "Admin";
 
 /** Opens the demo and waits for the admin's dashboard. */
 export async function openDemo(page: Page, path = "./") {
@@ -10,7 +10,7 @@ export async function openDemo(page: Page, path = "./") {
   });
 }
 
-export const banner = (page: Page) => page.getByRole("region", { name: "Modo demonstração" });
+export const banner = (page: Page) => page.getByRole("region", { name: "Demonstração" });
 const roleButton = (page: Page, role: Role) =>
   banner(page).getByRole("group", { name: "Ver como" }).getByRole("button", { name: role });
 

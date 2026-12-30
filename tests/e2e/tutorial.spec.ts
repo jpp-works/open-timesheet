@@ -122,7 +122,7 @@ test("admin: company selector and Management at the end", async ({ page }) => {
   await expect(popover(page)).toContainText("1 de 15");
   await nextUntil(page, 13, 15);
   await expect(page).toHaveURL(/\/pt\/dashboard$/);
-  await expect(popover(page)).toContainText("Empresa, PM ou projeto");
+  await expect(popover(page)).toContainText("Empresa, project manager ou projeto");
   await nextUntil(page, 15, 15);
   await expect(page).toHaveURL(/\/pt\/gestao$/);
   await expect(popover(page)).toContainText("Gestão");
