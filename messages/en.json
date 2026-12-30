@@ -4,12 +4,14 @@
   },
   "Demo": {
     "banner": {
-      "label": "Demo mode",
-      "title": "Demo mode",
+      "label": "Demo",
+      "tag": "Demo",
+      "text": "Sample data. Nothing is saved or sent.",
+      "shortText": "Sample data. Nothing is saved.",
       "viewAs": "View as",
       "roles": {
         "USER": "User",
-        "PM": "PM",
+        "PM": "Project manager",
         "ADMIN": "Admin"
       },
       "tutorial": "View tutorial",
@@ -514,10 +516,10 @@
       "absences": "Time off and absences"
     },
     "scope": {
-      "admin": "As an admin, you see the lines of every project and the PMs' hours."
+      "admin": "As an admin, you see the lines of every project and the project managers' hours."
     },
     "week": "Week {week} · {range}",
-    "pmHours": "PM hours",
+    "pmHours": "project manager hours",
     "age": {
       "today": "Submitted today",
       "days": "Submitted {days, plural, one {# day} other {# days}} ago"
@@ -539,7 +541,7 @@
     "footnote": {
       "pm": "Only the lines of your projects are shown.",
       "admin": "Lines of every project.",
-      "pmHours": "The PM's own hours, approved by the admin."
+      "pmHours": "The project manager's own hours, approved by the admin."
     },
     "empty": {
       "hours": "No hours to approve. Nice work.",
@@ -631,7 +633,7 @@
       "allAccess": "All access levels",
       "accessLabels": {
         "USER": "User",
-        "PM": "PM",
+        "PM": "Project manager",
         "ADMIN": "Admin"
       },
       "state": "Status",
@@ -662,7 +664,7 @@
       "hours": "{value} h",
       "days": "{count, plural, one {# day} other {# days}}",
       "empty": "No users match your search.",
-      "rolesNote": "Users log hours. PMs log hours and approve the hours of the projects where they are PM, in the Projects and phases tab. Admins see and manage everything.",
+      "rolesNote": "Users log hours. Project managers log hours and approve the hours of the projects where they are the project manager, in the Projects and phases tab. Admins see and manage everything.",
       "carryOver": "Carry over {year} time off"
     },
     "member": {
@@ -682,7 +684,7 @@
       "weeklyHelp": "Empty = company schedule ({hours} h). For part-time, enter the hours: the week can only be submitted with that total, and public holidays and time off fill each day's share.",
       "weeklyFrom": "Starting",
       "weeklyFromHelp": "Monday from which the new schedule applies. It can't change weeks already submitted.",
-      "pmBlock": "PM of {count, plural, one {# project} other {# projects}}. Assign another PM to those projects before removing PM access.",
+      "pmBlock": "Project manager of {count, plural, one {# project} other {# projects}}. Assign another project manager to those projects before removing project manager access.",
       "baseRate": "Base hourly cost",
       "baseRateUnit": "€/h, total cost to the company",
       "baseRateHelp": "It's the value suggested when the person joins a phase. Changing it here doesn't change the phases they're already in.",
@@ -718,7 +720,7 @@
         "weeklyFromInvalid": "Choose a Monday.",
         "baseRateInvalid": "Enter an amount in euros, e.g. 38 or 37.50.",
         "emailTaken": "This email already has a Timesheet account.",
-        "stillPm": "Still PM of projects. Assign another PM to those projects before removing PM access.",
+        "stillPm": "Still project manager of projects. Assign another project manager to those projects before removing project manager access.",
         "lastAdmin": "There must always be at least one active admin.",
         "self": "You can't deactivate your own account.",
         "scheduleLocked": "There are submitted weeks from that date. Choose a later date.",
@@ -789,14 +791,14 @@
       "newProject": "New project",
       "listLabel": "Projects",
       "activePhases": "{count, plural, one {# active phase} other {# active phases}}",
-      "noPm": "No PM",
+      "noPm": "No project manager",
       "noProjects": "No projects match your search.",
       "phasesValue": "Phases value",
       "margin": "Target margin",
       "pmsTitle": "Project managers",
-      "removePm": "Remove {name} as PM",
-      "addPm": "+ Add PM",
-      "noPmWarning": "Add at least one PM so hours can be approved.",
+      "removePm": "Remove {name} as project manager",
+      "addPm": "+ Add project manager",
+      "noPmWarning": "Add at least one project manager so hours can be approved.",
       "phasesTitle": "Phases",
       "newPhase": "New phase",
       "columns": {
@@ -856,12 +858,12 @@
       },
       "errors": {
         "marginInvalid": "The margin is a percentage between 0 and 90.",
-        "pmRequired": "Add at least one PM.",
-        "pmNotAllowed": "Only people with PM or admin access can be PM.",
+        "pmRequired": "Add at least one project manager.",
+        "pmNotAllowed": "Only people with project manager or admin access can be project managers.",
         "phaseNameRequired": "Enter the phase name.",
         "budgetInvalid": "Enter the value in euros, e.g. 12000.",
         "rateInvalid": "Enter the hourly cost in euros, e.g. 38 or 37.50.",
-        "forbidden": "Only the admin can change the margin, PMs and phases.",
+        "forbidden": "Only the admin can change the margin, project managers and phases.",
         "notFound": "This project is no longer available.",
         "invalidInput": "Check the values entered.",
         "teamHasHours": "{person} has hours awaiting a decision in this phase. They can leave the team once those hours are approved or removed.",
@@ -879,8 +881,8 @@
         "code": "Code",
         "name": "Name",
         "client": "Client",
-        "pm": "PM",
-        "pmPlaceholder": "Choose PM",
+        "pm": "Project manager",
+        "pmPlaceholder": "Choose project manager",
         "firstPhase": "First phase",
         "firstPhaseHelp": "You can add more phases later, in the project details.",
         "teamEmpty": "Nobody in this phase yet. You can add people now or later.",
@@ -892,9 +894,9 @@
           "description": "{code} · {name}."
         }
       },
-      "noOwnProjects": "You are not a PM on any project yet. The admin sets each project's PMs.",
+      "noOwnProjects": "You are not the project manager of any project yet. The admin sets each project's project managers.",
       "noProjectsYet": "No projects yet. Create the first one with the + button.",
-      "pmNote": "Only the admin changes the margin, PMs and phases. Here you can manage the team, hourly cost and close or reopen phases."
+      "pmNote": "Only the admin changes the margin, project managers and phases. Here you can manage the team, hourly cost and close or reopen phases."
     },
     "calendar": {
       "daysTitle": "Holidays and company days",
@@ -1074,7 +1076,7 @@
     "view": "View",
     "views": {
       "company": "Company",
-      "pm": "By PM",
+      "pm": "Project manager",
       "mine": "My projects",
       "project": "Project"
     },
@@ -1099,7 +1101,7 @@
       "days": "Days until exhausted",
       "consumption": "Budget consumed",
       "value": "Proposal value",
-      "pm": "PM",
+      "pm": "Project manager",
       "name": "Name"
     },
     "export": {
@@ -1115,7 +1117,7 @@
         "code": "Code",
         "project": "Project",
         "client": "Client",
-        "pm": "PM",
+        "pm": "Project manager",
         "value": "Proposal (€)",
         "cost": "Cost (€)",
         "pending": "Awaiting approval (€)",
@@ -1141,7 +1143,7 @@
       },
       "summary": {
         "client": "Client",
-        "pms": "PM",
+        "pms": "Project manager",
         "margin": "Target margin",
         "value": "Proposal value (€)",
         "cost": "Accumulated cost (€)",
@@ -1167,7 +1169,7 @@
         "active": "Active",
         "closed": "Closed"
       },
-      "pmRole": "{role} · PM",
+      "pmRole": "{role} · Project manager",
       "total": "Total",
       "projectCount": "{count, plural, one {# project} other {# projects}}",
       "pendingNote": "Hours awaiting approval (at the current hourly cost)",
@@ -1183,7 +1185,7 @@
     },
     "columns": {
       "project": "Project",
-      "pm": "PM",
+      "pm": "Project manager",
       "value": "Proposal",
       "cost": "Cost",
       "consumption": "Budget consumed",
@@ -1206,7 +1208,7 @@
     "empty": "No active projects in this view yet.",
     "project": {
       "back": "All projects",
-      "subtitle": "{code} · {client} · PM {pms} · Target margin {margin}%",
+      "subtitle": "{code} · {client} · Project manager {pms} · Target margin {margin}%",
       "kpi": {
         "value": "Proposal value",
         "phases": "{count, plural, one {# phase} other {# phases}}",
@@ -1241,7 +1243,7 @@
         "cost": "Cost",
         "alone": "Hours left if only this person"
       },
-      "pmSuffix": "{role} · PM",
+      "pmSuffix": "{role} · Project manager",
       "perHour": "{value}/h",
       "teamEmpty": "Nobody in this project's teams yet.",
       "profile": {
@@ -1253,7 +1255,7 @@
         "rate": "€/h",
         "diff": "different from base",
         "empty": "No approved hours in the projects you can see.",
-        "onlyOwn": "Shows only the projects where you are PM."
+        "onlyOwn": "Shows only the projects where you are the project manager."
       }
     },
     "chart": {
@@ -1488,8 +1490,8 @@
         "description": "See the projects you manage all together, or pick one to see its phases, team and cost over time."
       },
       "dashboard-view-admin": {
-        "title": "Company, PM or project",
-        "description": "See the whole company, one PM's projects or a single project in detail, with its phases, team and cost over time."
+        "title": "Company, project manager or project",
+        "description": "See the whole company, one project manager's projects or a single project in detail, with its phases, team and cost over time."
       },
       "traffic-light": {
         "title": "Traffic light and days left",

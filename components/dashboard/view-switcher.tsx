@@ -20,7 +20,7 @@ export type DashboardView = "company" | "pm" | "mine" | "project";
 type Option = { id: string; label: string };
 
 const segment =
-  "inline-flex h-8 items-center rounded-md px-3 font-medium max-md:h-10 outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30";
+  "inline-flex h-8 items-center rounded-full px-3 font-medium max-md:h-10 max-md:px-2.5 max-md:text-sm outline-none transition-colors duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/30";
 
 export function ViewSwitcher({
   admin,
@@ -55,7 +55,7 @@ export function ViewSwitcher({
         role="group"
         data-tour="dashboard-view"
         aria-label={t("view")}
-        className="inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-secondary p-1"
+        className="inline-flex max-w-full flex-wrap gap-1 rounded-3xl bg-secondary p-1"
       >
         {admin ? (
           <>
@@ -75,7 +75,7 @@ export function ViewSwitcher({
             size="sm"
             aria-label={t("projectLabel")}
             className={cn(
-              "h-8 max-w-64 min-w-0 border-0 font-medium shadow-none [&>span]:truncate",
+              "h-8 max-w-64 min-w-0 rounded-full border-0 font-medium shadow-none [&>span]:truncate",
               current === "project" ? "bg-card shadow-xs" : "bg-transparent hover:bg-card/60",
             )}
           >

@@ -35,10 +35,10 @@ function Loading() {
   const text = TEXTS[startLocale()].loading;
   return (
     <div className="min-h-screen bg-background">
-      <p role="status" className="border-b bg-status-tint px-4 py-3 text-sm sm:px-8">
+      <TopBarSkeleton appName="Timesheet" />
+      <p role="status" className="border-b bg-status-tint px-(--page-margin) py-3 text-sm">
         {text}
       </p>
-      <TopBarSkeleton appName="Timesheet" />
       <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-4 py-8 sm:px-8">
         <DashboardSkeleton />
       </div>

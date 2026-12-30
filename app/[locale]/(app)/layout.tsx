@@ -14,7 +14,7 @@ export default async function AppLayout({ children }: LayoutProps<"/[locale]">) 
         <Suspense fallback={<TopBarSkeleton appName={app("name")} />}>
           <MemberTopBar />
         </Suspense>
-        <main className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-8 py-8 max-md:gap-4 max-md:px-4 max-md:py-5">
+        <main className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-(--page-margin) py-8 max-md:gap-4 max-md:pt-5 max-md:pb-[calc(var(--tab-bar)+24px)]">
           {children}
         </main>
       </div>

@@ -67,10 +67,13 @@ test("admin: company as in the prototype, with the seed numbers", async ({ page 
 test("admin: by PM, and the PM only their own projects", async ({ page, browser }) => {
   await signIn(page, email("carlos.mendes"));
   await page.goto("/pt/dashboard");
-  await page.getByRole("group", { name: "Vista" }).getByRole("link", { name: "Por PM" }).click();
+  await page
+    .getByRole("group", { name: "Vista" })
+    .getByRole("link", { name: "Project manager" })
+    .click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projetos de Pedro Matos");
   await expect(rows(page)).toHaveCount(3);
-  await page.getByRole("combobox", { name: "Escolher PM" }).click();
+  await page.getByRole("combobox", { name: "Escolher project manager" }).click();
   await page.getByRole("option", { name: "Sofia Almeida" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projetos de Sofia Almeida");
   await expect(rows(page)).toHaveCount(3);
@@ -129,7 +132,9 @@ test("project view: Freixo as in the prototype, with the team member's record", 
   await expect(page).toHaveURL(/\/pt\/dashboard\/projetos\//);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ponte pedonal do Freixo");
   await expect(
-    page.getByText("2026-014 · Construções Lima & Filhos · PM Pedro Matos · Margem alvo 25 %"),
+    page.getByText(
+      "2026-014 · Construções Lima & Filhos · Project manager Pedro Matos · Margem alvo 25 %",
+    ),
   ).toBeVisible();
   await expect(page.getByText("Dentro do orçamento").first()).toBeVisible();
 
@@ -177,7 +182,7 @@ test("project view: Freixo as in the prototype, with the team member's record", 
   await expect(ana).toContainText("9 120 €");
   await expect(ana).toContainText("384 h");
   await expect(team.locator("tbody tr").filter({ hasText: "Pedro Matos" })).toContainText(
-    "Engenheiro sénior · PM",
+    "Engenheiro sénior · Project manager",
   );
 
   // Ana's record: every project for the admin.
@@ -200,7 +205,7 @@ test("project view: Freixo as in the prototype, with the team member's record", 
     .getByRole("button", { name: "Ana Ribeiro" })
     .click();
   const own = pm.getByRole("dialog", { name: "Ana Ribeiro" });
-  await expect(own).toContainText("Mostra só os projetos onde é PM.");
+  await expect(own).toContainText("Mostra só os projetos onde é project manager.");
   await expect(own).not.toContainText("Pavilhão industrial da Maia");
   await pm.keyboard.press("Escape");
   await pm.getByRole("combobox", { name: "Escolher projeto" }).click();

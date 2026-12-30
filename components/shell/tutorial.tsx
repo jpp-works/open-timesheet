@@ -42,8 +42,9 @@ function writeStep(index: number | null) {
   }
 }
 
+// Not offsetParent: it is null in the phone's tabs, which are fixed to the bottom of the screen.
 const visible = (selector: string) =>
-  [...document.querySelectorAll(selector)].find((el) => (el as HTMLElement).offsetParent !== null);
+  [...document.querySelectorAll(selector)].find((el) => el.getClientRects().length > 0);
 
 /**
  * Waits for the element to appear: up to 1.5 s with the screen ready and, while there are skeletons
@@ -120,7 +121,7 @@ export function Tutorial({ role, autoStart }: { role: TourRole; autoStart: boole
         overlayColor: overlay.trim() || "rgb(15 20 32 / 0.4)",
         overlayOpacity: 1,
         stagePadding: 6,
-        stageRadius: 8,
+        stageRadius: 12,
         popoverClass: "timesheet-tour",
         allowClose: true,
         showProgress: true,

@@ -98,7 +98,7 @@ test("going back to a project that person cannot see does not lose what was chan
     .first()
     .click();
   await expect(page.getByRole("heading", { level: 1, name: /^Estudo geotécnico/ })).toBeVisible();
-  await viewAs(page, "PM");
+  await viewAs(page, "Project manager");
   await goToWeek(page, 50);
   await page.getByRole("button", { name: "Adicionar projeto" }).click();
   await page.getByRole("button", { name: "Formação Atividade interna" }).click();
@@ -130,7 +130,7 @@ test("View as switches between User, PM and Admin and shows only each one's tabs
   await viewAs(page, "Utilizador");
   await expect(page.getByRole("link", { name: "Gestão" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: /^Aprovações/ })).toHaveCount(0);
-  await viewAs(page, "PM");
+  await viewAs(page, "Project manager");
   await expect(page.getByRole("link", { name: /^Aprovações/ })).toContainText("4");
   await viewAs(page, "Admin");
   await expect(tabs).toHaveText([/^Horas/, /^Aprovações/, /^Dashboard/, /^Gestão/]);
