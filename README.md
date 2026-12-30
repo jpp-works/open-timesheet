@@ -4,7 +4,7 @@ A web app for engineering and design offices to record hours and know, while the
 
 **[Try the demo](https://jpp-works.github.io/open-timesheet/)**: it opens without signing up, with sample data, and runs entirely in the browser. Nothing you type there is stored.
 
-![Company dashboard: cost, available budget and the state of each project](docs/images/dashboard.png)
+<!-- video: drop timesheet.mp4 here, in place of this line -->
 
 > **Not actively maintained.** The code is here for anyone who wants to copy, use and change it. Comments and suggestions are welcome in the [issues](https://github.com/jpp-works/open-timesheet/issues), but there is no promise of replies, fixes or security updates. Read [Before real use](#before-real-use).
 
@@ -18,6 +18,10 @@ The interface comes in Portuguese and English. It was designed for Portugal: nat
 - **Vacation and absences:** requests, balances and a company calendar, with the Portuguese national public holidays.
 - **Management:** people, projects, phases, teams and hourly cost.
 - **Several companies** in the same installation, with separate data, and four roles: user, project manager, administrator and developer.
+
+The whole company, with the state of each project:
+
+![Company dashboard: cost, available budget and the state of each project](docs/images/dashboard.png)
 
 One project, with the cost against the budget:
 
