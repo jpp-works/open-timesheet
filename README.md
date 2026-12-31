@@ -4,7 +4,7 @@ A web app for engineering and design offices to record hours and know, while the
 
 **[Try the demo](https://jpp-works.github.io/open-timesheet/)**: it opens without signing up, with sample data, and runs entirely in the browser. Nothing you type there is stored.
 
-https://github.com/user-attachments/assets/7aa15aa7-3e2a-4279-a933-a256d3fbb95a
+<!-- video: drop timesheet-cor-nova.mp4 here, in place of this line -->
 
 
 
