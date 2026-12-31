@@ -7,7 +7,7 @@ export const emailTokens = {
   mutedForeground: "#5C626E",
   muted: "#EFEFEB",
   border: "#DCDCD6",
-  primary: "#182C54",
+  primary: "#0B5563",
   primaryForeground: "#FFFFFF",
   radiusMd: "6px",
   radiusLg: "8px",

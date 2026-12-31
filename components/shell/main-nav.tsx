@@ -18,7 +18,7 @@ const ICON = {
   management: SlidersHorizontal,
 } as const;
 
-// Top bar tabs: 36 px pills; the active one in blue-tint with primary text, the others in
+// Top bar tabs: 36 px pills; the active one in primary-tint with primary text, the others in
 // muted-foreground. They preload when they appear (Next's Link). On a phone the same list sits at the
 // bottom of the screen, with an icon above each name.
 export function MainNav({
@@ -52,7 +52,7 @@ export function MainNav({
               "relative inline-flex h-9 items-center rounded-full px-3.5 text-sm whitespace-nowrap md:max-lg:px-2.5 transition-colors duration-(--duration-fast) ease-out outline-none focus-visible:ring-3 focus-visible:ring-ring/30",
               "max-md:h-12 max-md:flex-col max-md:justify-center max-md:gap-0.5 max-md:rounded-md max-md:bg-transparent max-md:px-0 max-md:text-[11px] max-md:leading-4",
               active
-                ? "bg-blue-tint font-bold text-primary"
+                ? "bg-primary-tint font-bold text-primary"
                 : "font-medium text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
@@ -60,7 +60,7 @@ export function MainNav({
               aria-hidden
               className={cn(
                 "inline-flex h-7 w-14 items-center justify-center rounded-full md:hidden",
-                active && "bg-blue-tint",
+                active && "bg-primary-tint",
               )}
             >
               <Icon className="size-[18px]" strokeWidth={1.75} />
