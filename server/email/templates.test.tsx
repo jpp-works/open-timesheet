@@ -52,7 +52,7 @@ describe("emails", () => {
   it("the emails use only the DESIGN.md colours (no default blue or grey)", async () => {
     const email = await resetPasswordEmail("joao@empresa.example", "pt", RESET_URL);
     const colors = new Set(email.html!.match(/#[0-9a-fA-F]{6}\b/g) ?? []);
-    const design = ["#F6F6F4", "#FFFFFF", "#14181F", "#5C626E", "#EFEFEB", "#DCDCD6", "#182C54"];
+    const design = ["#F6F6F4", "#FFFFFF", "#14181F", "#5C626E", "#EFEFEB", "#DCDCD6", "#0B5563"];
     for (const color of colors) expect(design, color).toContain(color.toUpperCase());
   });
 
