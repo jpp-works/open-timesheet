@@ -10,5 +10,5 @@ Diário das alterações deste projeto, escrito pelo agente no fim de cada taref
 ### 2027-01-01 · 🟡 Normal · Etiqueta, nome da empresa e avisos nas larguras intermédias
 
 - O que mudou e porquê: três falhas de aspeto em janelas entre o telemóvel e o monitor grande. A etiqueta «Project manager» fica numa só linha, dentro da caixa. O nome ou logótipo da empresa volta a aparecer na barra de cima onde cabe (escondido abaixo de 640 px e, para quem tem menu na barra, entre 768 e 1023 px; mais curto entre 1024 e 1279 px). Os avisos ficam acima do menu de baixo. Há testes novos para estas larguras.
-- PR: https://github.com/jpp-works/open-timesheet/pull/6 · à espera do "podes juntar".
+- PR: https://github.com/jpp-works/open-timesheet/pull/6 · juntado em 2027-01-01.
 - Pendente: em inglês, com menu, a barra de cima ainda parte em duas linhas perto de 768 px (já era assim antes).
