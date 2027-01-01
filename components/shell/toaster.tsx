@@ -134,8 +134,9 @@ export function Toaster() {
         visibleToasts={3}
         duration={4500}
         gap={8}
-        offset={24}
-        // On phones, above the tabs.
+        // Above the tabs when they sit at the bottom (up to md). Sonner only uses mobileOffset up to
+        // 600 px; without tabs at the bottom, --tab-bar is 0.
+        offset={{ right: 24, bottom: "calc(24px + var(--tab-bar))" }}
         mobileOffset={{ left: 16, right: 16, bottom: "calc(16px + var(--tab-bar))" }}
         containerAriaLabel={t("region")}
         style={{ "--width": "360px" } as React.CSSProperties}

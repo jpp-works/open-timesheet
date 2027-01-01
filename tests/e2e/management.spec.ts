@@ -517,3 +517,34 @@ test("settings: working time with an effective date, traffic light and logo", as
   await expect(toasts).toContainText("Logótipo removido");
   await expect(header.getByTestId("session-company")).toBeVisible();
 });
+
+test("a wide logo fits in the bar, on one line, at 640 and 1024 px", async ({ page }) => {
+  await signIn(page, email("carlos.mendes"));
+  await page.goto("/pt/gestao?separador=definicoes");
+  const toasts = page.getByRole("region", { name: "Avisos" });
+  const wide = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="90"><rect width="900" height="90" fill="#345"/></svg>`;
+  // Right after opening, the page may not be listening yet: a file chosen then is lost.
+  await expect(async () => {
+    await page
+      .locator('input[type="file"]')
+      .setInputFiles({ name: "logo.svg", mimeType: "image/svg+xml", buffer: Buffer.from(wide) });
+    await expect(toasts).toContainText("Logótipo carregado", { timeout: 2_000 });
+  }).toPass({ timeout: 15_000 });
+  const header = page.locator("header:visible");
+  const logo = header.getByRole("img", { name: "Engenharia Exemplo, Lda." });
+  for (const [width, max] of [
+    [640, 160],
+    [1024, 112],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(logo).toBeVisible();
+    const box = (await logo.boundingBox())!;
+    expect(box.width, `${width} px`).toBeGreaterThan(40);
+    expect(box.width, `${width} px`).toBeLessThanOrEqual(max);
+    expect((await header.boundingBox())!.height, `${width} px`).toBeLessThanOrEqual(65);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByRole("button", { name: "Remover", exact: true }).click();
+  await expect(toasts).toContainText("Logótipo removido");
+  await expect(header.getByTestId("session-company")).toBeVisible();
+});

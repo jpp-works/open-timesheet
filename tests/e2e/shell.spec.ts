@@ -168,3 +168,35 @@ test("the PM and admin area does not overflow from 360 to 1920 px", async ({ pag
     }
   }
 });
+
+test("the company name fits in the bar, on one line, at 640, 1024 and 1279 px", async ({
+  page,
+}) => {
+  await signIn(page, email("rui.costa"));
+  await page.goto("/pt/horas");
+  const header = page.locator("header:visible");
+  const company = header.getByTestId("session-company");
+  const bell = page.getByRole("button", { name: /^Notificações/ });
+  const avatar = page.getByRole("button", { name: /^Menu do perfil de / });
+  await expect(avatar).toBeVisible();
+  // The longest name the app accepts.
+  await company.evaluate((el) => (el.textContent = "Engenharia ".repeat(8).slice(0, 80)));
+  for (const width of [640, 1024, 1279]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(company).toBeVisible();
+    expect((await header.boundingBox())!.height, `${width} px`).toBeLessThanOrEqual(65);
+    // From left to right, without touching: company, tabs (when they are in the bar), bell, avatar.
+    const parts = [company, ...(width >= 768 ? [nav(page)] : []), bell, avatar];
+    const boxes = await Promise.all(parts.map(async (part) => (await part.boundingBox())!));
+    boxes.slice(1).forEach((box, i) => {
+      expect(box.x, `${width} px, parte ${i + 1}`).toBeGreaterThanOrEqual(
+        boxes[i]!.x + boxes[i]!.width,
+      );
+    });
+  }
+  // With four tabs in the bar, there is no room between md and lg.
+  for (const width of [768, 1023]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(company).toBeHidden();
+  }
+});

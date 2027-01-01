@@ -189,7 +189,7 @@ export function UsersTable({
                 <td data-label={t("columns.access")} className="px-3 py-2.5">
                   <span
                     className={cn(
-                      "inline-flex h-[22px] items-center rounded-sm px-2 text-xs font-medium",
+                      "inline-flex h-[22px] items-center rounded-sm px-2 text-xs font-medium whitespace-nowrap",
                       ACCESS_CHIP[member.access],
                     )}
                   >
