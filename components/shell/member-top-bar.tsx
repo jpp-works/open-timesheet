@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppLogo } from "@/components/common/app-logo";
 import { logoUrl } from "@/lib/logo";
+import { cn } from "@/lib/utils";
 import { requireMember } from "@/server/auth/guards";
 import { navItemsFor } from "@/server/auth/navigation";
 import { countApprovals } from "@/server/data/approvals";
@@ -44,7 +45,8 @@ export async function MemberTopBar() {
           <>
             <div className="flex items-center gap-4">
               <AppLogo name={app("name")} />
-              <div className="contents max-xl:hidden">
+              {/* Where it fits: with tabs in the bar, there is no room between md and lg. */}
+              <div className={cn("contents max-sm:hidden", items.length > 0 && "md:max-lg:hidden")}>
                 <CompanyMark name={ctx.companyName} logoUrl={logoUrl(ctx.companyLogoKey)} />
               </div>
             </div>
