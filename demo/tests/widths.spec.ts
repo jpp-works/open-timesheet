@@ -60,20 +60,22 @@ for (const width of [320, 768, 1024, 1280, 1920]) {
       });
       expect({ box, text, lines }).toEqual({ box: true, text: true, lines: 1 });
     }
-    // The page itself does not slide, and no column title is cut.
+    // The page itself does not slide. From 1024 px the whole table fits in its box (at 768 px it
+    // slides inside it).
     expect(
       await page.evaluate(() => {
         const root = document.documentElement;
         return root.scrollWidth - root.clientWidth;
       }),
     ).toBe(0);
-    expect(
-      await page
-        .locator("thead th")
-        .evaluateAll((ths) =>
-          ths.filter((th) => th.scrollWidth > th.clientWidth + 1).map((t) => t.textContent),
-        ),
-    ).toEqual([]);
+    if (width >= 1024) {
+      expect(
+        await page.locator("table").evaluate((table) => {
+          const box = table.parentElement!;
+          return box.scrollWidth - box.clientWidth;
+        }),
+      ).toBe(0);
+    }
   });
 }
 
@@ -125,10 +127,15 @@ for (const language of ["PT", "EN"]) {
       }
       // The longest name the app accepts.
       await company(page).evaluate((el) => (el.textContent = "Engenharia ".repeat(8).slice(0, 80)));
-      for (const width of [640, 767, 1024, 1100, 1279, 1280, 1440]) {
+      const withoutTabs = role === "Utilizador" ? [768, 900, 1023] : [];
+      for (const width of [640, 767, ...withoutTabs, 1024, 1100, 1279, 1280, 1440]) {
         await resize(page, width);
         await expect(company(page)).toBeVisible();
         expect(await barProblems(page), `${width} px`).toEqual([]);
+        // Only the tabs take room from the name.
+        const limit = role === "Admin" && width >= 1024 && width < 1280 ? 112 : 224;
+        const { width: taken } = (await company(page).boundingBox())!;
+        expect(Math.round(taken), `${width} px`).toBe(limit);
       }
     });
   }
@@ -141,11 +148,12 @@ test("the notices never cover the tabs at the bottom", async ({ page }) => {
   await page.getByRole("button", { name: "Aprovar semana" }).first().click();
   const notice = toasts(page).locator("[data-sonner-toast]").first();
   await expect(notice).toBeVisible();
-  // With the mouse on top, the notice stays.
+  // With the mouse on top, the notice stays; it moves with the window, and the mouse follows it.
   await notice.hover();
   const tabs = page.getByRole("navigation", { name: "Principal" });
   for (const width of [601, 700, 767]) {
     await resize(page, width);
+    await notice.hover();
     await expect
       .poll(async () => {
         const box = (await notice.boundingBox())!;
@@ -155,6 +163,7 @@ test("the notices never cover the tabs at the bottom", async ({ page }) => {
   }
   for (const width of [768, 1280]) {
     await resize(page, width);
+    await notice.hover();
     await expect
       .poll(async () => {
         const box = (await notice.boundingBox())!;

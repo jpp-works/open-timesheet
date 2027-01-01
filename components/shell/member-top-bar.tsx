@@ -47,7 +47,11 @@ export async function MemberTopBar() {
               <AppLogo name={app("name")} />
               {/* Where it fits: with tabs in the bar, there is no room between md and lg. */}
               <div className={cn("contents max-sm:hidden", items.length > 0 && "md:max-lg:hidden")}>
-                <CompanyMark name={ctx.companyName} logoUrl={logoUrl(ctx.companyLogoKey)} />
+                <CompanyMark
+                  name={ctx.companyName}
+                  logoUrl={logoUrl(ctx.companyLogoKey)}
+                  withTabs={items.length > 0}
+                />
               </div>
             </div>
             {items.length > 0 && (

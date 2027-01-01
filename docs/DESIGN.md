@@ -255,7 +255,7 @@ No dark mode: there is no `.dark` class or `next-themes` (removed on 16 Nov 2026
 - Side gutter: `space-4` on the phone, `space-8` from `lg`.
 - Wide tables become stacked cards below `md`.
 - Touch areas of at least 40 × 40 px on the phone.
-- **Timesheet app:** made for the computer (from 1280 px to wide monitors) and, since 23 December 2026, adapted to the phone below `md`: the tabs at the bottom of the screen with an icon each, tables as cards (`data-stack` and `data-label`, in `globals.css`), one day at a time in the hours grid and fields with 16 px text (otherwise the iPhone zooms the page). The company name and logo show in the top bar from `sm`, where they fit: with tabs in the bar they leave between `md` and `lg`, and between `lg` and `xl` they take up to 112 px (a long name ends in "…").
+- **Timesheet app:** made for the computer (from 1280 px to wide monitors) and, since 23 December 2026, adapted to the phone below `md`: the tabs at the bottom of the screen with an icon each, tables as cards (`data-stack` and `data-label`, in `globals.css`), one day at a time in the hours grid and fields with 16 px text (otherwise the iPhone zooms the page). The company name and logo show in the top bar from `sm`, where they fit: with tabs in the bar, they leave between `md` and `lg` and take up to 112 px between `lg` and `xl` (a long name ends in "…").
 
 ---
 
