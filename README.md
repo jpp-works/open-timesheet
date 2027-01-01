@@ -4,9 +4,7 @@ A web app for engineering and design offices to record hours and know, while the
 
 **[Try the demo](https://jpp-works.github.io/open-timesheet/)**: it opens without signing up, with sample data, and runs entirely in the browser. Nothing you type there is stored.
 
-https://github.com/user-attachments/assets/7aa15aa7-3e2a-4279-a933-a256d3fbb95a
-
-
+https://github.com/user-attachments/assets/f118bdb7-bc25-4f5e-8e14-7a326a34f83c
 
 > **Not actively maintained.** The code is here for anyone who wants to copy, use and change it. Comments and suggestions are welcome in the [issues](https://github.com/jpp-works/open-timesheet/issues), but there is no promise of replies, fixes or security updates. Read [Before real use](#before-real-use).
 
